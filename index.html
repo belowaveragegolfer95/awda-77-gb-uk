@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Clubhouse">
+<meta name="theme-color" content="#14563a">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Clubhouse</title>
+<style>
+:root{
+  --bg:#f2f2f7;--card:#fff;--card2:#f7f7fa;--text:#1c1c1e;--muted:#6e6e73;--line:rgba(60,60,67,.13);
+  --accent:#1d6b44;--accent-soft:#e2f0e7;--sand:#b9a06a;--good:#1e8e4f;--warn:#b86e00;--bad:#d70015;
+  --central:#dc241f;--fill:rgba(118,118,128,.12);--shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.05);--r:20px;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#000;--card:#1c1c1e;--card2:#2c2c2e;--text:#f5f5f7;--muted:#98989f;--line:rgba(84,84,88,.5);
+  --accent:#4cc38a;--accent-soft:#163323;--sand:#d9c38f;--good:#4cc38a;--warn:#ffb340;--bad:#ff6961;--fill:rgba(118,118,128,.24);--shadow:none;
+}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding-bottom:calc(86px + env(safe-area-inset-bottom));overflow-x:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:560px;margin:0 auto}
+.num{font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)} .small{font-size:13px} .tiny{font-size:11px}
+.row{display:flex;align-items:center;gap:10px} .between{justify-content:space-between} .wrapf{flex-wrap:wrap}
+.grow{flex:1;min-width:0}
+
+/* Hero header with subtle golf-ball dimples */
+.hero{color:#fff;padding:calc(env(safe-area-inset-top) + 14px) 20px 22px;border-radius:0 0 28px 28px;
+  background:radial-gradient(circle at 35% 35%,rgba(255,255,255,.10) 0 2.4px,transparent 3.2px) 0 0/13px 13px,
+             radial-gradient(circle at 35% 35%,rgba(255,255,255,.06) 0 2.4px,transparent 3.2px) 6.5px 6.5px/13px 13px,
+             linear-gradient(155deg,#237a4f 0%,#14563a 55%,#0c3a27 100%)}
+.hero .date{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.8}
+.hero h1{margin:2px 0 0;font-size:30px;font-weight:700;letter-spacing:-.02em}
+.hero .sub{opacity:.85;font-size:14px;margin-top:4px}
+.iconbtn{appearance:none;border:0;background:rgba(255,255,255,.16);color:#fff;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;cursor:pointer}
+.iconbtn svg{width:20px;height:20px}
+
+.card{background:var(--card);border-radius:var(--r);padding:16px;margin:14px 16px;box-shadow:var(--shadow)}
+.card>h2{margin:0 0 12px;font-size:12.5px;font-weight:650;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:7px}
+.card>h2 .flag{width:13px;height:13px;color:var(--accent)}
+.card>h2 .right{margin-left:auto;text-transform:none;letter-spacing:0;font-weight:500}
+.lift{margin-top:-30px;position:relative}
+.section-title{margin:22px 20px 0;font-size:20px;font-weight:700;letter-spacing:-.01em}
+
+.btn{appearance:none;border:0;border-radius:12px;padding:10px 16px;font-weight:600;background:var(--accent);color:#fff;cursor:pointer;min-height:42px}
+.btn.ghost{background:var(--accent-soft);color:var(--accent)}
+.btn.plain{background:var(--fill);color:var(--text)}
+.btn.danger{background:transparent;color:var(--bad);padding-left:6px;padding-right:6px}
+.btn.sm{padding:6px 12px;min-height:34px;font-size:14px;border-radius:10px}
+.btn:disabled{opacity:.45}
+.round{width:44px;height:44px;border-radius:50%;padding:0;font-size:22px;font-weight:500}
+.chip{appearance:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+
+.seg{display:flex;background:var(--fill);border-radius:10px;padding:2px;gap:2px}
+.seg button{flex:1;appearance:none;border:0;background:transparent;padding:7px 8px;border-radius:8px;font-size:13.5px;font-weight:600;cursor:pointer;color:var(--text)}
+.seg button[aria-pressed="true"]{background:var(--card);box-shadow:0 1px 4px rgba(0,0,0,.14)}
+
+label.f{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+.in{width:100%;border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:10px 12px;min-height:44px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.err{color:var(--bad);font-size:13px;margin-top:6px;min-height:0}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 10px;font-size:13px;font-weight:600}
+.pill.good{background:color-mix(in srgb,var(--good) 15%,transparent);color:var(--good)}
+.pill.warn{background:color-mix(in srgb,var(--warn) 17%,transparent);color:var(--warn)}
+.pill.bad{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}
+.pill.neutral{background:var(--fill);color:var(--muted)}
+.dot{width:8px;height:8px;border-radius:50%;background:currentColor;display:inline-block}
+.bar{height:8px;background:var(--fill);border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 70%,#fff));border-radius:99px}
+.skel{height:90px;border-radius:12px;background:linear-gradient(90deg,var(--fill),transparent,var(--fill));background-size:200% 100%;animation:sk 1.4s infinite}
+@keyframes sk{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.skel{animation:none}}
+.divider{height:1px;background:var(--line);margin:12px 0}
+
+/* Weather */
+.wx-top{display:flex;align-items:center;gap:14px}
+.wx-ico{font-size:52px;line-height:1}
+.wx-temp{font-size:52px;font-weight:300;letter-spacing:-.03em;line-height:1}
+.wx-meta{font-size:14px;color:var(--muted)}
+.rainline{margin-top:12px;padding:10px 12px;border-radius:12px;font-size:14px;font-weight:500;display:flex;gap:8px;align-items:flex-start}
+.rainline.dry{background:var(--accent-soft);color:var(--accent)}
+.rainline.maybe{background:var(--fill)}
+.rainline.wet{background:color-mix(in srgb,#2f7de1 14%,transparent);color:color-mix(in srgb,#2f7de1 85%,var(--text))}
+.commute{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.commute div{background:var(--card2);border-radius:12px;padding:8px 10px}
+.commute b{display:block;font-size:15px}
+.hours{display:flex;gap:4px;overflow-x:auto;margin:12px -4px 0;padding:0 4px 4px;scrollbar-width:none}
+.hours::-webkit-scrollbar{display:none}
+.hr{flex:0 0 44px;text-align:center;font-size:12px}
+.hr .e{font-size:20px;margin:2px 0}
+.hr .t{font-weight:600;font-size:14px}
+.hr .pb{height:26px;display:flex;align-items:flex-end;justify-content:center;margin-top:4px}
+.hr .pb i{width:6px;border-radius:3px;background:#2f7de1;display:block;min-height:2px}
+.hr .pp{color:#2f7de1;font-weight:600;font-size:11px}
+
+/* Tube */
+.line-tag{display:inline-flex;align-items:center;gap:7px;font-weight:700}
+.line-tag .rd{width:22px;height:22px;border-radius:50%;border:4px solid var(--central);position:relative}
+.line-tag .rd::after{content:"";position:absolute;left:-7px;right:-7px;top:50%;height:5px;margin-top:-2.5px;background:#0019a8;border-radius:1px}
+.reason{font-size:13px;color:var(--muted);margin-top:8px}
+.trains{margin-top:10px}
+.train{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+.train:first-child{border-top:0}
+.train .m{width:58px;font-size:22px;font-weight:700;letter-spacing:-.02em;color:var(--central)}
+.train .m small{font-size:12px;font-weight:600;color:var(--muted);margin-left:2px}
+.train .d{flex:1;min-width:0}
+.train .d b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.tag{font-size:11px;font-weight:700;border-radius:6px;padding:2px 6px;background:var(--accent-soft);color:var(--accent)}
+.hint{margin-top:10px;font-size:14px;font-weight:600;color:var(--accent)}
+
+/* Sleep */
+.big{font-size:40px;font-weight:700;letter-spacing:-.03em;line-height:1.05}
+.minibars{display:flex;gap:6px;align-items:flex-end;height:64px;margin-top:12px}
+.minibars div{flex:1;text-align:center;font-size:10.5px;color:var(--muted);display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.minibars i{display:block;border-radius:6px 6px 3px 3px;background:var(--accent);margin-bottom:4px;min-height:3px}
+.minibars i.low{background:var(--sand)} .minibars i.none{background:var(--fill)}
+.minibars .today{color:var(--text);font-weight:700}
+
+/* Tiles */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 16px}
+.tile{appearance:none;text-align:left;border:0;background:var(--card);border-radius:18px;padding:14px;box-shadow:var(--shadow);cursor:pointer;min-height:110px;display:flex;flex-direction:column;gap:4px;color:var(--text)}
+.tile .k{font-size:12px;font-weight:650;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.tile .v{font-size:19px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.tile .s{font-size:13px;color:var(--muted);margin-top:auto}
+.tile.done{background:var(--accent);color:#fff}.tile.done .k,.tile.done .s{color:rgba(255,255,255,.85)}
+
+/* Calendar */
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
+.cal .h{text-align:center;font-size:11px;font-weight:600;color:var(--muted)}
+.cal button{appearance:none;border:0;aspect-ratio:1;border-radius:50%;background:transparent;font-size:15px;font-weight:500;cursor:pointer;position:relative;color:var(--text);padding:0}
+.cal button.done{background:var(--accent);color:#fff;font-weight:700}
+.cal button.today{box-shadow:inset 0 0 0 2px var(--accent)}
+.cal button:disabled{color:var(--muted);opacity:.4;cursor:default}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.stats div{background:var(--card2);border-radius:12px;padding:10px;text-align:center}
+.stats b{display:block;font-size:20px;letter-spacing:-.02em}
+.stats span{font-size:11.5px;color:var(--muted)}
+
+/* Arsenal */
+.match{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;text-align:center;margin:6px 0 4px}
+.match img{width:52px;height:52px;object-fit:contain}
+.match .nm{font-weight:600;font-size:14px;margin-top:4px}
+.match .sc{font-size:30px;font-weight:700;letter-spacing:-.02em}
+.form{display:flex;gap:6px}
+.form span{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:800;color:#fff}
+.W{background:#1e8e4f}.D{background:#8e8e93}.L{background:#d70015}
+.list .it{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.list .it:first-child{border-top:0}
+.list .it img{width:24px;height:24px;object-fit:contain}
+.res{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:11px;font-weight:800;color:#fff;flex:0 0 24px}
+
+/* Life */
+.ring{--p:0;width:96px;height:96px;border-radius:50%;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--fill) 0);display:grid;place-items:center;flex:0 0 96px}
+.ring>div{width:76px;height:76px;border-radius:50%;background:var(--card);display:grid;place-items:center;text-align:center;line-height:1.1}
+.ring b{font-size:22px}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.kv div{background:var(--card2);border-radius:12px;padding:10px}
+.kv span{display:block;font-size:12px;color:var(--muted)}
+.kv b{font-size:16px}
+details>summary{cursor:pointer;color:var(--accent);font-weight:600;list-style:none;padding:6px 0}
+details>summary::-webkit-details-marker{display:none}
+.rn{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line)}
+.rn:first-child{border-top:0}
+.chk{display:flex;align-items:flex-start;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.chk:first-child{border-top:0}
+.chk input{appearance:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--muted);flex:0 0 24px;margin:0;cursor:pointer;display:grid;place-items:center}
+.chk input:checked{background:var(--accent);border-color:var(--accent)}
+.chk input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.chk.done .t{color:var(--muted);text-decoration:line-through}
+.chk .t{font-weight:500}
+.chk .n{font-size:13px;color:var(--muted)}
+
+/* Tab bar */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:6px 8px calc(6px + env(safe-area-inset-bottom));
+  background:color-mix(in srgb,var(--card) 82%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--line)}
+.tabbar .in2{max-width:560px;margin:0 auto;display:flex}
+.tabbar button{flex:1;appearance:none;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;font-weight:600;color:var(--muted);padding:4px 0;cursor:pointer}
+.tabbar svg{width:25px;height:25px}
+.tabbar button[aria-selected="true"]{color:var(--accent)}
+
+/* Lock + modal */
+.lock{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;color:#fff;
+  background:radial-gradient(circle at 35% 35%,rgba(255,255,255,.08) 0 2.4px,transparent 3.2px) 0 0/13px 13px,linear-gradient(160deg,#237a4f,#0c3a27)}
+.lock .box{width:100%;max-width:340px;text-align:center}
+.lock img{width:84px;height:84px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.lock h1{font-size:26px;margin:16px 0 4px}
+.lock .in{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.25);color:#fff;text-align:center;margin-top:10px}
+.lock .in::placeholder{color:rgba(255,255,255,.6)}
+.lock .btn{width:100%;margin-top:14px;background:#fff;color:#14563a}
+.lock .err{color:#ffd0cc}
+.lock .link{background:none;border:0;color:rgba(255,255,255,.75);margin-top:18px;font-size:13px;text-decoration:underline;cursor:pointer}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.4);display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--bg);width:100%;max-width:560px;max-height:92vh;max-height:92dvh;overflow:auto;border-radius:22px 22px 0 0;padding:16px 16px calc(24px + env(safe-area-inset-bottom))}
+.sheet h3{margin:18px 4px 6px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.sheet .card{margin:0 0 8px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom));z-index:60;background:rgba(28,28,30,.92);color:#fff;padding:10px 16px;border-radius:14px;font-size:14px;font-weight:500;max-width:90vw;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.on{opacity:1}
+.foot{text-align:center;font-size:12px;color:var(--muted);margin:20px 16px}
+</style>
+</head>
+<body>
+
+<!-- ============ LOCK SCREEN ============ -->
+<div id="lock" class="lock" hidden>
+  <form class="box" id="lockForm" autocomplete="off">
+    <img src="apple-touch-icon.png" alt="">
+    <h1 id="lockTitle">Clubhouse</h1>
+    <div id="lockSub" style="opacity:.85">Enter your passcode</div>
+    <label class="f" for="pw1" style="color:rgba(255,255,255,.7);text-align:left" id="pw1lbl">Passcode</label>
+    <input id="pw1" class="in" type="password" inputmode="text" autocomplete="current-password" placeholder="Passcode">
+    <div id="pw2wrap" hidden>
+      <label class="f" for="pw2" style="color:rgba(255,255,255,.7);text-align:left">Confirm passcode</label>
+      <input id="pw2" class="in" type="password" autocomplete="new-password" placeholder="Confirm passcode">
+    </div>
+    <div class="err" id="lockErr" aria-live="polite"></div>
+    <button class="btn" type="submit" id="lockBtn">Unlock</button>
+    <button class="link" type="button" id="forgotBtn">Forgotten passcode?</button>
+  </form>
+</div>
+
+<!-- ============ APP ============ -->
+<div id="app" hidden>
+  <header class="hero">
+    <div class="wrap">
+      <div class="row between">
+        <div class="date" id="heroDate"></div>
+        <div class="row" style="gap:8px">
+          <button class="iconbtn" type="button" data-act="lock" aria-label="Lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
+          <button class="iconbtn" type="button" data-act="settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+        </div>
+      </div>
+      <h1 id="greet">Hello</h1>
+      <div class="sub" id="heroSub">&nbsp;</div>
+      <div style="height:26px"></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- TODAY -->
+    <section data-tab="today">
+      <div class="card lift" id="wxCard">
+        <h2><svg class="flag" viewBox="0 0 16 16"><path fill="currentColor" d="M4 1h1.4v14H4z"/><path fill="currentColor" d="M5.4 1.5 13 4.3 5.4 7.2z"/></svg>Conditions<span class="right small" id="wxPlace"></span></h2>
+        <div id="wx"><div class="skel"></div></div>
+      </div>
+      <div class="card" id="tubeCard">
+        <h2><svg class="flag" viewBox="0 0 16 16"><path fill="currentColor" d="M4 1h1.4v14H4z"/><path fill="currentColor" d="M5.4 1.5 13 4.3 5.4 7.2z"/></svg>Central line<span class="right small" id="tubeAt"></span></h2>
+        <div id="tube"><div class="skel"></div></div>
+      </div>
+      <div class="card" id="sleepCard">
+        <h2><svg class="flag" viewBox="0 0 16 16"><path fill="currentColor" d="M4 1h1.4v14H4z"/><path fill="currentColor" d="M5.4 1.5 13 4.3 5.4 7.2z"/></svg>Sleep<span class="right small">Last night</span></h2>
+        <div id="sleepQuick"></div>
+      </div>
+      <div class="tiles" id="tiles"></div>
+    </section>
+
+    <!-- HABITS -->
+    <section data-tab="habits" hidden>
+      <div class="section-title">Habits</div>
+      <div class="card">
+        <h2>Gym<span class="right small" id="gymMonthLbl"></span></h2>
+        <div class="row between">
+          <button class="btn plain sm" type="button" data-act="cal-prev" aria-label="Previous month">‹</button>
+          <b id="calTitle"></b>
+          <button class="btn plain sm" type="button" data-act="cal-next" aria-label="Next month">›</button>
+        </div>
+        <div class="cal" id="cal" role="grid"></div>
+        <div class="stats" id="gymStats"></div>
+      </div>
+      <div class="card">
+        <h2>Sleep trends</h2>
+        <div class="seg" role="group" aria-label="Range" id="sleepRange">
+          <button type="button" data-range="14" aria-pressed="false">14 nights</button>
+          <button type="button" data-range="30" aria-pressed="true">30 nights</button>
+          <button type="button" data-range="90" aria-pressed="false">90 nights</button>
+        </div>
+        <div id="sleepChart" style="margin-top:12px"></div>
+        <div class="stats" id="sleepStats"></div>
+        <div class="divider"></div>
+        <form id="sleepForm" class="row wrapf" style="align-items:flex-end">
+          <div class="grow" style="min-width:140px"><label class="f" for="sDate">Night ending</label><input class="in" type="date" id="sDate"></div>
+          <div style="width:110px"><label class="f" for="sHrs">Hours</label><input class="in num" type="number" id="sHrs" min="0" max="16" step="0.25" inputmode="decimal"></div>
+          <button class="btn" type="submit">Save</button>
+        </form>
+        <div class="err" id="sleepErr" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ARSENAL -->
+    <section data-tab="arsenal" hidden>
+      <div class="section-title row between"><span>Arsenal</span><button class="btn plain sm" type="button" data-act="ars-refresh">Refresh</button></div>
+      <div id="ars"><div class="card"><div class="skel"></div></div></div>
+    </section>
+
+    <!-- LIFE -->
+    <section data-tab="life" hidden>
+      <div class="section-title">Life admin</div>
+      <div class="card">
+        <h2>Mortgage</h2>
+        <div id="mort"></div>
+        <details id="mortEdit">
+          <summary>Edit mortgage details</summary>
+          <form id="mortForm" autocomplete="off">
+            <label class="f" for="mLender">Lender</label><input class="in" id="mLender" placeholder="e.g. Nationwide">
+            <div class="grid2">
+              <div><label class="f" for="mOrig">Original loan (£)</label><input class="in num" id="mOrig" inputmode="decimal"></div>
+              <div><label class="f" for="mBal">Current balance (£)</label><input class="in num" id="mBal" inputmode="decimal"></div>
+              <div><label class="f" for="mRate">Interest rate (%)</label><input class="in num" id="mRate" inputmode="decimal"></div>
+              <div><label class="f" for="mPay">Monthly payment (£)</label><input class="in num" id="mPay" inputmode="decimal"></div>
+              <div><label class="f" for="mFix">Fixed rate ends</label><input class="in" type="date" id="mFix"></div>
+              <div><label class="f" for="mEnd">Mortgage term ends</label><input class="in" type="date" id="mEnd"></div>
+            </div>
+            <div class="err" id="mortErr" aria-live="polite"></div>
+            <button class="btn" type="submit" style="margin-top:12px;width:100%">Save mortgage</button>
+          </form>
+        </details>
+        <details id="mortLogWrap">
+          <summary>Log a statement balance</summary>
+          <form id="mortLogForm" class="row wrapf" style="align-items:flex-end">
+            <div class="grow" style="min-width:130px"><label class="f" for="mlDate">Date</label><input class="in" type="date" id="mlDate"></div>
+            <div class="grow" style="min-width:120px"><label class="f" for="mlBal">Balance (£)</label><input class="in num" id="mlBal" inputmode="decimal"></div>
+            <button class="btn" type="submit">Add</button>
+          </form>
+          <div class="err" id="mlErr" aria-live="polite"></div>
+          <div id="mortLog"></div>
+        </details>
+      </div>
+
+      <div class="card">
+        <h2>Renewals<span class="right small" id="renCount"></span></h2>
+        <div id="renList"></div>
+        <div class="divider"></div>
+        <div class="small muted" style="margin-bottom:6px">Quick add</div>
+        <div class="row wrapf" style="gap:6px" id="renChips"></div>
+        <form id="renForm" autocomplete="off">
+          <input type="hidden" id="rId">
+          <div class="grid2">
+            <div><label class="f" for="rName">What</label><input class="in" id="rName" placeholder="e.g. Car insurance"></div>
+            <div><label class="f" for="rDate">Due date</label><input class="in" type="date" id="rDate"></div>
+          </div>
+          <label class="f" for="rNote">Note (optional)</label><input class="in" id="rNote" placeholder="Provider, policy no., etc.">
+          <label class="row small" style="margin-top:10px;gap:8px"><input type="checkbox" id="rYearly" checked> Repeats yearly</label>
+          <div class="err" id="renErr" aria-live="polite"></div>
+          <div class="row" style="margin-top:10px"><button class="btn grow" type="submit" id="rSave">Add renewal</button><button class="btn plain" type="button" data-act="ren-cancel" id="rCancel" hidden>Cancel</button></div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Name change checklist<span class="right small" id="chkCount"></span></h2>
+        <div class="bar" style="margin-bottom:6px"><i id="chkBar" style="width:0"></i></div>
+        <div id="chkList"></div>
+        <form id="chkForm" class="row" style="margin-top:10px" autocomplete="off">
+          <input class="in grow" id="chkNew" placeholder="Add your own item">
+          <button class="btn" type="submit">Add</button>
+        </form>
+        <div class="row between" style="margin-top:8px">
+          <button class="btn plain sm" type="button" data-act="chk-edit" id="chkEditBtn">Edit list</button>
+          <button class="btn danger sm" type="button" data-act="chk-reset" id="chkResetBtn" hidden>Restore default list</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="foot">Your data is stored only on this device · <span id="ver">v1.0</span></div>
+  </main>
+
+  <nav class="tabbar" aria-label="Sections">
+    <div class="in2" role="tablist">
+      <button type="button" role="tab" data-tab-btn="today" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v18"/><path d="M7 4l11 4-11 4"/><ellipse cx="9" cy="20.5" rx="6" ry="1.5"/></svg>Today</button>
+      <button type="button" role="tab" data-tab-btn="habits" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/></svg>Habits</button>
+      <button type="button" role="tab" data-tab-btn="arsenal" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="M8 13h8M10 13v-3h6"/></svg>Arsenal</button>
+      <button type="button" role="tab" data-tab-btn="life" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>Life</button>
+    </div>
+  </nav>
+</div>
+
+<!-- Settings sheet -->
+<div class="modal" id="settings" hidden role="dialog" aria-modal="true" aria-labelledby="setTitle">
+  <div class="sheet">
+    <div class="row between"><b id="setTitle" style="font-size:20px">Settings</b><button class="btn plain sm" type="button" data-act="settings-close">Done</button></div>
+    <form id="setForm" autocomplete="off">
+      <h3>You</h3>
+      <div class="card">
+        <label class="f" for="stName">First name</label><input class="in" id="stName">
+        <div class="grid2">
+          <div><label class="f" for="stSleep">Sleep target (hrs)</label><input class="in num" id="stSleep" type="number" min="4" max="12" step="0.25" inputmode="decimal"></div>
+          <div><label class="f" for="stGym">Gym target / week</label><input class="in num" id="stGym" type="number" min="1" max="7" step="1" inputmode="numeric"></div>
+        </div>
+      </div>
+      <h3>Weather location</h3>
+      <div class="card">
+        <label class="f" for="stPlace">Label</label><input class="in" id="stPlace">
+        <div class="grid2">
+          <div><label class="f" for="stLat">Latitude</label><input class="in num" id="stLat" inputmode="decimal"></div>
+          <div><label class="f" for="stLon">Longitude</label><input class="in num" id="stLon" inputmode="decimal"></div>
+        </div>
+      </div>
+      <h3>Tube</h3>
+      <div class="card">
+        <div class="grid2">
+          <div><label class="f" for="stWalkD">Walk to Debden (mins)</label><input class="in num" id="stWalkD" type="number" min="0" max="60" inputmode="numeric" placeholder="Optional"></div>
+          <div><label class="f" for="stWalkB">Walk to Bond St (mins)</label><input class="in num" id="stWalkB" type="number" min="0" max="60" inputmode="numeric" placeholder="Optional"></div>
+        </div>
+        <label class="f" for="stKey">TfL app key (optional, raises rate limits)</label><input class="in" id="stKey" placeholder="Leave blank to use anonymous access">
+      </div>
+      <h3>Security</h3>
+      <div class="card">
+        <label class="f" for="stLock">Auto-lock after (minutes in background)</label><input class="in num" id="stLock" type="number" min="1" max="1440" inputmode="numeric">
+        <div class="err" id="setErr" aria-live="polite"></div>
+        <button class="btn" type="submit" style="width:100%;margin-top:12px">Save settings</button>
+      </div>
+    </form>
+    <h3>Passcode</h3>
+    <form class="card" id="pwForm" autocomplete="off">
+      <label class="f" for="pwOld">Current passcode</label><input class="in" type="password" id="pwOld" autocomplete="current-password">
+      <label class="f" for="pwNew">New passcode</label><input class="in" type="password" id="pwNew" autocomplete="new-password">
+      <label class="f" for="pwNew2">Confirm new passcode</label><input class="in" type="password" id="pwNew2" autocomplete="new-password">
+      <div class="err" id="pwErr" aria-live="polite"></div>
+      <button class="btn ghost" type="submit" style="width:100%;margin-top:12px">Change passcode</button>
+    </form>
+    <h3>Backup</h3>
+    <div class="card">
+      <div class="small muted">Everything lives on this iPhone. Export a backup now and then (e.g. to iCloud Drive / Files).</div>
+      <div class="row wrapf" style="margin-top:10px">
+        <button class="btn ghost grow" type="button" data-act="export">Export backup</button>
+        <button class="btn plain grow" type="button" data-act="copy">Copy backup</button>
+      </div>
+      <label class="f" for="importFile">Restore from backup file</label>
+      <input class="in" type="file" id="importFile" accept="application/json,.json">
+      <div class="err" id="impErr" aria-live="polite"></div>
+      <div class="divider"></div>
+      <button class="btn danger" type="button" data-act="wipe">Erase all dashboard data</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+'use strict';
+const VERSION = '1.0';
+
+/* ---------------- helpers ---------------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2, '0');
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parseYmd = s => { if (!/^\d{4}-\d{2}-\d{2}$/.test(s || '')) return null; const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const dayDiff = (a, b) => Math.round((parseYmd(ymd(b)) - parseYmd(ymd(a))) / 864e5);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const num = v => { const n = parseFloat(String(v ?? '').replace(/[£,\s]/g, '')); return Number.isFinite(n) ? n : NaN; };
+const gbp = (v, dp = 0) => Number.isFinite(v) ? '£' + v.toLocaleString('en-GB', {minimumFractionDigits: dp, maximumFractionDigits: dp}) : '—';
+const fmtDate = (d, o = {day:'numeric', month:'short', year:'numeric'}) => d ? d.toLocaleDateString('en-GB', o) : '—';
+const fmtTime = d => d.toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit'});
+const fmtH = h => { if (!Number.isFinite(h)) return '—'; const m = Math.round(h * 60); return `${Math.floor(m/60)}h ${pad(m % 60)}m`; };
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : NaN;
+const ord = n => { const s = ['th','st','nd','rd'], v = n % 100; return n + (s[(v-20)%10] || s[v] || s[0]); };
+const monthsDiff = (a, b) => (b.getFullYear()-a.getFullYear())*12 + (b.getMonth()-a.getMonth()) - (b.getDate() < a.getDate() ? 1 : 0);
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+
+async function getJSON(url, ms = 12000) {
+  const c = new AbortController(); const t = setTimeout(() => c.abort(), ms);
+  try { const r = await fetch(url, {signal: c.signal, cache: 'no-store'}); if (!r.ok) throw new Error('HTTP ' + r.status); return await r.json(); }
+  catch (e) { throw new Error(e.name === 'AbortError' ? 'timed out' : (e.message || 'network error')); }
+  finally { clearTimeout(t); }
+}
+let toastT;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2200); }
+const errBox = (title, msg) => `<div class="small"><b>${esc(title)}</b><div class="muted">${esc(msg || 'Check your connection and pull to refresh.')}</div></div>`;
+
+/* ---------------- state ---------------- */
+const KEY = 'clubhouse.v1', PWKEY = 'clubhouse.pw', UNLOCK = 'clubhouse.unlocked';
+const CHECK_DEFAULT = [
+  'Confirm what evidence you need — Marriage certificate vs deed poll: going from a double-barrelled name to one half of it may need a deed poll. Check with HM Passport Office first.',
+  'Get the documents — Certified copies of your marriage certificate and/or a deed poll (enrolled or unenrolled).',
+  'Passport — HM Passport Office. Do this before booking any travel; tickets must match your passport.',
+  'Driving licence — DVLA (free to update).',
+  'Vehicle logbook (V5C) — DVLA.',
+  'Employer — HR and payroll, plus work email/IT accounts.',
+  'HMRC — Update via your Personal Tax Account.',
+  'Bank current accounts and debit cards',
+  'Credit cards and any loans',
+  'Mortgage lender',
+  'HM Land Registry — Update the name on your property title.',
+  'Savings, ISAs and investment platforms',
+  'Pensions — Workplace and any personal pensions.',
+  'Electoral register — Via your local council.',
+  'Council tax',
+  'GP / NHS record, dentist and optician',
+  'Utilities, broadband and mobile phone',
+  'Home and car insurance',
+  'Professional body membership',
+  'Golf club and England Golf (WHS handicap record)',
+  'Loyalty schemes, frequent-flyer and travel accounts',
+  'Will, life cover and nominated beneficiaries',
+  'Online accounts, email signature and LinkedIn'
+];
+const defaultChecklist = () => CHECK_DEFAULT.map((t, i) => ({id: 'd' + i, text: t, done: false, doneDate: null}));
+const DEFAULTS = {
+  settings: {name: 'Dan', place: 'Debden', lat: 51.6455, lon: 0.0838, walkD: '', walkB: '', tflKey: '', sleepTarget: 7.5, gymTarget: 3, lockMins: 15},
+  gym: {}, sleep: {}, mortgage: null, mortgageLog: [], renewals: [], checklist: null,
+  ui: {dir: {debden: 'E', bond: 'E'}}, cache: {}
+};
+function hydrate(s) {
+  const d = JSON.parse(JSON.stringify(DEFAULTS));
+  if (!s || typeof s !== 'object') { d.checklist = defaultChecklist(); return d; }
+  const o = Object.assign(d, s);
+  o.settings = Object.assign({}, DEFAULTS.settings, s.settings || {});
+  o.ui = Object.assign({}, DEFAULTS.ui, s.ui || {}); o.ui.dir = Object.assign({}, DEFAULTS.ui.dir, (s.ui || {}).dir || {});
+  o.gym = o.gym || {}; o.sleep = o.sleep || {}; o.renewals = Array.isArray(o.renewals) ? o.renewals : [];
+  o.mortgageLog = Array.isArray(o.mortgageLog) ? o.mortgageLog : []; o.cache = o.cache || {};
+  if (!Array.isArray(o.checklist)) o.checklist = defaultChecklist();
+  return o;
+}
+let S;
+try { S = hydrate(JSON.parse(localStorage.getItem(KEY))); } catch (e) { S = hydrate(null); }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('Could not save on this device'); } }
+
+/* ---------------- passcode ---------------- */
+async function hashPw(pw) {
+  const salt = 'clubhouse·v1·';
+  if (window.crypto && crypto.subtle && window.isSecureContext) {
+    const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(salt + pw));
+    return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+  }
+  let h = 2166136261; for (const ch of salt + pw) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619) >>> 0; }
+  return 'fnv' + h.toString(16);
+}
+const hasPw = () => !!localStorage.getItem(PWKEY);
+function showLock() {
+  $('#app').hidden = true; $('#settings').hidden = true; $('#lock').hidden = false;
+  const setup = !hasPw();
+  $('#lockTitle').textContent = setup ? 'Welcome to your Clubhouse' : 'Clubhouse';
+  $('#lockSub').textContent = setup ? 'Create a passcode to protect this dashboard' : 'Enter your passcode';
+  $('#pw2wrap').hidden = !setup; $('#forgotBtn').hidden = setup;
+  $('#lockBtn').textContent = setup ? 'Create passcode' : 'Unlock';
+  $('#pw1').setAttribute('autocomplete', setup ? 'new-password' : 'current-password');
+  $('#pw1').value = ''; $('#pw2').value = ''; $('#lockErr').textContent = '';
+  setTimeout(() => $('#pw1').focus(), 50);
+}
+function lockNow() { sessionStorage.removeItem(UNLOCK); showLock(); }
+$('#lockForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const p1 = $('#pw1').value, err = $('#lockErr');
+  if (!hasPw()) {
+    if (p1.length < 4) { err.textContent = 'Use at least 4 characters.'; return; }
+    if (p1 !== $('#pw2').value) { err.textContent = 'Passcodes don’t match.'; return; }
+    localStorage.setItem(PWKEY, await hashPw(p1));
+  } else if (await hashPw(p1) !== localStorage.getItem(PWKEY)) {
+    err.textContent = 'Incorrect passcode.'; $('#pw1').value = ''; return;
+  }
+  sessionStorage.setItem(UNLOCK, '1'); openApp();
+});
+$('#forgotBtn').addEventListener('click', () => {
+  if (confirm('The passcode can’t be recovered. Reset it and ERASE all dashboard data on this device?\n\n(Tip: restore afterwards from an exported backup.)')) {
+    localStorage.removeItem(PWKEY); localStorage.removeItem(KEY); S = hydrate(null); showLock();
+  }
+});
+let hiddenAt = 0;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { hiddenAt = Date.now(); return; }
+  if (sessionStorage.getItem(UNLOCK) && hiddenAt && Date.now() - hiddenAt > (num(S.settings.lockMins) || 15) * 60000) { lockNow(); return; }
+  if (!$('#app').hidden) { renderAll(); refreshLive(true); }
+});
+
+/* ---------------- navigation ---------------- */
+let tab = sessionStorage.getItem('clubhouse.tab') || 'today';
+function setTab(t) {
+  tab = t; sessionStorage.setItem('clubhouse.tab', t);
+  $$('section[data-tab]').forEach(s => s.hidden = s.dataset.tab !== t);
+  $$('[data-tab-btn]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tabBtn === t)));
+  window.scrollTo({top: 0});
+  if (t === 'arsenal') loadArsenal(false);
+}
+$$('[data-tab-btn]').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tabBtn)));
+
+/* ---------------- header ---------------- */
+function renderHero() {
+  const now = new Date(), h = now.getHours();
+  const part = h < 5 ? 'Late one' : h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
+  const nm = (S.settings.name || '').trim();
+  $('#greet').textContent = nm ? `${part}, ${nm}` : part;
+  $('#heroDate').textContent = now.toLocaleDateString('en-GB', {weekday: 'long', day: 'numeric', month: 'long'});
+  const gymDone = !!S.gym[ymd(now)];
+  const bits = [];
+  if (WX && WX.current) bits.push(`${Math.round(WX.current.temperature_2m)}° in ${S.settings.place || 'town'}`);
+  if (TUBE.statusText) bits.push(`Central: ${TUBE.statusText}`);
+  bits.push(gymDone ? 'Gym ✓' : (now.getDay() === 0 || now.getDay() === 6 ? 'Tee time?' : 'Gym not logged'));
+  $('#heroSub').textContent = bits.join(' · ');
+}
+
+/* ---------------- weather ---------------- */
+const WMO = {0:['☀️','Clear'],1:['🌤️','Mainly clear'],2:['⛅','Partly cloudy'],3:['☁️','Overcast'],45:['🌫️','Fog'],48:['🌫️','Freezing fog'],
+  51:['🌦️','Light drizzle'],53:['🌦️','Drizzle'],55:['🌧️','Heavy drizzle'],56:['🌧️','Freezing drizzle'],57:['🌧️','Freezing drizzle'],
+  61:['🌦️','Light rain'],63:['🌧️','Rain'],65:['🌧️','Heavy rain'],66:['🌧️','Freezing rain'],67:['🌧️','Freezing rain'],
+  71:['🌨️','Light snow'],73:['🌨️','Snow'],75:['❄️','Heavy snow'],77:['🌨️','Snow grains'],80:['🌦️','Light showers'],81:['🌧️','Showers'],
+  82:['⛈️','Violent showers'],85:['🌨️','Snow showers'],86:['❄️','Heavy snow showers'],95:['⛈️','Thunderstorm'],96:['⛈️','Thunder & hail'],99:['⛈️','Thunder & hail']};
+function wmo(code, isDay) {
+  const r = WMO[code] || ['🌡️', '—'];
+  if (isDay === 0 && (code === 0 || code === 1)) return ['🌙', r[1]];
+  if (isDay === 0 && code === 2) return ['☁️', r[1]];
+  return r;
+}
+const intensity = mm => mm < 1 ? 'Light' : mm < 4 ? 'Moderate' : 'Heavy';
+let WX = S.cache.wx ? S.cache.wx.j : null, wxAt = S.cache.wx ? S.cache.wx.at : 0, wxErr = null, wxBusy = false;
+async function loadWeather(force) {
+  if (wxBusy || (!force && WX && Date.now() - wxAt < 15 * 60000)) return;
+  wxBusy = true;
+  const s = S.settings, lat = num(s.lat), lon = num(s.lon);
+  const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}` +
+    `&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_gusts_10m,is_day` +
+    `&hourly=temperature_2m,precipitation_probability,precipitation,weather_code,is_day` +
+    `&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,sunrise,sunset` +
+    `&timezone=Europe%2FLondon&forecast_days=4&wind_speed_unit=mph`;
+  try { WX = await getJSON(url); wxAt = Date.now(); wxErr = null; S.cache.wx = {j: WX, at: wxAt}; save(); }
+  catch (e) { wxErr = e.message; }
+  wxBusy = false; renderWeather(); renderHero();
+}
+function hourIdx(h, d, hr) { return (h.time || []).indexOf(`${ymd(d)}T${pad(hr)}:00`); }
+function rainWindows(h, a, b) {
+  const wins = []; let cur = null, maxP = 0, maxMm = 0;
+  for (let i = a; i < b; i++) {
+    const p = h.precipitation_probability[i] ?? 0, mm = h.precipitation[i] ?? 0;
+    maxP = Math.max(maxP, p); maxMm = Math.max(maxMm, mm);
+    if (p >= 40 && mm >= 0.1) {
+      if (!cur) { cur = {from: i, to: i, peakMm: mm, peakP: p}; wins.push(cur); }
+      else { cur.to = i; cur.peakMm = Math.max(cur.peakMm, mm); cur.peakP = Math.max(cur.peakP, p); }
+    } else cur = null;
+  }
+  return {wins, maxP, maxMm};
+}
+const hLabel = (h, i) => h.time[i].slice(11, 16);
+const hEnd = (h, i) => `${pad((+h.time[i].slice(11, 13) + 1) % 24)}:00`;
+function commute(h, label, hours, cutH, cutM) {
+  const now = new Date(); let day = new Date(now); const cut = new Date(now); cut.setHours(cutH, cutM, 0, 0);
+  if (now > cut) day = addDays(day, 1);
+  while (day.getDay() === 0 || day.getDay() === 6) day = addDays(day, 1);
+  const idx = hours.map(x => hourIdx(h, day, x)).filter(i => i >= 0);
+  if (!idx.length) return `<div><span class="small muted">${label}</span><b>—</b></div>`;
+  const p = Math.max(...idx.map(i => h.precipitation_probability[i] ?? 0)), mm = Math.max(...idx.map(i => h.precipitation[i] ?? 0));
+  const t = Math.round(avg(idx.map(i => h.temperature_2m[i])));
+  const dd = dayDiff(now, day), when = dd === 0 ? 'Today' : dd === 1 ? 'Tomorrow' : day.toLocaleDateString('en-GB', {weekday: 'short'});
+  const verdict = (p < 20 && mm < 0.1) ? 'Dry' : `${p >= 40 ? '☂️ ' : ''}${p}%${mm >= 0.1 ? ' · ' + intensity(mm).toLowerCase() : ''}`;
+  return `<div><span class="small muted">${label} · ${when}</span><b>${verdict}</b><span class="small muted num">${t}°</span></div>`;
+}
+function renderWeather() {
+  const el = $('#wx'); $('#wxPlace').textContent = S.settings.place || '';
+  if (!WX || !WX.hourly) { el.innerHTML = wxErr ? errBox('Weather unavailable', wxErr) : '<div class="skel"></div>'; return; }
+  const c = WX.current || {}, h = WX.hourly, d = WX.daily || {}, now = new Date();
+  let idx = hourIdx(h, now, now.getHours()); const stale = idx < 0; if (stale) idx = 0;
+  let ti = (d.time || []).indexOf(ymd(now)); if (ti < 0) ti = 0;
+  const [ico, label] = wmo(c.weather_code, c.is_day);
+  let end = (h.time || []).findIndex(t => t.startsWith(ymd(addDays(now, 1)))); if (end < 0) end = h.time.length;
+  const r = rainWindows(h, idx, Math.max(end, idx + 1));
+  let rain;
+  if (r.wins.length) {
+    const w = r.wins[0];
+    rain = {cls: 'wet', i: '☂️', t: `Rain ${hLabel(h, w.from)}–${hEnd(h, w.to)} · ${intensity(w.peakMm)} (up to ${w.peakMm.toFixed(1)} mm/h, ${w.peakP}% chance)` + (r.wins.length > 1 ? ` · plus ${plural(r.wins.length - 1, 'later spell')}` : '')};
+  } else if (r.maxP >= 20) rain = {cls: 'maybe', i: '🌂', t: `Mostly dry · small chance of a shower (max ${r.maxP}%)`};
+  else rain = {cls: 'dry', i: '⛳', t: now.getHours() >= 21 ? 'Dry for the rest of the night' : 'Dry for the rest of the day'};
+  const wind = Math.round(c.wind_speed_10m ?? 0), gust = Math.round(c.wind_gusts_10m ?? 0);
+  const club = wind >= 20 ? ' · two-club wind' : wind >= 10 ? ' · one-club wind' : '';
+  let tmr = '';
+  if (now.getHours() >= 17 && d.time && d.time[ti + 1]) {
+    tmr = `<div class="small muted" style="margin-top:8px">Tomorrow: high ${Math.round(d.temperature_2m_max[ti + 1])}°, low ${Math.round(d.temperature_2m_min[ti + 1])}°, ${d.precipitation_probability_max[ti + 1] ?? 0}% chance of rain</div>`;
+  }
+  let hrs = '';
+  for (let i = idx; i < Math.min(idx + 13, h.time.length); i++) {
+    const p = h.precipitation_probability[i] ?? 0, mm = h.precipitation[i] ?? 0;
+    const [e] = wmo(h.weather_code[i], h.is_day ? h.is_day[i] : 1);
+    hrs += `<div class="hr"><div class="muted">${i === idx ? 'Now' : h.time[i].slice(11, 13)}</div><div class="e">${e}</div><div class="t num">${Math.round(h.temperature_2m[i])}°</div>
+      <div class="pb"><i style="height:${Math.max(2, p * 0.26)}px;opacity:${mm >= 0.1 ? 1 : .45}"></i></div><div class="pp num">${p}%</div></div>`;
+  }
+  el.innerHTML = `
+    <div class="wx-top">
+      <div class="wx-ico" aria-hidden="true">${ico}</div>
+      <div class="grow">
+        <div class="wx-temp num">${Math.round(c.temperature_2m)}°</div>
+        <div class="wx-meta">${esc(label)} · feels ${Math.round(c.apparent_temperature)}°</div>
+      </div>
+      <div style="text-align:right" class="small">
+        <div><b class="num">H ${Math.round(d.temperature_2m_max[ti])}°</b> <span class="muted num">L ${Math.round(d.temperature_2m_min[ti])}°</span></div>
+        <div class="num">☔ ${d.precipitation_probability_max[ti] ?? 0}% today</div>
+        <div class="muted num">💨 ${wind} mph${gust > wind + 5 ? `, gusts ${gust}` : ''}</div>
+      </div>
+    </div>
+    ${club ? `<div class="small" style="margin-top:6px;color:var(--sand);font-weight:600">⛳ ${wind} mph${club}</div>` : ''}
+    <div class="rainline ${rain.cls}"><span aria-hidden="true">${rain.i}</span><span>${esc(rain.t)}</span></div>
+    <div class="commute">
+      ${commute(h, 'Out 06:00–07:15', [6, 7], 7, 15)}
+      ${commute(h, 'Home 17:30–18:30', [17, 18], 18, 30)}
+    </div>
+    <div class="hours" aria-label="Hourly forecast">${hrs}</div>
+    ${tmr}
+    <div class="tiny muted" style="margin-top:8px">${stale ? 'Showing last saved forecast · ' : ''}Updated ${fmtTime(new Date(wxAt))}${wxErr ? ' · offline' : ''} · Open-Meteo</div>`;
+}
+
+/* ---------------- tube ---------------- */
+const STATIONS = {debden: {id: '940GZZLUDBN', name: 'Debden', walk: 'walkD'}, bond: {id: '940GZZLUBND', name: 'Bond Street', walk: 'walkB'}};
+const TUBE = {status: null, statusText: '', arr: {}, at: 0, err: null, busy: false};
+let manualSt = null; // {st, at}
+const curStation = () => (manualSt && Date.now() - manualSt.at < 2 * 3600e3) ? manualSt.st : (new Date().getHours() >= 12 ? 'bond' : 'debden');
+const tflQ = () => S.settings.tflKey ? `?app_key=${encodeURIComponent(S.settings.tflKey.trim())}` : '';
+async function loadTube() {
+  if (TUBE.busy) { TUBE.again = true; return; } TUBE.busy = true; TUBE.again = false;
+  const st = curStation();
+  const [s, a] = await Promise.allSettled([
+    getJSON(`https://api.tfl.gov.uk/Line/central/Status${tflQ()}`),
+    getJSON(`https://api.tfl.gov.uk/StopPoint/${STATIONS[st].id}/Arrivals${tflQ()}`)
+  ]);
+  if (s.status === 'fulfilled' && Array.isArray(s.value) && s.value[0]) TUBE.status = s.value[0].lineStatuses || [];
+  if (a.status === 'fulfilled' && Array.isArray(a.value)) TUBE.arr[st] = a.value.filter(x => !x.lineId || x.lineId === 'central');
+  TUBE.err = (s.status === 'rejected' && a.status === 'rejected') ? (a.reason && a.reason.message) : null;
+  if (s.status === 'fulfilled' || a.status === 'fulfilled') TUBE.at = Date.now();
+  TUBE.busy = false; renderTube(); renderHero();
+  if (TUBE.again) loadTube();
+}
+const dirOf = a => /east/i.test(a.platformName || '') ? 'E' : /west/i.test(a.platformName || '') ? 'W' : '?';
+const cleanDest = a => (a.destinationName || a.towards || 'Check front of train').replace(/ Underground Station$/i, '').replace(/^Central Line/i, '').trim() || 'Check front of train';
+function statusClass(desc) { return /good/i.test(desc) ? 'good' : /severe|suspend|closed|closure/i.test(desc) ? 'bad' : 'warn'; }
+function renderTube() {
+  const el = $('#tube');
+  if (!TUBE.at && !TUBE.err) { el.innerHTML = '<div class="skel"></div>'; return; }
+  if (!TUBE.at && TUBE.err) { el.innerHTML = errBox('TfL data unavailable', TUBE.err); return; }
+  const st = curStation(), dir = S.ui.dir[st] || 'E';
+  // status
+  let statusHtml = '<span class="pill neutral">Status unknown</span>', reasons = '';
+  if (TUBE.status && TUBE.status.length) {
+    const descs = [...new Set(TUBE.status.map(x => x.statusSeverityDescription))];
+    TUBE.statusText = descs.join(', ');
+    const worst = descs.map(statusClass).sort((a, b) => ['bad','warn','good'].indexOf(a) - ['bad','warn','good'].indexOf(b))[0];
+    statusHtml = `<span class="pill ${worst}"><span class="dot"></span>${esc(TUBE.statusText)}</span>`;
+    const rs = [...new Set(TUBE.status.map(x => (x.reason || '').replace(/^CENTRAL LINE:\s*/i, '').trim()).filter(Boolean))];
+    if (rs.length) reasons = `<details class="reason"><summary>What’s happening</summary>${rs.map(r => `<p>${esc(r)}</p>`).join('')}</details>`;
+  }
+  // arrivals
+  const arr = (TUBE.arr[st] || []).map(a => ({...a, ms: new Date(a.expectedArrival) - Date.now()})).filter(a => a.ms > -45000);
+  const seen = new Set();
+  const list = arr.filter(a => { const d = dirOf(a); return d === dir || d === '?'; })
+    .sort((a, b) => a.ms - b.ms)
+    .filter(a => { const k = `${a.platformName}|${cleanDest(a)}|${Math.round(a.ms / 40000)}`; if (seen.has(k)) return false; seen.add(k); return true; })
+    .slice(0, 4);
+  const walk = num(S.settings[STATIONS[st].walk]);
+  let hint = '';
+  if (list.length && Number.isFinite(walk) && walk > 0) {
+    const catchable = list.find(a => a.ms / 60000 >= walk);
+    if (catchable) { const leave = Math.floor(catchable.ms / 60000 - walk); hint = `<div class="hint">🚶 Leave ${leave <= 0 ? 'now' : 'in ' + plural(leave, 'min')} for the ${fmtTime(new Date(catchable.expectedArrival))} to ${esc(cleanDest(catchable))}</div>`; }
+  }
+  const rows = list.length ? list.map(a => {
+    const m = Math.max(0, Math.round(a.ms / 60000));
+    const via = st === 'bond' && dir === 'E' ? (/epping|debden|theydon/i.test(cleanDest(a)) ? '<span class="tag">via Debden</span>' : '<span class="tag" style="background:var(--fill);color:var(--muted)">not Debden</span>') : '';
+    return `<div class="train"><div class="m num">${m === 0 ? 'Due' : m + '<small>min</small>'}</div><div class="d"><b>${esc(cleanDest(a))}</b><span class="small muted">${esc(a.platformName || '')} · ${fmtTime(new Date(a.expectedArrival))}</span></div>${via}</div>`;
+  }).join('') : `<div class="small muted" style="padding:10px 0">No ${dir === 'E' ? 'eastbound' : 'westbound'} trains predicted right now${TUBE.arr[st] ? '' : ' (no data yet)'}.</div>`;
+  el.innerHTML = `
+    <div class="row between wrapf"><span class="line-tag"><span class="rd" aria-hidden="true"></span>Central</span>${statusHtml}</div>
+    ${reasons}
+    <div class="row wrapf" style="margin-top:14px;gap:8px">
+      <div class="seg" style="flex:1 1 100%" role="group" aria-label="Station">
+        <button type="button" data-st="debden" aria-pressed="${st === 'debden'}">Debden</button>
+        <button type="button" data-st="bond" aria-pressed="${st === 'bond'}">Bond St</button>
+      </div>
+      <div class="seg" style="flex:1 1 100%" role="group" aria-label="Direction">
+        <button type="button" data-dir="E" aria-pressed="${dir === 'E'}">Eastbound</button>
+        <button type="button" data-dir="W" aria-pressed="${dir === 'W'}">Westbound</button>
+      </div>
+    </div>
+    <div class="trains" aria-live="polite">${rows}</div>
+    ${hint}`;
+  $('#tubeAt').textContent = TUBE.at ? `${STATIONS[st].name} · ${fmtTime(new Date(TUBE.at))}` : '';
+}
+$('#tube').addEventListener('click', e => {
+  const s = e.target.closest('[data-st]'), d = e.target.closest('[data-dir]');
+  if (s) { manualSt = {st: s.dataset.st, at: Date.now()}; renderTube(); loadTube(); }
+  if (d) { S.ui.dir[curStation()] = d.dataset.dir; save(); renderTube(); }
+});
+
+/* ---------------- sleep ---------------- */
+let sleepDraft = null;
+function sleepRow(n, endDate = new Date()) { const out = []; for (let i = n - 1; i >= 0; i--) { const d = addDays(endDate, -i), k = ymd(d); out.push({d, k, v: S.sleep[k]}); } return out; }
+function renderSleepQuick() {
+  const k = ymd(new Date()), cur = S.sleep[k], tgt = num(S.settings.sleepTarget) || 7.5;
+  if (sleepDraft == null) sleepDraft = Number.isFinite(cur) ? cur : tgt;
+  const saved = Number.isFinite(cur) && Math.abs(cur - sleepDraft) < 1e-9;
+  const days = sleepRow(7), vals = days.map(x => x.v).filter(Number.isFinite);
+  const prev = sleepRow(7, addDays(new Date(), -7)).map(x => x.v).filter(Number.isFinite);
+  const a7 = avg(vals), aPrev = avg(prev);
+  let trend = '';
+  if (vals.length >= 3 && prev.length >= 3) { const dlt = a7 - aPrev; trend = Math.abs(dlt) < 1/12 ? ' · steady vs last week' : ` · ${dlt > 0 ? '▲' : '▼'} ${fmtH(Math.abs(dlt)).replace(/^0h /, '')} vs last week`; }
+  const mx = Math.max(10, ...vals);
+  const bars = days.map((x, i) => `<div class="${i === 6 ? 'today' : ''}"><i class="${Number.isFinite(x.v) ? (x.v < tgt - 0.5 ? 'low' : '') : 'none'}" style="height:${Number.isFinite(x.v) ? Math.max(4, x.v / mx * 46) : 4}px" title="${x.k}: ${fmtH(x.v)}"></i>${x.d.toLocaleDateString('en-GB', {weekday: 'narrow'})}</div>`).join('');
+  $('#sleepQuick').innerHTML = `
+    <div class="row between">
+      <button class="btn plain round" type="button" data-act="sl-minus" aria-label="Decrease by 15 minutes">−</button>
+      <div style="text-align:center"><div class="big num" aria-live="polite">${fmtH(sleepDraft)}</div><div class="small muted">${saved ? '✓ Saved for last night' : 'Target ' + fmtH(tgt)}</div></div>
+      <button class="btn plain round" type="button" data-act="sl-plus" aria-label="Increase by 15 minutes">+</button>
+    </div>
+    <div class="row wrapf" style="justify-content:center;gap:6px;margin-top:10px">
+      ${[6, 6.5, 7, 7.5, 8, 8.5].map(v => `<button type="button" class="chip num" data-sl="${v}" aria-pressed="${Math.abs(sleepDraft - v) < 1e-9}">${v}h</button>`).join('')}
+    </div>
+    <button class="btn ${saved ? 'ghost' : ''}" type="button" data-act="sl-save" style="width:100%;margin-top:12px">${saved ? 'Update' : 'Log last night'}</button>
+    <div class="minibars" aria-label="Last 7 nights">${bars}</div>
+    <div class="small muted" style="margin-top:6px">${vals.length ? `7-night avg <b style="color:var(--text)">${fmtH(a7)}</b> · ${a7 >= tgt ? 'on target' : fmtH(tgt - a7).replace(/^0h /, '') + ' under target'}${trend}` : 'Log a few nights to see your trend.'}</div>`;
+}
+$('#sleepQuick').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.sl) sleepDraft = num(b.dataset.sl);
+  else if (b.dataset.act === 'sl-minus') sleepDraft = clamp(sleepDraft - 0.25, 0, 16);
+  else if (b.dataset.act === 'sl-plus') sleepDraft = clamp(sleepDraft + 0.25, 0, 16);
+  else if (b.dataset.act === 'sl-save') { S.sleep[ymd(new Date())] = sleepDraft; save(); toast(`Logged ${fmtH(sleepDraft)} for last night`); renderSleepTrends(); }
+  renderSleepQuick();
+});
+let sleepRange = 30;
+$('#sleepRange').addEventListener('click', e => { const b = e.target.closest('[data-range]'); if (!b) return; sleepRange = +b.dataset.range; $$('#sleepRange button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); renderSleepTrends(); });
+function renderSleepTrends() {
+  const tgt = num(S.settings.sleepTarget) || 7.5, days = sleepRow(sleepRange), vals = days.filter(x => Number.isFinite(x.v));
+  const W = 320, H = 140, pl = 26, pb = 18, mx = Math.max(10, ...vals.map(x => x.v));
+  const bw = (W - pl) / days.length, y = v => (H - pb) - v / mx * (H - pb - 8);
+  let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Sleep hours chart" style="display:block">`;
+  [0, 4, 8].forEach(g => { if (g <= mx) svg += `<line x1="${pl}" x2="${W}" y1="${y(g)}" y2="${y(g)}" stroke="currentColor" opacity=".08"/><text x="0" y="${y(g) + 4}" font-size="10" fill="currentColor" opacity=".5">${g}h</text>`; });
+  days.forEach((x, i) => {
+    const cx = pl + i * bw + bw * 0.15, w = Math.max(1.5, bw * 0.7);
+    if (Number.isFinite(x.v)) svg += `<rect x="${cx}" y="${y(x.v)}" width="${w}" height="${Math.max(1, (H - pb) - y(x.v))}" rx="${Math.min(3, w / 2)}" fill="${x.v < tgt - 0.5 ? 'var(--sand)' : 'var(--accent)'}"><title>${x.k}: ${fmtH(x.v)}</title></rect>`;
+    else svg += `<circle cx="${cx + w / 2}" cy="${H - pb - 2}" r="1.5" fill="currentColor" opacity=".25"/>`;
+    const step = days.length <= 14 ? 2 : days.length <= 30 ? 7 : 30;
+    if ((days.length - 1 - i) % step === 0) svg += `<text x="${i === days.length - 1 ? W : cx + w / 2}" y="${H - 4}" font-size="9.5" text-anchor="${i === days.length - 1 ? 'end' : 'middle'}" fill="currentColor" opacity=".55">${x.d.getDate()}/${x.d.getMonth() + 1}</text>`;
+  });
+  svg += `<line x1="${pl}" x2="${W}" y1="${y(tgt)}" y2="${y(tgt)}" stroke="var(--accent)" stroke-dasharray="4 4" opacity=".8"/><text x="${W}" y="${y(tgt) - 4}" font-size="10" text-anchor="end" fill="var(--accent)">target ${tgt}h</text></svg>`;
+  $('#sleepChart').innerHTML = vals.length ? svg : '<div class="small muted">No nights logged in this range yet.</div>';
+  const hit = vals.filter(x => x.v >= tgt).length;
+  // nights ending Sat/Sun mornings = Fri/Sat nights
+  const wkn = vals.filter(x => ![0, 6].includes(x.d.getDay())).map(x => x.v), wen = vals.filter(x => [0, 6].includes(x.d.getDay())).map(x => x.v);
+  $('#sleepStats').innerHTML = `
+    <div><b class="num">${fmtH(avg(vals.map(x => x.v)))}</b><span>Average</span></div>
+    <div><b class="num">${vals.length ? Math.round(hit / vals.length * 100) + '%' : '—'}</b><span>Nights on target</span></div>
+    <div><b class="num">${wkn.length && wen.length ? (avg(wen) - avg(wkn) >= 0 ? '+' : '−') + fmtH(Math.abs(avg(wen) - avg(wkn))).replace(/^0h /, '') : '—'}</b><span>Weekend vs weekday</span></div>`;
+}
+$('#sleepForm').addEventListener('submit', e => {
+  e.preventDefault(); const d = parseYmd($('#sDate').value), h = num($('#sHrs').value), er = $('#sleepErr');
+  if (!d) { er.textContent = 'Pick a date.'; return; }
+  if (d > new Date()) { er.textContent = 'That date is in the future.'; return; }
+  if (!Number.isFinite(h) || h < 0 || h > 16) { er.textContent = 'Enter hours between 0 and 16.'; return; }
+  er.textContent = ''; S.sleep[ymd(d)] = Math.round(h * 4) / 4; save(); toast(`Saved ${fmtH(S.sleep[ymd(d)])} for ${fmtDate(d, {day: 'numeric', month: 'short'})}`);
+  if (ymd(d) === ymd(new Date())) sleepDraft = S.sleep[ymd(d)];
+  renderSleepTrends(); renderSleepQuick();
+});
+
+/* ---------------- gym ---------------- */
+let calOff = 0;
+const weekStart = d => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); const wd = (x.getDay() + 6) % 7; return addDays(x, -wd); };
+function gymStats() {
+  const today = new Date(), tgt = clamp(Math.round(num(S.settings.gymTarget) || 3), 1, 7);
+  let streak = 0, d = S.gym[ymd(today)] ? today : addDays(today, -1);
+  while (S.gym[ymd(d)]) { streak++; d = addDays(d, -1); }
+  const ws = weekStart(today); let thisWeek = 0; for (let i = 0; i < 7; i++) if (S.gym[ymd(addDays(ws, i))]) thisWeek++;
+  let wkStreak = thisWeek >= tgt ? 1 : 0, w = addDays(ws, -7);
+  for (let n = 0; n < 260; n++) { let c = 0; for (let i = 0; i < 7; i++) if (S.gym[ymd(addDays(w, i))]) c++; if (c >= tgt) { wkStreak++; w = addDays(w, -7); } else break; }
+  const yr = Object.keys(S.gym).filter(k => S.gym[k] && k.startsWith(String(today.getFullYear()))).length;
+  return {streak, thisWeek, tgt, wkStreak, yr};
+}
+function renderGym() {
+  const now = new Date(), m = new Date(now.getFullYear(), now.getMonth() + calOff, 1);
+  $('#calTitle').textContent = m.toLocaleDateString('en-GB', {month: 'long', year: 'numeric'});
+  const first = (m.getDay() + 6) % 7, dim = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate();
+  let html = ['M','T','W','T','F','S','S'].map(x => `<div class="h" aria-hidden="true">${x}</div>`).join('');
+  for (let i = 0; i < first; i++) html += '<div></div>';
+  let mc = 0;
+  for (let dd = 1; dd <= dim; dd++) {
+    const d = new Date(m.getFullYear(), m.getMonth(), dd), k = ymd(d), done = !!S.gym[k], fut = d > now;
+    if (done) mc++;
+    html += `<button type="button" data-day="${k}" class="${done ? 'done' : ''} ${k === ymd(now) ? 'today' : ''}" ${fut ? 'disabled' : ''} aria-pressed="${done}" aria-label="${fmtDate(d, {weekday: 'long', day: 'numeric', month: 'long'})}${done ? ', gym done' : ''}">${dd}</button>`;
+  }
+  $('#cal').innerHTML = html;
+  $('#gymMonthLbl').textContent = plural(mc, 'session') + ' this month';
+  const s = gymStats();
+  $('#gymStats').innerHTML = `<div><b class="num">${s.thisWeek}/${s.tgt}</b><span>This week</span></div><div><b class="num">${s.wkStreak}</b><span>Weeks on target</span></div><div><b class="num">${s.yr}</b><span>Sessions in ${now.getFullYear()}</span></div>`;
+  $('[data-act="cal-next"]').disabled = calOff >= 0;
+}
+$('#cal').addEventListener('click', e => { const b = e.target.closest('[data-day]'); if (!b || b.disabled) return; const k = b.dataset.day; if (S.gym[k]) delete S.gym[k]; else S.gym[k] = true; save(); renderGym(); renderTiles(); renderHero(); });
+
+/* ---------------- arsenal ---------------- */
+const ARS_ID = '359', LEAGUES = {'eng.1': 'Premier League', 'uefa.champions': 'Champions League', 'eng.fa': 'FA Cup', 'eng.league_cup': 'Carabao Cup'};
+let ARS = S.cache.ars || null, arsErr = null, arsBusy = false;
+function parseEspn(e, lg) {
+  const c = e.competitions && e.competitions[0]; if (!c) return null;
+  const cs = c.competitors || [], H = cs.find(x => x.homeAway === 'home'), A = cs.find(x => x.homeAway === 'away'); if (!H || !A) return null;
+  const st = ((c.status || e.status || {}).type) || {};
+  const sc = x => { const s = x.score; if (s == null || s === '') return null; return typeof s === 'object' ? (s.displayValue ?? s.value) : s; };
+  const tm = x => ({id: String(x.team && x.team.id || ''), name: (x.team && (x.team.shortDisplayName || x.team.displayName)) || '?', logo: (x.team && ((x.team.logos && x.team.logos[0] && x.team.logos[0].href) || x.team.logo)) || '', score: sc(x)});
+  return {id: String(e.id), date: e.date, comp: LEAGUES[lg] || '', home: tm(H), away: tm(A), state: st.state || 'pre', completed: !!st.completed, detail: st.shortDetail || st.detail || '', venue: (c.venue && c.venue.fullName) || ''};
+}
+async function loadArsenal(force) {
+  if (arsBusy) return;
+  const live = ARS && ARS.events && ARS.events.some(x => x.state === 'in');
+  if (!force && ARS && Date.now() - ARS.at < (live ? 60e3 : 10 * 60e3)) { renderArsenal(); return; }
+  arsBusy = true; if (!ARS) renderArsenal();
+  const base = 'https://site.api.espn.com/apis/site/v2/sports/soccer/';
+  const jobs = [];
+  for (const lg of Object.keys(LEAGUES)) for (const q of ['', '?fixture=true']) jobs.push(getJSON(`${base}${lg}/teams/${ARS_ID}/schedule${q}`).then(j => ({lg, j})));
+  jobs.push(getJSON('https://site.api.espn.com/apis/v2/sports/soccer/eng.1/standings').then(j => ({table: j})));
+  const res = await Promise.allSettled(jobs);
+  const map = new Map(); let table = null;
+  res.forEach(r => {
+    if (r.status !== 'fulfilled') return;
+    if (r.value.table) {
+      try {
+        const entries = (r.value.table.children ? r.value.table.children[0].standings.entries : r.value.table.standings.entries) || [];
+        const i = entries.findIndex(x => String(x.team && x.team.id) === ARS_ID);
+        if (i >= 0) { const st = {}; (entries[i].stats || []).forEach(s => st[s.name] = s); table = {pos: st.rank ? +st.rank.value : i + 1, pts: st.points && st.points.displayValue, gd: st.pointDifferential && st.pointDifferential.displayValue, gp: st.gamesPlayed && st.gamesPlayed.displayValue}; }
+      } catch (e) { /* ignore */ }
+      return;
+    }
+    (r.value.j.events || []).forEach(ev => { const p = parseEspn(ev, r.value.lg); if (p) map.set(p.id, Object.assign(map.get(p.id) || {}, p)); });
+  });
+  let events = [...map.values()], src = 'ESPN';
+  if (!events.length) {
+    try {
+      const [n, l] = await Promise.allSettled([getJSON('https://www.thesportsdb.com/api/v1/json/123/eventsnext.php?id=133604'), getJSON('https://www.thesportsdb.com/api/v1/json/123/eventslast.php?id=133604')]);
+      const conv = x => ({id: x.idEvent, date: x.strTimestamp ? x.strTimestamp + (x.strTimestamp.endsWith('Z') ? '' : 'Z') : `${x.dateEvent}T${x.strTime || '15:00:00'}Z`, comp: x.strLeague || '', venue: x.strVenue || '',
+        home: {id: x.idHomeTeam === '133604' ? ARS_ID : x.idHomeTeam, name: x.strHomeTeam, logo: x.strHomeTeamBadge || '', score: x.intHomeScore}, away: {id: x.idAwayTeam === '133604' ? ARS_ID : x.idAwayTeam, name: x.strAwayTeam, logo: x.strAwayTeamBadge || '', score: x.intAwayScore},
+        completed: x.intHomeScore != null && x.intHomeScore !== '', state: (x.intHomeScore != null && x.intHomeScore !== '') ? 'post' : 'pre', detail: x.strStatus || ''});
+      if (n.status === 'fulfilled') (n.value.events || []).forEach(x => events.push(conv(x)));
+      if (l.status === 'fulfilled') (l.value.results || []).forEach(x => events.push(conv(x)));
+      src = 'TheSportsDB';
+    } catch (e) { /* ignore */ }
+  }
+  if (events.length) { ARS = {events, table, at: Date.now(), src}; arsErr = null; S.cache.ars = ARS; save(); }
+  else arsErr = 'Couldn’t reach the fixtures feed.';
+  arsBusy = false; renderArsenal(); renderTiles();
+}
+const isHome = m => m.home.id === ARS_ID;
+const opp = m => isHome(m) ? m.away : m.home;
+function result(m) { const a = +(isHome(m) ? m.home.score : m.away.score), b = +(isHome(m) ? m.away.score : m.home.score); if (!Number.isFinite(a) || !Number.isFinite(b)) return null; return a > b ? 'W' : a < b ? 'L' : 'D'; }
+const crest = t => t.logo ? `<img src="${esc(t.logo)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">` : '<div style="width:24px;height:24px"></div>';
+function arsSplit() {
+  const ev = (ARS && ARS.events) || [], now = Date.now();
+  const live = ev.filter(m => m.state === 'in');
+  const up = ev.filter(m => m.state === 'pre' && new Date(m.date) > now - 3 * 3600e3).sort((a, b) => new Date(a.date) - new Date(b.date));
+  const done = ev.filter(m => m.completed).sort((a, b) => new Date(b.date) - new Date(a.date));
+  return {live, up, done};
+}
+function rel(d) { const dd = dayDiff(new Date(), d); return dd === 0 ? 'Today' : dd === 1 ? 'Tomorrow' : dd > 1 && dd < 7 ? d.toLocaleDateString('en-GB', {weekday: 'long'}) : fmtDate(d, {weekday: 'short', day: 'numeric', month: 'short'}); }
+function renderArsenal() {
+  const el = $('#ars');
+  if (!ARS) { el.innerHTML = `<div class="card">${arsErr ? errBox('Fixtures unavailable', arsErr) : '<div class="skel"></div>'}</div>`; return; }
+  const {live, up, done} = arsSplit(), hero = live[0] || up[0];
+  let h = '';
+  if (hero) {
+    const d = new Date(hero.date), isLive = hero.state === 'in';
+    h += `<div class="card"><h2>${isLive ? '<span class="pill bad"><span class="dot"></span>Live</span>' : 'Next match'}<span class="right small">${esc(hero.comp)}</span></h2>
+      <div class="match"><div>${crest(hero.home).replace('width:24px;height:24px', 'width:52px;height:52px')}<div class="nm">${esc(hero.home.name)}</div></div>
+      <div>${isLive ? `<div class="sc num">${esc(hero.home.score ?? 0)}–${esc(hero.away.score ?? 0)}</div><div class="small muted">${esc(hero.detail)}</div>` : `<div class="sc num" style="font-size:24px">${fmtTime(d)}</div><div class="small muted">${rel(d)}</div>`}</div>
+      <div>${crest(hero.away).replace('width:24px;height:24px', 'width:52px;height:52px')}<div class="nm">${esc(hero.away.name)}</div></div></div>
+      <div class="small muted" style="text-align:center">${esc(hero.venue)}${!isLive ? ` · ${fmtDate(d, {weekday: 'short', day: 'numeric', month: 'short'})}` : ''}</div></div>`;
+  }
+  const form = done.slice(0, 5).map(m => result(m)).filter(Boolean).reverse();
+  h += `<div class="card"><h2>Form & table</h2><div class="row between wrapf">
+      <div class="form" aria-label="Last five results">${form.map(r => `<span class="${r}">${r}</span>`).join('') || '<span class="small muted" style="color:var(--muted);width:auto">—</span>'}</div>
+      ${ARS.table ? `<div style="text-align:right"><b class="num" style="font-size:20px">${ord(ARS.table.pos)}</b><div class="small muted num">${esc(ARS.table.pts)} pts · GD ${esc(ARS.table.gd)} · P${esc(ARS.table.gp)}</div></div>` : ''}
+    </div></div>`;
+  if (done.length) h += `<div class="card"><h2>Results</h2><div class="list">${done.slice(0, 6).map(m => { const r = result(m), o = opp(m); return `<div class="it"><span class="res ${r || 'D'}">${r || '–'}</span>${crest(o)}<div class="grow"><b>${esc(o.name)}</b> <span class="small muted">(${isHome(m) ? 'H' : 'A'})</span><div class="small muted">${esc(m.comp)} · ${fmtDate(new Date(m.date), {day: 'numeric', month: 'short'})}</div></div><b class="num">${esc(isHome(m) ? m.home.score : m.away.score)}–${esc(isHome(m) ? m.away.score : m.home.score)}</b></div>`; }).join('')}</div></div>`;
+  if (up.length > (hero && hero.state === 'pre' ? 1 : 0)) h += `<div class="card"><h2>Fixtures</h2><div class="list">${up.slice(hero && hero.state === 'pre' ? 1 : 0, 7).map(m => { const o = opp(m), d = new Date(m.date); return `<div class="it">${crest(o)}<div class="grow"><b>${esc(o.name)}</b> <span class="small muted">(${isHome(m) ? 'H' : 'A'})</span><div class="small muted">${esc(m.comp)}</div></div><div style="text-align:right" class="small"><b>${fmtDate(d, {weekday: 'short', day: 'numeric', month: 'short'})}</b><div class="muted num">${fmtTime(d)}</div></div></div>`; }).join('')}</div></div>`;
+  h += `<div class="foot" style="margin-top:4px">Updated ${fmtTime(new Date(ARS.at))} · ${esc(ARS.src)}${arsErr ? ' · offline' : ''}</div>`;
+  el.innerHTML = h;
+}
+
+/* ---------------- mortgage ---------------- */
+function mortCalc() {
+  const m = S.mortgage; if (!m) return null;
+  const today = new Date(), fix = parseYmd(m.fix), end = parseYmd(m.end);
+  const r = m.rate / 100 / 12, B = m.bal, P = m.pay;
+  const proj = n => { if (n <= 0) return B; const v = r === 0 ? B - P * n : B * Math.pow(1 + r, n) - P * (Math.pow(1 + r, n) - 1) / r; return Math.max(0, v); };
+  const nFix = fix ? Math.max(0, monthsDiff(today, fix)) : 0;
+  let payoff = null; if (P > B * r && B > 0) { const n = r === 0 ? B / P : -Math.log(1 - r * B / P) / Math.log(1 + r); payoff = new Date(today.getFullYear(), today.getMonth() + Math.ceil(n), 1); }
+  return {fix, end, daysFix: fix ? dayDiff(today, fix) : null, shop: fix ? new Date(fix.getFullYear(), fix.getMonth() - 6, fix.getDate()) : null,
+    balAtFix: proj(nFix), interest: B * r, paidPct: m.orig > 0 ? clamp((m.orig - B) / m.orig * 100, 0, 100) : 0, payoff, monthsLeft: end ? Math.max(0, monthsDiff(today, end)) : null};
+}
+function renderMortgage() {
+  const el = $('#mort'), m = S.mortgage, c = mortCalc();
+  if (!m) { el.innerHTML = `<div class="small muted">Add your mortgage details to see your fixed-rate countdown, payoff progress and projected balance.</div>`; $('#mortEdit').open = true; renderMortLog(); return; }
+  let fixMsg = '';
+  if (c.daysFix != null) {
+    if (c.daysFix < 0) fixMsg = `<span class="pill bad">Fix ended ${fmtDate(c.fix)}</span><div class="small muted" style="margin-top:6px">You may now be on the lender’s standard variable rate.</div>`;
+    else if (new Date() >= c.shop) fixMsg = `<span class="pill warn">Time to line up your next deal</span><div class="small muted" style="margin-top:6px">Fix ends ${fmtDate(c.fix)}.</div>`;
+    else fixMsg = `<div class="small muted">Fix ends <b style="color:var(--text)">${fmtDate(c.fix)}</b><br>Start looking for a new deal from ${fmtDate(c.shop)} (6 months before).</div>`;
+  }
+  const yrs = c.monthsLeft != null ? `${Math.floor(c.monthsLeft / 12)}y ${c.monthsLeft % 12}m` : '—';
+  el.innerHTML = `
+    <div class="row" style="gap:16px">
+      <div class="ring" style="--p:${c.paidPct.toFixed(1)}" aria-label="${c.paidPct.toFixed(0)}% paid off"><div><div><b class="num">${c.paidPct.toFixed(0)}%</b><div class="tiny muted">paid off</div></div></div></div>
+      <div class="grow">
+        <div class="small muted">${esc(m.lender || 'Mortgage')}</div>
+        <div class="big num" style="font-size:32px">${c.daysFix != null && c.daysFix >= 0 ? plural(c.daysFix, 'day') : '—'}</div>
+        <div class="small muted">until your fixed rate ends</div>
+      </div>
+    </div>
+    <div style="margin-top:10px">${fixMsg}</div>
+    <div class="kv">
+      <div><span>Balance</span><b class="num">${gbp(m.bal)}</b></div>
+      <div><span>Est. balance at fix end</span><b class="num">${gbp(c.balAtFix)}</b></div>
+      <div><span>Monthly payment · ${m.rate}%</span><b class="num">${gbp(m.pay, 2)}</b></div>
+      <div><span>Interest this month (est.)</span><b class="num">${gbp(c.interest, 2)}</b></div>
+      <div><span>Mortgage-free countdown</span><b class="num">${yrs}</b></div>
+      <div><span>On track to clear by</span><b class="num">${c.payoff ? fmtDate(c.payoff, {month: 'short', year: 'numeric'}) : '—'}</b></div>
+    </div>
+    <div class="tiny muted" style="margin-top:8px">Projections assume today’s rate and payment continue. Term ends ${fmtDate(c.end)}.</div>`;
+  renderMortLog();
+}
+function renderMortLog() {
+  const L = [...S.mortgageLog].sort((a, b) => a.date < b.date ? -1 : 1), el = $('#mortLog');
+  if (!L.length) { el.innerHTML = '<div class="small muted" style="margin-top:8px">No balances logged yet.</div>'; return; }
+  let chart = '';
+  if (L.length >= 2) {
+    const W = 300, H = 90, vs = L.map(x => x.bal), mx = Math.max(...vs), mn = Math.min(...vs), sp = (mx - mn) || 1;
+    const pts = L.map((x, i) => `${(i / (L.length - 1)) * (W - 10) + 5},${8 + (1 - (x.bal - mn) / sp) * (H - 16)}`).join(' ');
+    chart = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block;margin-top:10px" role="img" aria-label="Balance trend"><polyline points="${pts}" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+  }
+  el.innerHTML = chart + `<div class="list" style="margin-top:6px">${L.slice().reverse().slice(0, 8).map(x => `<div class="it"><div class="grow small">${fmtDate(parseYmd(x.date))}</div><b class="num">${gbp(x.bal)}</b><button class="btn danger sm" type="button" data-mldel="${x.id}" aria-label="Delete entry">✕</button></div>`).join('')}</div>`;
+}
+function fillMortForm() { const m = S.mortgage || {}; $('#mLender').value = m.lender || ''; $('#mOrig').value = m.orig ?? ''; $('#mBal').value = m.bal ?? ''; $('#mRate').value = m.rate ?? ''; $('#mPay').value = m.pay ?? ''; $('#mFix').value = m.fix || ''; $('#mEnd').value = m.end || ''; $('#mlDate').value = ymd(new Date()); }
+$('#mortForm').addEventListener('submit', e => {
+  e.preventDefault(); const er = $('#mortErr');
+  const v = {lender: $('#mLender').value.trim(), orig: num($('#mOrig').value), bal: num($('#mBal').value), rate: num($('#mRate').value), pay: num($('#mPay').value), fix: $('#mFix').value, end: $('#mEnd').value};
+  if (!(v.bal > 0)) return er.textContent = 'Enter a current balance above £0.';
+  if (!(v.orig >= v.bal)) return er.textContent = 'Original loan should be at least the current balance.';
+  if (!(v.rate >= 0 && v.rate < 25)) return er.textContent = 'Enter an interest rate between 0 and 25%.';
+  if (!(v.pay > 0)) return er.textContent = 'Enter your monthly payment.';
+  if (!parseYmd(v.fix) || !parseYmd(v.end)) return er.textContent = 'Add both the fixed-rate end and term end dates.';
+  if (parseYmd(v.end) < parseYmd(v.fix)) return er.textContent = 'Term end should be after the fixed-rate end.';
+  er.textContent = ''; S.mortgage = v; save(); $('#mortEdit').open = false; toast('Mortgage saved'); renderMortgage(); renderTiles();
+});
+$('#mortLogForm').addEventListener('submit', e => {
+  e.preventDefault(); const d = $('#mlDate').value, b = num($('#mlBal').value), er = $('#mlErr');
+  if (!parseYmd(d)) return er.textContent = 'Pick a date.';
+  if (!(b >= 0)) return er.textContent = 'Enter a balance.';
+  er.textContent = ''; S.mortgageLog.push({id: uid(), date: d, bal: b});
+  const latest = [...S.mortgageLog].sort((a, c) => a.date < c.date ? 1 : -1)[0];
+  if (S.mortgage && latest) S.mortgage.bal = latest.bal;
+  save(); $('#mlBal').value = ''; toast('Balance logged'); fillMortForm(); renderMortgage();
+});
+$('#mortLog').addEventListener('click', e => { const b = e.target.closest('[data-mldel]'); if (!b) return; S.mortgageLog = S.mortgageLog.filter(x => x.id !== b.dataset.mldel); save(); renderMortLog(); });
+
+/* ---------------- renewals ---------------- */
+const REN_CHIPS = ['Car insurance', 'MOT', 'Car tax', 'Home insurance', 'Breakdown cover', 'Passport', 'Driving licence photo', 'TV licence', 'Golf membership', 'Phone contract', 'Boiler service'];
+function renBadge(d) {
+  const n = dayDiff(new Date(), d);
+  if (n < 0) return `<span class="pill bad">${plural(-n, 'day')} overdue</span>`;
+  if (n === 0) return '<span class="pill bad">Today</span>';
+  if (n <= 30) return `<span class="pill warn">${plural(n, 'day')}</span>`;
+  if (n <= 90) return `<span class="pill neutral">${plural(n, 'day')}</span>`;
+  const mo = Math.round(n / 30.4); return `<span class="pill neutral">${plural(mo, 'month')}</span>`;
+}
+function renderRenewals() {
+  const L = [...S.renewals].sort((a, b) => a.date < b.date ? -1 : 1);
+  $('#renCount').textContent = L.length ? `${L.filter(x => dayDiff(new Date(), parseYmd(x.date)) <= 30).length} due within 30 days` : '';
+  $('#renList').innerHTML = L.length ? L.map(x => `<div class="rn"><div class="grow"><b>${esc(x.name)}</b><div class="small muted">${fmtDate(parseYmd(x.date), {weekday: 'short', day: 'numeric', month: 'short', year: 'numeric'})}${x.note ? ' · ' + esc(x.note) : ''}${x.yearly ? ' · yearly' : ''}</div>
+      <div class="row" style="gap:4px;margin-top:4px">${x.yearly ? `<button class="btn ghost sm" type="button" data-rdone="${x.id}">Renewed ✓</button>` : ''}<button class="btn plain sm" type="button" data-redit="${x.id}">Edit</button><button class="btn danger sm" type="button" data-rdel="${x.id}">Delete</button></div></div>${renBadge(parseYmd(x.date))}</div>`).join('')
+    : '<div class="small muted">Nothing tracked yet — tap a quick-add below.</div>';
+  $('#renChips').innerHTML = REN_CHIPS.filter(c => !S.renewals.some(r => r.name.toLowerCase() === c.toLowerCase())).map(c => `<button type="button" class="chip" data-rchip="${esc(c)}">+ ${esc(c)}</button>`).join('');
+}
+function resetRenForm() { $('#rId').value = ''; $('#rName').value = ''; $('#rDate').value = ''; $('#rNote').value = ''; $('#rYearly').checked = true; $('#rSave').textContent = 'Add renewal'; $('#rCancel').hidden = true; $('#renErr').textContent = ''; }
+$('#renForm').addEventListener('submit', e => {
+  e.preventDefault(); const er = $('#renErr'), name = $('#rName').value.trim(), date = $('#rDate').value;
+  if (!name) return er.textContent = 'Give it a name.';
+  if (!parseYmd(date)) return er.textContent = 'Pick a due date.';
+  const id = $('#rId').value, item = {id: id || uid(), name: name.slice(0, 60), date, note: $('#rNote').value.trim().slice(0, 80), yearly: $('#rYearly').checked};
+  if (id) S.renewals = S.renewals.map(x => x.id === id ? item : x); else S.renewals.push(item);
+  save(); toast(id ? 'Renewal updated' : 'Renewal added'); resetRenForm(); renderRenewals(); renderTiles();
+});
+$('#renList').addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.rdel) { const x = S.renewals.find(r => r.id === t.dataset.rdel); if (x && confirm(`Delete “${x.name}”?`)) { S.renewals = S.renewals.filter(r => r.id !== x.id); save(); renderRenewals(); renderTiles(); } }
+  if (t.dataset.rdone) { const x = S.renewals.find(r => r.id === t.dataset.rdone); if (x) { const d = parseYmd(x.date); x.date = ymd(new Date(d.getFullYear() + 1, d.getMonth(), d.getDate())); save(); toast(`${x.name} moved to ${fmtDate(parseYmd(x.date))}`); renderRenewals(); renderTiles(); } }
+  if (t.dataset.redit) { const x = S.renewals.find(r => r.id === t.dataset.redit); if (x) { $('#rId').value = x.id; $('#rName').value = x.name; $('#rDate').value = x.date; $('#rNote').value = x.note || ''; $('#rYearly').checked = !!x.yearly; $('#rSave').textContent = 'Save changes'; $('#rCancel').hidden = false; $('#rName').scrollIntoView({behavior: 'smooth', block: 'center'}); } }
+});
+$('#renChips').addEventListener('click', e => { const c = e.target.closest('[data-rchip]'); if (!c) return; resetRenForm(); $('#rName').value = c.dataset.rchip; $('#rYearly').checked = !/passport|licence photo/i.test(c.dataset.rchip); $('#rDate').focus(); });
+
+/* ---------------- checklist ---------------- */
+let chkEdit = false;
+function renderChecklist() {
+  const L = S.checklist, done = L.filter(x => x.done).length;
+  $('#chkCount').textContent = `${done} of ${L.length} done`;
+  $('#chkBar').style.width = (L.length ? done / L.length * 100 : 0) + '%';
+  $('#chkList').innerHTML = L.map((x, i) => { const [t, n] = x.text.split(' — '); return `<div class="chk ${x.done ? 'done' : ''}">
+      <input type="checkbox" id="ck${i}" data-ck="${x.id}" ${x.done ? 'checked' : ''} aria-label="${esc(t)}">
+      <label for="ck${i}" class="grow" style="cursor:pointer"><div class="t">${esc(t)}</div>${n ? `<div class="n">${esc(n)}</div>` : ''}${x.done && x.doneDate ? `<div class="n">✓ ${fmtDate(parseYmd(x.doneDate), {day: 'numeric', month: 'short'})}</div>` : ''}</label>
+      ${chkEdit ? `<button class="btn danger sm" type="button" data-ckdel="${x.id}" aria-label="Remove item">✕</button>` : ''}</div>`; }).join('');
+  $('#chkEditBtn').textContent = chkEdit ? 'Done editing' : 'Edit list'; $('#chkResetBtn').hidden = !chkEdit;
+}
+$('#chkList').addEventListener('change', e => { const c = e.target.closest('[data-ck]'); if (!c) return; const x = S.checklist.find(i => i.id === c.dataset.ck); if (x) { x.done = c.checked; x.doneDate = c.checked ? ymd(new Date()) : null; save(); renderChecklist(); renderTiles(); } });
+$('#chkList').addEventListener('click', e => { const b = e.target.closest('[data-ckdel]'); if (!b) return; S.checklist = S.checklist.filter(i => i.id !== b.dataset.ckdel); save(); renderChecklist(); renderTiles(); });
+$('#chkForm').addEventListener('submit', e => { e.preventDefault(); const v = $('#chkNew').value.trim(); if (!v) return; S.checklist.push({id: uid(), text: v.slice(0, 140), done: false, doneDate: null}); $('#chkNew').value = ''; save(); renderChecklist(); renderTiles(); });
+
+/* ---------------- today tiles ---------------- */
+function renderTiles() {
+  const now = new Date(), k = ymd(now), done = !!S.gym[k], gs = gymStats();
+  const {live, up} = arsSplit(); const nx = live[0] || up[0];
+  let ars = `<div class="v">Fixtures</div><div class="s">Tap to load</div>`;
+  if (nx) { const o = opp(nx), d = new Date(nx.date); ars = nx.state === 'in' ? `<div class="v num">${esc(nx.home.score ?? 0)}–${esc(nx.away.score ?? 0)} v ${esc(o.name)}</div><div class="s">Live · ${esc(nx.detail)}</div>` : `<div class="v">${isHome(nx) ? 'v' : '@'} ${esc(o.name)}</div><div class="s">${rel(d)} · ${fmtTime(d)}</div>`; }
+  const rn = [...S.renewals].sort((a, b) => a.date < b.date ? -1 : 1)[0];
+  const ren = rn ? `<div class="v">${esc(rn.name)}</div><div class="s">${(() => { const n = dayDiff(now, parseYmd(rn.date)); return n < 0 ? `${plural(-n, 'day')} overdue` : n === 0 ? 'Due today' : `in ${plural(n, 'day')}`; })()}</div>` : `<div class="v">None set</div><div class="s">Add MOT, insurance…</div>`;
+  const c = mortCalc();
+  const mort = c ? `<div class="v num">${c.daysFix >= 0 ? plural(c.daysFix, 'day') : 'Fix ended'}</div><div class="s">until fixed rate ends</div>` : `<div class="v">Set up</div><div class="s">Fixed-rate countdown</div>`;
+  const cl = S.checklist, cd = cl.filter(x => x.done).length;
+  $('#tiles').innerHTML = `
+    <button type="button" class="tile ${done ? 'done' : ''}" data-act="gym-today" aria-pressed="${done}"><span class="k">Gym today</span><div class="v">${done ? '✓ Done' : 'Tap to log'}</div><div class="s">${gs.thisWeek}/${gs.tgt} this week</div></button>
+    <button type="button" class="tile" data-go="arsenal"><span class="k">Arsenal</span>${ars}</button>
+    <button type="button" class="tile" data-go="life"><span class="k">Next renewal</span>${ren}</button>
+    <button type="button" class="tile" data-go="life"><span class="k">Mortgage</span>${mort}</button>
+    <button type="button" class="tile" data-go="life" style="grid-column:1/-1;min-height:0"><span class="k">Name change</span><div class="row" style="margin-top:4px"><div class="bar grow"><i style="width:${cl.length ? cd / cl.length * 100 : 0}%"></i></div><span class="small num">${cd}/${cl.length}</span></div></button>`;
+}
+$('#tiles').addEventListener('click', e => {
+  const t = e.target.closest('.tile'); if (!t) return;
+  if (t.dataset.act === 'gym-today') { const k = ymd(new Date()); if (S.gym[k]) delete S.gym[k]; else { S.gym[k] = true; toast('Nice — gym logged 💪'); } save(); renderTiles(); renderGym(); renderHero(); }
+  else if (t.dataset.go) setTab(t.dataset.go);
+});
+
+/* ---------------- settings ---------------- */
+function openSettings() {
+  const s = S.settings; $('#stName').value = s.name; $('#stSleep').value = s.sleepTarget; $('#stGym').value = s.gymTarget; $('#stPlace').value = s.place;
+  $('#stLat').value = s.lat; $('#stLon').value = s.lon; $('#stWalkD').value = s.walkD; $('#stWalkB').value = s.walkB; $('#stKey').value = s.tflKey; $('#stLock').value = s.lockMins;
+  ['#setErr', '#pwErr', '#impErr'].forEach(x => $(x).textContent = '');
+  $('#settings').hidden = false; document.body.style.overflow = 'hidden';
+}
+function closeSettings() { $('#settings').hidden = true; document.body.style.overflow = ''; }
+$('#settings').addEventListener('click', e => { if (e.target.id === 'settings') closeSettings(); });
+$('#setForm').addEventListener('submit', e => {
+  e.preventDefault(); const er = $('#setErr');
+  const lat = num($('#stLat').value), lon = num($('#stLon').value), sl = num($('#stSleep').value), gy = num($('#stGym').value), lk = num($('#stLock').value);
+  const wd = $('#stWalkD').value === '' ? '' : num($('#stWalkD').value), wb = $('#stWalkB').value === '' ? '' : num($('#stWalkB').value);
+  if (!(lat >= 49 && lat <= 61 && lon >= -9 && lon <= 3)) return er.textContent = 'Latitude/longitude look outside the UK.';
+  if (!(sl >= 4 && sl <= 12)) return er.textContent = 'Sleep target should be 4–12 hours.';
+  if (!(gy >= 1 && gy <= 7)) return er.textContent = 'Gym target should be 1–7 sessions a week.';
+  if (!(lk >= 1 && lk <= 1440)) return er.textContent = 'Auto-lock should be 1–1440 minutes.';
+  if ((wd !== '' && !(wd >= 0 && wd <= 60)) || (wb !== '' && !(wb >= 0 && wb <= 60))) return er.textContent = 'Walk times should be 0–60 minutes.';
+  const moved = lat !== num(S.settings.lat) || lon !== num(S.settings.lon);
+  Object.assign(S.settings, {name: $('#stName').value.trim().slice(0, 30), sleepTarget: sl, gymTarget: Math.round(gy), place: $('#stPlace').value.trim().slice(0, 30), lat, lon, walkD: wd, walkB: wb, tflKey: $('#stKey').value.trim(), lockMins: Math.round(lk)});
+  er.textContent = ''; save(); toast('Settings saved'); closeSettings(); renderAll(); if (moved) loadWeather(true); loadTube();
+});
+$('#pwForm').addEventListener('submit', async e => {
+  e.preventDefault(); const er = $('#pwErr');
+  if (await hashPw($('#pwOld').value) !== localStorage.getItem(PWKEY)) return er.textContent = 'Current passcode is incorrect.';
+  const n1 = $('#pwNew').value; if (n1.length < 4) return er.textContent = 'Use at least 4 characters.';
+  if (n1 !== $('#pwNew2').value) return er.textContent = 'New passcodes don’t match.';
+  localStorage.setItem(PWKEY, await hashPw(n1)); er.textContent = ''; $('#pwForm').reset(); toast('Passcode changed');
+});
+function backupJson() { const o = JSON.parse(JSON.stringify(S)); delete o.cache; return JSON.stringify({app: 'clubhouse', version: VERSION, exported: new Date().toISOString(), data: o}, null, 1); }
+$('#importFile').addEventListener('change', async e => {
+  const f = e.target.files && e.target.files[0], er = $('#impErr'); if (!f) return;
+  try { const j = JSON.parse(await f.text()); if (j.app !== 'clubhouse' || !j.data) throw new Error('Not a Clubhouse backup file.');
+    if (!confirm('Replace everything on this device with the backup?')) return;
+    S = hydrate(j.data); save(); er.textContent = ''; toast('Backup restored'); closeSettings(); renderAll(); }
+  catch (x) { er.textContent = x.message || 'Could not read that file.'; }
+  finally { e.target.value = ''; }
+});
+
+/* ---------------- global actions ---------------- */
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const a = b.dataset.act;
+  if (a === 'lock') lockNow();
+  else if (a === 'settings') openSettings();
+  else if (a === 'settings-close') closeSettings();
+  else if (a === 'cal-prev') { calOff--; renderGym(); }
+  else if (a === 'cal-next') { calOff = Math.min(0, calOff + 1); renderGym(); }
+  else if (a === 'ars-refresh') loadArsenal(true);
+  else if (a === 'ren-cancel') resetRenForm();
+  else if (a === 'chk-edit') { chkEdit = !chkEdit; renderChecklist(); }
+  else if (a === 'chk-reset') { if (confirm('Restore the default checklist? Your ticks and custom items will be cleared.')) { S.checklist = defaultChecklist(); save(); renderChecklist(); renderTiles(); } }
+  else if (a === 'export') { const blob = new Blob([backupJson()], {type: 'application/json'}); const u = URL.createObjectURL(blob); const l = document.createElement('a'); l.href = u; l.download = `clubhouse-backup-${ymd(new Date())}.json`; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); }
+  else if (a === 'copy') { try { await navigator.clipboard.writeText(backupJson()); toast('Backup copied — paste it into Notes'); } catch (x) { toast('Copy not allowed here — use Export'); } }
+  else if (a === 'wipe') { if (confirm('Erase ALL dashboard data on this device? This cannot be undone.')) { localStorage.removeItem(KEY); S = hydrate(null); closeSettings(); renderAll(); toast('All data erased'); } }
+});
+
+/* ---------------- loop ---------------- */
+function renderAll() { renderHero(); renderWeather(); renderTube(); renderSleepQuick(); renderTiles(); renderGym(); renderSleepTrends(); renderArsenal(); renderMortgage(); renderRenewals(); renderChecklist(); fillMortForm(); $('#ver').textContent = 'v' + VERSION; }
+let lastTube = 0, lastDay = ymd(new Date());
+function refreshLive(force) {
+  if (document.hidden || $('#app').hidden) return;
+  if (force || Date.now() - lastTube > 30000) { lastTube = Date.now(); loadTube(); }
+  loadWeather(force);
+  if (force || tab === 'arsenal' || !ARS || Date.now() - ARS.at > 30 * 60e3) loadArsenal(false);
+}
+let loopStarted = false;
+function openApp() {
+  $('#lock').hidden = true; $('#app').hidden = false;
+  $('#sDate').value = ymd(new Date()); $('#sDate').max = ymd(new Date());
+  setTab(tab); renderAll(); refreshLive(true);
+  if (!loopStarted) {
+    loopStarted = true;
+    setInterval(() => {
+      if (document.hidden || $('#app').hidden) return;
+      if (ymd(new Date()) !== lastDay) { lastDay = ymd(new Date()); sleepDraft = null; renderAll(); }
+      renderTube(); renderHero(); refreshLive(false);
+    }, 15000);
+  }
+}
+
+/* ---------------- boot ---------------- */
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+if (hasPw() && sessionStorage.getItem(UNLOCK)) openApp(); else showLock();
+})();
+</script>
+</body>
+</html>
