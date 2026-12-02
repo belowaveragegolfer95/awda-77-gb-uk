@@ -17,12 +17,12 @@
 <style>
 :root{
   --bg:#f2f2f7;--card:#fff;--card2:#f7f7fa;--text:#1c1c1e;--muted:#6e6e73;--line:rgba(60,60,67,.13);
-  --accent:#1d6b44;--accent-soft:#e2f0e7;--sand:#b9a06a;--good:#1e8e4f;--warn:#b86e00;--bad:#d70015;
+  --accent:#1d6b44;--fillac:#1d6b44;--accent-soft:#e2f0e7;--sand:#b9a06a;--good:#1e8e4f;--warn:#b86e00;--bad:#d70015;
   --central:#dc241f;--fill:rgba(118,118,128,.12);--shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.05);--r:20px;
 }
 @media (prefers-color-scheme:dark){:root{
   --bg:#000;--card:#1c1c1e;--card2:#2c2c2e;--text:#f5f5f7;--muted:#98989f;--line:rgba(84,84,88,.5);
-  --accent:#4cc38a;--accent-soft:#163323;--sand:#d9c38f;--good:#4cc38a;--warn:#ffb340;--bad:#ff6961;--fill:rgba(118,118,128,.24);--shadow:none;
+  --accent:#4cc38a;--fillac:#1f7a4d;--accent-soft:#163323;--sand:#d9c38f;--good:#4cc38a;--warn:#ffb340;--bad:#ff6961;--fill:rgba(118,118,128,.24);--shadow:none;
 }}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
@@ -37,7 +37,6 @@ input,select,textarea{font-size:16px}
 .row{display:flex;align-items:center;gap:10px} .between{justify-content:space-between} .wrapf{flex-wrap:wrap}
 .grow{flex:1;min-width:0}
 
-/* Hero header with subtle golf-ball dimples */
 .hero{color:#fff;padding:calc(env(safe-area-inset-top) + 14px) 20px 22px;border-radius:0 0 28px 28px;
   background:radial-gradient(circle at 35% 35%,rgba(255,255,255,.10) 0 2.4px,transparent 3.2px) 0 0/13px 13px,
              radial-gradient(circle at 35% 35%,rgba(255,255,255,.06) 0 2.4px,transparent 3.2px) 6.5px 6.5px/13px 13px,
@@ -54,16 +53,19 @@ input,select,textarea{font-size:16px}
 .card>h2 .right{margin-left:auto;text-transform:none;letter-spacing:0;font-weight:500}
 .lift{margin-top:-30px;position:relative}
 .section-title{margin:22px 20px 0;font-size:20px;font-weight:700;letter-spacing:-.01em}
+.sub-h{font-size:12px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:16px 0 8px}
 
-.btn{appearance:none;border:0;border-radius:12px;padding:10px 16px;font-weight:600;background:var(--accent);color:#fff;cursor:pointer;min-height:42px}
+.btn{appearance:none;border:0;border-radius:12px;padding:10px 16px;font-weight:600;background:var(--fillac);color:#fff;cursor:pointer;min-height:42px}
 .btn.ghost{background:var(--accent-soft);color:var(--accent)}
 .btn.plain{background:var(--fill);color:var(--text)}
 .btn.danger{background:transparent;color:var(--bad);padding-left:6px;padding-right:6px}
 .btn.sm{padding:6px 12px;min-height:34px;font-size:14px;border-radius:10px}
 .btn:disabled{opacity:.45}
-.round{width:44px;height:44px;border-radius:50%;padding:0;font-size:22px;font-weight:500}
-.chip{appearance:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer}
-.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.round{width:44px;height:44px;border-radius:50%;padding:0;font-size:22px;font-weight:500;flex:0 0 44px}
+.chip{appearance:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 13px;font-size:14px;cursor:pointer;min-height:36px}
+.chip[aria-pressed="true"]{background:var(--fillac);border-color:var(--fillac);color:#fff}
+.chip.alt[aria-pressed="true"]{background:#2f7de1;border-color:#2f7de1}
+.chip.spa[aria-pressed="true"]{background:var(--sand);border-color:var(--sand);color:#1c1c1e}
 
 .seg{display:flex;background:var(--fill);border-radius:10px;padding:2px;gap:2px}
 .seg button{flex:1;appearance:none;border:0;background:transparent;padding:7px 8px;border-radius:8px;font-size:13.5px;font-weight:600;cursor:pointer;color:var(--text)}
@@ -72,7 +74,7 @@ input,select,textarea{font-size:16px}
 label.f{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
 .in{width:100%;border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:10px 12px;min-height:44px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
-.err{color:var(--bad);font-size:13px;margin-top:6px;min-height:0}
+.err{color:var(--bad);font-size:13px;margin-top:6px}
 .pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 10px;font-size:13px;font-weight:600}
 .pill.good{background:color-mix(in srgb,var(--good) 15%,transparent);color:var(--good)}
 .pill.warn{background:color-mix(in srgb,var(--warn) 17%,transparent);color:var(--warn)}
@@ -119,7 +121,7 @@ label.f{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
 .train .m small{font-size:12px;font-weight:600;color:var(--muted);margin-left:2px}
 .train .d{flex:1;min-width:0}
 .train .d b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
-.tag{font-size:11px;font-weight:700;border-radius:6px;padding:2px 6px;background:var(--accent-soft);color:var(--accent)}
+.filter-note{margin-top:10px;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
 .hint{margin-top:10px;font-size:14px;font-weight:600;color:var(--accent)}
 
 /* Sleep */
@@ -136,19 +138,33 @@ label.f{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
 .tile .k{font-size:12px;font-weight:650;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .tile .v{font-size:19px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
 .tile .s{font-size:13px;color:var(--muted);margin-top:auto}
-.tile.done{background:var(--accent);color:#fff}.tile.done .k,.tile.done .s{color:rgba(255,255,255,.85)}
+.tile.done{background:var(--fillac);color:#fff}.tile.done .k,.tile.done .s{color:rgba(255,255,255,.85)}
 
-/* Calendar */
+/* Calendar + gym session */
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
 .cal .h{text-align:center;font-size:11px;font-weight:600;color:var(--muted)}
 .cal button{appearance:none;border:0;aspect-ratio:1;border-radius:50%;background:transparent;font-size:15px;font-weight:500;cursor:pointer;position:relative;color:var(--text);padding:0}
-.cal button.done{background:var(--accent);color:#fff;font-weight:700}
+.cal button.done{background:var(--fillac);color:#fff;font-weight:700}
+.cal button.spaonly{background:var(--sand);color:#1c1c1e}
 .cal button.today{box-shadow:inset 0 0 0 2px var(--accent)}
+.cal button.sel{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--text)}
 .cal button:disabled{color:var(--muted);opacity:.4;cursor:default}
+.cal button .pip{position:absolute;bottom:3px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.8}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
 .stats div{background:var(--card2);border-radius:12px;padding:10px;text-align:center}
 .stats b{display:block;font-size:20px;letter-spacing:-.02em}
 .stats span{font-size:11.5px;color:var(--muted)}
+.session{margin-top:16px;padding:14px;border-radius:16px;background:var(--card2)}
+.session .chips{display:flex;flex-wrap:wrap;gap:6px}
+.rpe{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+@media (max-width:370px){.rpe{grid-template-columns:repeat(5,1fr)}}
+.rpe button{appearance:none;border:1px solid var(--line);background:var(--card);border-radius:10px;min-height:42px;font-weight:700;font-size:15px;cursor:pointer;color:var(--text);padding:0}
+.rpe button[aria-pressed="true"]{color:#fff;border-color:transparent}
+.rpe-scale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:4px}
+.lt{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.lt div{display:flex;justify-content:space-between;gap:6px;background:var(--card2);border-radius:10px;padding:8px 10px;font-size:13px}
+.lt .ago{color:var(--muted);white-space:nowrap}
+.lt .stale{color:var(--warn)}
 
 /* Arsenal */
 .match{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;text-align:center;margin:6px 0 4px}
@@ -220,8 +236,8 @@ details>summary::-webkit-details-marker{display:none}
     <img src="apple-touch-icon.png" alt="">
     <h1 id="lockTitle">Clubhouse</h1>
     <div id="lockSub" style="opacity:.85">Enter your passcode</div>
-    <label class="f" for="pw1" style="color:rgba(255,255,255,.7);text-align:left" id="pw1lbl">Passcode</label>
-    <input id="pw1" class="in" type="password" inputmode="text" autocomplete="current-password" placeholder="Passcode">
+    <label class="f" for="pw1" style="color:rgba(255,255,255,.7);text-align:left">Passcode</label>
+    <input id="pw1" class="in" type="password" autocomplete="current-password" placeholder="Passcode">
     <div id="pw2wrap" hidden>
       <label class="f" for="pw2" style="color:rgba(255,255,255,.7);text-align:left">Confirm passcode</label>
       <input id="pw2" class="in" type="password" autocomplete="new-password" placeholder="Confirm passcode">
@@ -277,8 +293,12 @@ details>summary::-webkit-details-marker{display:none}
           <b id="calTitle"></b>
           <button class="btn plain sm" type="button" data-act="cal-next" aria-label="Next month">›</button>
         </div>
-        <div class="cal" id="cal" role="grid"></div>
+        <div class="cal" id="cal"></div>
+        <div class="tiny muted" style="margin-top:8px;text-align:center">Tap a day to log or edit that session</div>
+        <div class="session" id="session" aria-live="polite"></div>
         <div class="stats" id="gymStats"></div>
+        <div class="sub-h">Last trained</div>
+        <div class="lt" id="lastTrained"></div>
       </div>
       <div class="card">
         <h2>Sleep trends</h2>
@@ -363,7 +383,7 @@ details>summary::-webkit-details-marker{display:none}
         <div class="bar" style="margin-bottom:6px"><i id="chkBar" style="width:0"></i></div>
         <div id="chkList"></div>
         <form id="chkForm" class="row" style="margin-top:10px" autocomplete="off">
-          <input class="in grow" id="chkNew" placeholder="Add your own item">
+          <input class="in grow" id="chkNew" placeholder="Add your own item" aria-label="New checklist item">
           <button class="btn" type="submit">Add</button>
         </form>
         <div class="row between" style="margin-top:8px">
@@ -373,7 +393,7 @@ details>summary::-webkit-details-marker{display:none}
       </div>
     </section>
 
-    <div class="foot">Your data is stored only on this device · <span id="ver">v1.0</span></div>
+    <div class="foot">Your data is stored only on this device · <span id="ver">v1.1</span></div>
   </main>
 
   <nav class="tabbar" aria-label="Sections">
@@ -451,7 +471,7 @@ details>summary::-webkit-details-marker{display:none}
 <script>
 (() => {
 'use strict';
-const VERSION = '1.0';
+const VERSION = '1.1';
 
 /* ---------------- helpers ---------------- */
 const $ = (s, r = document) => r.querySelector(s);
@@ -468,6 +488,7 @@ const gbp = (v, dp = 0) => Number.isFinite(v) ? '£' + v.toLocaleString('en-GB',
 const fmtDate = (d, o = {day:'numeric', month:'short', year:'numeric'}) => d ? d.toLocaleDateString('en-GB', o) : '—';
 const fmtTime = d => d.toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit'});
 const fmtH = h => { if (!Number.isFinite(h)) return '—'; const m = Math.round(h * 60); return `${Math.floor(m/60)}h ${pad(m % 60)}m`; };
+const fmtMins = m => { if (!Number.isFinite(m)) return '—'; m = Math.round(m); return m < 60 ? `${m} min` : `${Math.floor(m/60)}h${m % 60 ? ' ' + pad(m % 60) + 'm' : ''}`; };
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : NaN;
 const ord = n => { const s = ['th','st','nd','rd'], v = n % 100; return n + (s[(v-20)%10] || s[v] || s[0]); };
@@ -482,7 +503,7 @@ async function getJSON(url, ms = 12000) {
 }
 let toastT;
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2200); }
-const errBox = (title, msg) => `<div class="small"><b>${esc(title)}</b><div class="muted">${esc(msg || 'Check your connection and pull to refresh.')}</div></div>`;
+const errBox = (title, msg) => `<div class="small"><b>${esc(title)}</b><div class="muted">${esc(msg || 'Check your connection and try again.')}</div></div>`;
 
 /* ---------------- state ---------------- */
 const KEY = 'clubhouse.v1', PWKEY = 'clubhouse.pw', UNLOCK = 'clubhouse.unlocked';
@@ -515,15 +536,25 @@ const defaultChecklist = () => CHECK_DEFAULT.map((t, i) => ({id: 'd' + i, text: 
 const DEFAULTS = {
   settings: {name: 'Dan', place: 'Debden', lat: 51.6455, lon: 0.0838, walkD: '', walkB: '', tflKey: '', sleepTarget: 7.5, gymTarget: 3, lockMins: 15},
   gym: {}, sleep: {}, mortgage: null, mortgageLog: [], renewals: [], checklist: null,
-  ui: {dir: {debden: 'E', bond: 'E'}}, cache: {}
+  ui: {dir: {debden: 'W', bond: 'E'}, dirV: 2}, cache: {}
+};
+const normSession = v => {
+  if (!v) return null;
+  if (v === true) return {parts: [], mins: null, rpe: null};
+  return {parts: Array.isArray(v.parts) ? v.parts.filter(p => typeof p === 'string') : [],
+    mins: Number.isFinite(v.mins) ? clamp(Math.round(v.mins), 5, 300) : null,
+    rpe: Number.isFinite(v.rpe) ? clamp(Math.round(v.rpe), 1, 10) : null};
 };
 function hydrate(s) {
   const d = JSON.parse(JSON.stringify(DEFAULTS));
   if (!s || typeof s !== 'object') { d.checklist = defaultChecklist(); return d; }
   const o = Object.assign(d, s);
   o.settings = Object.assign({}, DEFAULTS.settings, s.settings || {});
-  o.ui = Object.assign({}, DEFAULTS.ui, s.ui || {}); o.ui.dir = Object.assign({}, DEFAULTS.ui.dir, (s.ui || {}).dir || {});
-  o.gym = o.gym || {}; o.sleep = o.sleep || {}; o.renewals = Array.isArray(o.renewals) ? o.renewals : [];
+  const su = s.ui || {};
+  o.ui = Object.assign({}, DEFAULTS.ui, su); o.ui.dir = Object.assign({}, DEFAULTS.ui.dir, su.dir || {});
+  if (su.dirV !== 2) { o.ui.dir.debden = 'W'; o.ui.dir.bond = 'E'; o.ui.dirV = 2; } // v1.1: Debden defaults to Westbound
+  o.gym = {}; Object.entries(s.gym || {}).forEach(([k, v]) => { const n = normSession(v); if (n && parseYmd(k)) o.gym[k] = n; });
+  o.sleep = o.sleep || {}; o.renewals = Array.isArray(o.renewals) ? o.renewals : [];
   o.mortgageLog = Array.isArray(o.mortgageLog) ? o.mortgageLog : []; o.cache = o.cache || {};
   if (!Array.isArray(o.checklist)) o.checklist = defaultChecklist();
   return o;
@@ -713,8 +744,9 @@ function renderWeather() {
 
 /* ---------------- tube ---------------- */
 const STATIONS = {debden: {id: '940GZZLUDBN', name: 'Debden', walk: 'walkD'}, bond: {id: '940GZZLUBND', name: 'Bond Street', walk: 'walkB'}};
-const TUBE = {status: null, statusText: '', arr: {}, at: 0, err: null, busy: false};
-let manualSt = null; // {st, at}
+const HOME_DEST = /epping|loughton|debden/i; // only trains that stop at Debden
+const TUBE = {status: null, statusText: '', arr: {}, at: 0, err: null, busy: false, again: false};
+let manualSt = null;
 const curStation = () => (manualSt && Date.now() - manualSt.at < 2 * 3600e3) ? manualSt.st : (new Date().getHours() >= 12 ? 'bond' : 'debden');
 const tflQ = () => S.settings.tflKey ? `?app_key=${encodeURIComponent(S.settings.tflKey.trim())}` : '';
 async function loadTube() {
@@ -738,8 +770,8 @@ function renderTube() {
   const el = $('#tube');
   if (!TUBE.at && !TUBE.err) { el.innerHTML = '<div class="skel"></div>'; return; }
   if (!TUBE.at && TUBE.err) { el.innerHTML = errBox('TfL data unavailable', TUBE.err); return; }
-  const st = curStation(), dir = S.ui.dir[st] || 'E';
-  // status
+  const st = curStation(), dir = S.ui.dir[st] || (st === 'debden' ? 'W' : 'E');
+  const homeOnly = st === 'bond' && dir === 'E';
   let statusHtml = '<span class="pill neutral">Status unknown</span>', reasons = '';
   if (TUBE.status && TUBE.status.length) {
     const descs = [...new Set(TUBE.status.map(x => x.statusSeverityDescription))];
@@ -749,10 +781,10 @@ function renderTube() {
     const rs = [...new Set(TUBE.status.map(x => (x.reason || '').replace(/^CENTRAL LINE:\s*/i, '').trim()).filter(Boolean))];
     if (rs.length) reasons = `<details class="reason"><summary>What’s happening</summary>${rs.map(r => `<p>${esc(r)}</p>`).join('')}</details>`;
   }
-  // arrivals
   const arr = (TUBE.arr[st] || []).map(a => ({...a, ms: new Date(a.expectedArrival) - Date.now()})).filter(a => a.ms > -45000);
   const seen = new Set();
   const list = arr.filter(a => { const d = dirOf(a); return d === dir || d === '?'; })
+    .filter(a => !homeOnly || HOME_DEST.test(cleanDest(a)))
     .sort((a, b) => a.ms - b.ms)
     .filter(a => { const k = `${a.platformName}|${cleanDest(a)}|${Math.round(a.ms / 40000)}`; if (seen.has(k)) return false; seen.add(k); return true; })
     .slice(0, 4);
@@ -762,11 +794,12 @@ function renderTube() {
     const catchable = list.find(a => a.ms / 60000 >= walk);
     if (catchable) { const leave = Math.floor(catchable.ms / 60000 - walk); hint = `<div class="hint">🚶 Leave ${leave <= 0 ? 'now' : 'in ' + plural(leave, 'min')} for the ${fmtTime(new Date(catchable.expectedArrival))} to ${esc(cleanDest(catchable))}</div>`; }
   }
+  const dirWord = dir === 'E' ? 'eastbound' : 'westbound';
+  const empty = homeOnly ? 'No Epping, Loughton or Debden trains predicted right now.' : `No ${dirWord} trains predicted right now${TUBE.arr[st] ? '' : ' (no data yet)'}.`;
   const rows = list.length ? list.map(a => {
     const m = Math.max(0, Math.round(a.ms / 60000));
-    const via = st === 'bond' && dir === 'E' ? (/epping|debden|theydon/i.test(cleanDest(a)) ? '<span class="tag">via Debden</span>' : '<span class="tag" style="background:var(--fill);color:var(--muted)">not Debden</span>') : '';
-    return `<div class="train"><div class="m num">${m === 0 ? 'Due' : m + '<small>min</small>'}</div><div class="d"><b>${esc(cleanDest(a))}</b><span class="small muted">${esc(a.platformName || '')} · ${fmtTime(new Date(a.expectedArrival))}</span></div>${via}</div>`;
-  }).join('') : `<div class="small muted" style="padding:10px 0">No ${dir === 'E' ? 'eastbound' : 'westbound'} trains predicted right now${TUBE.arr[st] ? '' : ' (no data yet)'}.</div>`;
+    return `<div class="train"><div class="m num">${m === 0 ? 'Due' : m + '<small>min</small>'}</div><div class="d"><b>${esc(cleanDest(a))}</b><span class="small muted">${esc(a.platformName || '')} · ${fmtTime(new Date(a.expectedArrival))}</span></div></div>`;
+  }).join('') : `<div class="small muted" style="padding:10px 0">${empty}</div>`;
   el.innerHTML = `
     <div class="row between wrapf"><span class="line-tag"><span class="rd" aria-hidden="true"></span>Central</span>${statusHtml}</div>
     ${reasons}
@@ -780,6 +813,7 @@ function renderTube() {
         <button type="button" data-dir="W" aria-pressed="${dir === 'W'}">Westbound</button>
       </div>
     </div>
+    ${homeOnly ? '<div class="filter-note">🏠 Showing trains to Epping, Loughton &amp; Debden only</div>' : ''}
     <div class="trains" aria-live="polite">${rows}</div>
     ${hint}`;
   $('#tubeAt').textContent = TUBE.at ? `${STATIONS[st].name} · ${fmtTime(new Date(TUBE.at))}` : '';
@@ -843,7 +877,6 @@ function renderSleepTrends() {
   svg += `<line x1="${pl}" x2="${W}" y1="${y(tgt)}" y2="${y(tgt)}" stroke="var(--accent)" stroke-dasharray="4 4" opacity=".8"/><text x="${W}" y="${y(tgt) - 4}" font-size="10" text-anchor="end" fill="var(--accent)">target ${tgt}h</text></svg>`;
   $('#sleepChart').innerHTML = vals.length ? svg : '<div class="small muted">No nights logged in this range yet.</div>';
   const hit = vals.filter(x => x.v >= tgt).length;
-  // nights ending Sat/Sun mornings = Fri/Sat nights
   const wkn = vals.filter(x => ![0, 6].includes(x.d.getDay())).map(x => x.v), wen = vals.filter(x => [0, 6].includes(x.d.getDay())).map(x => x.v);
   $('#sleepStats').innerHTML = `
     <div><b class="num">${fmtH(avg(vals.map(x => x.v)))}</b><span>Average</span></div>
@@ -861,17 +894,31 @@ $('#sleepForm').addEventListener('submit', e => {
 });
 
 /* ---------------- gym ---------------- */
-let calOff = 0;
+const PARTS = [['chest','Chest'],['back','Back'],['shoulders','Shoulders'],['biceps','Biceps'],['triceps','Triceps'],['legs','Legs'],['glutes','Glutes'],['core','Core'],['full','Full body']];
+const EXTRAS = [['cardio','🏃 Cardio','alt'],['spa','🧖 Spa','spa']];
+const PART_NAME = Object.fromEntries([...PARTS, ...EXTRAS.map(x => [x[0], x[1].replace(/^\S+\s/, '')])]);
+const MINS = [30, 45, 60, 75, 90, 120];
+const RPE_LBL = {1:'Very light',2:'Light',3:'Light',4:'Moderate',5:'Moderate',6:'Somewhat hard',7:'Hard',8:'Very hard',9:'Near max',10:'Max effort'};
+const rpeColour = r => `hsl(${Math.round(140 - (r - 1) * 15.5)} 62% 34%)`;
+let calOff = 0, selDay = ymd(new Date());
+const gymGet = k => S.gym[k] || null;
+const spaOnly = s => s && s.parts.length && s.parts.every(p => p === 'spa');
 const weekStart = d => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); const wd = (x.getDay() + 6) % 7; return addDays(x, -wd); };
+function sessionsBetween(from, to) { const out = []; for (let d = new Date(from); d <= to; d = addDays(d, 1)) { const s = gymGet(ymd(d)); if (s) out.push({k: ymd(d), d: new Date(d), s}); } return out; }
 function gymStats() {
   const today = new Date(), tgt = clamp(Math.round(num(S.settings.gymTarget) || 3), 1, 7);
-  let streak = 0, d = S.gym[ymd(today)] ? today : addDays(today, -1);
-  while (S.gym[ymd(d)]) { streak++; d = addDays(d, -1); }
   const ws = weekStart(today); let thisWeek = 0; for (let i = 0; i < 7; i++) if (S.gym[ymd(addDays(ws, i))]) thisWeek++;
   let wkStreak = thisWeek >= tgt ? 1 : 0, w = addDays(ws, -7);
   for (let n = 0; n < 260; n++) { let c = 0; for (let i = 0; i < 7; i++) if (S.gym[ymd(addDays(w, i))]) c++; if (c >= tgt) { wkStreak++; w = addDays(w, -7); } else break; }
-  const yr = Object.keys(S.gym).filter(k => S.gym[k] && k.startsWith(String(today.getFullYear()))).length;
-  return {streak, thisWeek, tgt, wkStreak, yr};
+  const yr = Object.keys(S.gym).filter(k => k.startsWith(String(today.getFullYear()))).length;
+  const last30 = sessionsBetween(addDays(today, -29), today);
+  const mins = last30.map(x => x.s.mins).filter(Number.isFinite), rpes = last30.map(x => x.s.rpe).filter(Number.isFinite);
+  return {thisWeek, tgt, wkStreak, yr, n30: last30.length, avgMins: avg(mins), avgRpe: avg(rpes), totMins: mins.reduce((a, b) => a + b, 0)};
+}
+function setSession(k, fn) {
+  const cur = gymGet(k) || {parts: [], mins: null, rpe: null};
+  const next = fn({parts: [...cur.parts], mins: cur.mins, rpe: cur.rpe});
+  S.gym[k] = next; save(); renderGym(); renderTiles(); renderHero();
 }
 function renderGym() {
   const now = new Date(), m = new Date(now.getFullYear(), now.getMonth() + calOff, 1);
@@ -879,19 +926,82 @@ function renderGym() {
   const first = (m.getDay() + 6) % 7, dim = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate();
   let html = ['M','T','W','T','F','S','S'].map(x => `<div class="h" aria-hidden="true">${x}</div>`).join('');
   for (let i = 0; i < first; i++) html += '<div></div>';
-  let mc = 0;
+  let mc = 0, mm = 0;
   for (let dd = 1; dd <= dim; dd++) {
-    const d = new Date(m.getFullYear(), m.getMonth(), dd), k = ymd(d), done = !!S.gym[k], fut = d > now;
-    if (done) mc++;
-    html += `<button type="button" data-day="${k}" class="${done ? 'done' : ''} ${k === ymd(now) ? 'today' : ''}" ${fut ? 'disabled' : ''} aria-pressed="${done}" aria-label="${fmtDate(d, {weekday: 'long', day: 'numeric', month: 'long'})}${done ? ', gym done' : ''}">${dd}</button>`;
+    const d = new Date(m.getFullYear(), m.getMonth(), dd), k = ymd(d), s = gymGet(k), fut = d > now;
+    if (s) { mc++; if (Number.isFinite(s.mins)) mm += s.mins; }
+    const cls = [s ? (spaOnly(s) ? 'spaonly' : 'done') : '', k === ymd(now) ? 'today' : '', k === selDay ? 'sel' : ''].join(' ');
+    const desc = s ? `, ${s.parts.length ? s.parts.map(p => PART_NAME[p] || p).join(', ') : 'gym'}` : '';
+    html += `<button type="button" data-day="${k}" class="${cls}" ${fut ? 'disabled' : ''} aria-pressed="${k === selDay}" aria-label="${fmtDate(d, {weekday: 'long', day: 'numeric', month: 'long'})}${desc}">${dd}${s && s.parts.includes('spa') && !spaOnly(s) ? '<span class="pip" aria-hidden="true"></span>' : ''}</button>`;
   }
   $('#cal').innerHTML = html;
-  $('#gymMonthLbl').textContent = plural(mc, 'session') + ' this month';
-  const s = gymStats();
-  $('#gymStats').innerHTML = `<div><b class="num">${s.thisWeek}/${s.tgt}</b><span>This week</span></div><div><b class="num">${s.wkStreak}</b><span>Weeks on target</span></div><div><b class="num">${s.yr}</b><span>Sessions in ${now.getFullYear()}</span></div>`;
+  $('#gymMonthLbl').textContent = plural(mc, 'session') + (mm ? ` · ${fmtMins(mm)}` : '');
   $('[data-act="cal-next"]').disabled = calOff >= 0;
+  renderSession();
+  const s = gymStats();
+  $('#gymStats').innerHTML = `
+    <div><b class="num">${s.thisWeek}/${s.tgt}</b><span>This week</span></div>
+    <div><b class="num">${s.wkStreak}</b><span>Weeks on target</span></div>
+    <div><b class="num">${s.yr}</b><span>Sessions in ${now.getFullYear()}</span></div>
+    <div><b class="num">${fmtMins(s.avgMins)}</b><span>Avg time · 30 days</span></div>
+    <div><b class="num" style="${Number.isFinite(s.avgRpe) ? 'color:' + rpeColour(Math.round(s.avgRpe)) : ''}">${Number.isFinite(s.avgRpe) ? s.avgRpe.toFixed(1) : '—'}</b><span>Avg exertion · 30 days</span></div>
+    <div><b class="num">${s.totMins ? fmtMins(s.totMins) : '—'}</b><span>Gym time · 30 days</span></div>`;
+  renderLastTrained();
 }
-$('#cal').addEventListener('click', e => { const b = e.target.closest('[data-day]'); if (!b || b.disabled) return; const k = b.dataset.day; if (S.gym[k]) delete S.gym[k]; else S.gym[k] = true; save(); renderGym(); renderTiles(); renderHero(); });
+function renderSession() {
+  const el = $('#session'), d = parseYmd(selDay), s = gymGet(selDay), isToday = selDay === ymd(new Date());
+  const title = isToday ? 'Today' : fmtDate(d, {weekday: 'long', day: 'numeric', month: 'short'});
+  if (!s) {
+    el.innerHTML = `<div class="row between"><b>${esc(title)}</b><span class="pill neutral">No session</span></div>
+      <button class="btn" type="button" data-gs="log" style="width:100%;margin-top:12px">✓ I went to the gym</button>
+      <div class="tiny muted" style="margin-top:8px;text-align:center">Or just pick what you trained below; that logs it too</div>
+      ${detailHtml({parts: [], mins: null, rpe: null})}`;
+    return;
+  }
+  el.innerHTML = `<div class="row between"><b>${esc(title)}</b><span class="pill good">✓ Logged</span></div>
+    ${detailHtml(s)}
+    <div class="row between" style="margin-top:12px"><span class="tiny muted">Changes save automatically</span><button class="btn danger sm" type="button" data-gs="del">Remove session</button></div>`;
+}
+function detailHtml(s) {
+  const m = s.mins;
+  return `
+    <div class="sub-h">Trained</div>
+    <div class="chips" role="group" aria-label="Body parts trained">${PARTS.map(([k, n]) => `<button type="button" class="chip" data-part="${k}" aria-pressed="${s.parts.includes(k)}">${n}</button>`).join('')}</div>
+    <div class="chips" style="margin-top:8px" role="group" aria-label="Cardio and spa">${EXTRAS.map(([k, n, c]) => `<button type="button" class="chip ${c}" data-part="${k}" aria-pressed="${s.parts.includes(k)}">${n}</button>`).join('')}</div>
+    <div class="sub-h">Time in the gym</div>
+    <div class="row">
+      <button class="btn plain round" type="button" data-gs="mminus" aria-label="5 minutes less">−</button>
+      <div class="grow" style="text-align:center"><b class="num" style="font-size:24px">${Number.isFinite(m) ? fmtMins(m) : '—'}</b></div>
+      <button class="btn plain round" type="button" data-gs="mplus" aria-label="5 minutes more">+</button>
+    </div>
+    <div class="chips" style="margin-top:8px;justify-content:center">${MINS.map(v => `<button type="button" class="chip num" data-mins="${v}" aria-pressed="${m === v}">${v < 60 ? v + 'm' : fmtMins(v).replace(' ', '')}</button>`).join('')}</div>
+    <div class="sub-h">Perceived exertion (RPE)</div>
+    <div class="rpe" role="group" aria-label="Perceived exertion 1 to 10">${Array.from({length: 10}, (_, i) => i + 1).map(r => `<button type="button" data-rpe="${r}" aria-pressed="${s.rpe === r}" aria-label="RPE ${r}, ${RPE_LBL[r]}" ${s.rpe === r ? `style="background:${rpeColour(r)}"` : ''}>${r}</button>`).join('')}</div>
+    <div class="rpe-scale"><span>Easy</span><b style="color:${Number.isFinite(s.rpe) ? rpeColour(s.rpe) : 'var(--muted)'}">${Number.isFinite(s.rpe) ? `${s.rpe} · ${RPE_LBL[s.rpe]}` : 'Tap to rate'}</b><span>Max</span></div>`;
+}
+function renderLastTrained() {
+  const today = new Date(), last = {}, cnt = {};
+  Object.keys(S.gym).sort().forEach(k => { const s = S.gym[k]; const d = parseYmd(k); if (d > today) return; s.parts.forEach(p => { last[p] = k; if (dayDiff(d, today) < 30) cnt[p] = (cnt[p] || 0) + 1; }); });
+  const all = [...PARTS, ...EXTRAS.map(x => [x[0], PART_NAME[x[0]]])];
+  $('#lastTrained').innerHTML = all.map(([k, n]) => {
+    if (!last[k]) return `<div><span>${n}</span><span class="ago">—</span></div>`;
+    const dd = dayDiff(parseYmd(last[k]), today), ago = dd === 0 ? 'today' : dd === 1 ? 'yesterday' : `${dd}d ago`;
+    const stale = dd >= 10 && !['spa', 'full'].includes(k);
+    return `<div><span>${n}${cnt[k] ? ` <span class="muted">×${cnt[k]}</span>` : ''}</span><span class="ago ${stale ? 'stale' : ''}">${ago}</span></div>`;
+  }).join('');
+}
+$('#cal').addEventListener('click', e => { const b = e.target.closest('[data-day]'); if (!b || b.disabled) return; selDay = b.dataset.day; renderGym(); });
+$('#session').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const k = selDay;
+  if (b.dataset.gs === 'log') { setSession(k, s => s); toast('Gym logged 💪'); }
+  else if (b.dataset.gs === 'del') { const s = gymGet(k); if (s && (s.parts.length || s.mins || s.rpe) && !confirm('Remove this session and its details?')) return; delete S.gym[k]; save(); renderGym(); renderTiles(); renderHero(); toast('Session removed'); }
+  else if (b.dataset.gs === 'mminus') setSession(k, s => ({...s, mins: clamp((Number.isFinite(s.mins) ? s.mins : 60) - 5, 5, 300)}));
+  else if (b.dataset.gs === 'mplus') setSession(k, s => ({...s, mins: clamp((Number.isFinite(s.mins) ? s.mins : 55) + 5, 5, 300)}));
+  else if (b.dataset.part) { const p = b.dataset.part; setSession(k, s => { const parts = s.parts.includes(p) ? s.parts.filter(x => x !== p) : [...s.parts, p]; return {...s, parts}; }); }
+  else if (b.dataset.mins) { const v = +b.dataset.mins; setSession(k, s => ({...s, mins: s.mins === v ? null : v})); }
+  else if (b.dataset.rpe) { const v = +b.dataset.rpe; setSession(k, s => ({...s, rpe: s.rpe === v ? null : v})); }
+});
 
 /* ---------------- arsenal ---------------- */
 const ARS_ID = '359', LEAGUES = {'eng.1': 'Premier League', 'uefa.champions': 'Champions League', 'eng.fa': 'FA Cup', 'eng.league_cup': 'Carabao Cup'};
@@ -946,7 +1056,7 @@ async function loadArsenal(force) {
 const isHome = m => m.home.id === ARS_ID;
 const opp = m => isHome(m) ? m.away : m.home;
 function result(m) { const a = +(isHome(m) ? m.home.score : m.away.score), b = +(isHome(m) ? m.away.score : m.home.score); if (!Number.isFinite(a) || !Number.isFinite(b)) return null; return a > b ? 'W' : a < b ? 'L' : 'D'; }
-const crest = t => t.logo ? `<img src="${esc(t.logo)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">` : '<div style="width:24px;height:24px"></div>';
+const crest = (t, sz = 24) => t.logo ? `<img src="${esc(t.logo)}" alt="" loading="lazy" referrerpolicy="no-referrer" style="width:${sz}px;height:${sz}px" onerror="this.style.visibility='hidden'">` : `<div style="width:${sz}px;height:${sz}px;margin:0 auto"></div>`;
 function arsSplit() {
   const ev = (ARS && ARS.events) || [], now = Date.now();
   const live = ev.filter(m => m.state === 'in');
@@ -963,18 +1073,19 @@ function renderArsenal() {
   if (hero) {
     const d = new Date(hero.date), isLive = hero.state === 'in';
     h += `<div class="card"><h2>${isLive ? '<span class="pill bad"><span class="dot"></span>Live</span>' : 'Next match'}<span class="right small">${esc(hero.comp)}</span></h2>
-      <div class="match"><div>${crest(hero.home).replace('width:24px;height:24px', 'width:52px;height:52px')}<div class="nm">${esc(hero.home.name)}</div></div>
+      <div class="match"><div>${crest(hero.home, 52)}<div class="nm">${esc(hero.home.name)}</div></div>
       <div>${isLive ? `<div class="sc num">${esc(hero.home.score ?? 0)}–${esc(hero.away.score ?? 0)}</div><div class="small muted">${esc(hero.detail)}</div>` : `<div class="sc num" style="font-size:24px">${fmtTime(d)}</div><div class="small muted">${rel(d)}</div>`}</div>
-      <div>${crest(hero.away).replace('width:24px;height:24px', 'width:52px;height:52px')}<div class="nm">${esc(hero.away.name)}</div></div></div>
+      <div>${crest(hero.away, 52)}<div class="nm">${esc(hero.away.name)}</div></div></div>
       <div class="small muted" style="text-align:center">${esc(hero.venue)}${!isLive ? ` · ${fmtDate(d, {weekday: 'short', day: 'numeric', month: 'short'})}` : ''}</div></div>`;
   }
   const form = done.slice(0, 5).map(m => result(m)).filter(Boolean).reverse();
   h += `<div class="card"><h2>Form & table</h2><div class="row between wrapf">
-      <div class="form" aria-label="Last five results">${form.map(r => `<span class="${r}">${r}</span>`).join('') || '<span class="small muted" style="color:var(--muted);width:auto">—</span>'}</div>
+      <div class="form" aria-label="Last five results">${form.map(r => `<span class="${r}">${r}</span>`).join('') || '<span class="small muted" style="width:auto">—</span>'}</div>
       ${ARS.table ? `<div style="text-align:right"><b class="num" style="font-size:20px">${ord(ARS.table.pos)}</b><div class="small muted num">${esc(ARS.table.pts)} pts · GD ${esc(ARS.table.gd)} · P${esc(ARS.table.gp)}</div></div>` : ''}
     </div></div>`;
   if (done.length) h += `<div class="card"><h2>Results</h2><div class="list">${done.slice(0, 6).map(m => { const r = result(m), o = opp(m); return `<div class="it"><span class="res ${r || 'D'}">${r || '–'}</span>${crest(o)}<div class="grow"><b>${esc(o.name)}</b> <span class="small muted">(${isHome(m) ? 'H' : 'A'})</span><div class="small muted">${esc(m.comp)} · ${fmtDate(new Date(m.date), {day: 'numeric', month: 'short'})}</div></div><b class="num">${esc(isHome(m) ? m.home.score : m.away.score)}–${esc(isHome(m) ? m.away.score : m.home.score)}</b></div>`; }).join('')}</div></div>`;
-  if (up.length > (hero && hero.state === 'pre' ? 1 : 0)) h += `<div class="card"><h2>Fixtures</h2><div class="list">${up.slice(hero && hero.state === 'pre' ? 1 : 0, 7).map(m => { const o = opp(m), d = new Date(m.date); return `<div class="it">${crest(o)}<div class="grow"><b>${esc(o.name)}</b> <span class="small muted">(${isHome(m) ? 'H' : 'A'})</span><div class="small muted">${esc(m.comp)}</div></div><div style="text-align:right" class="small"><b>${fmtDate(d, {weekday: 'short', day: 'numeric', month: 'short'})}</b><div class="muted num">${fmtTime(d)}</div></div></div>`; }).join('')}</div></div>`;
+  const skip = hero && hero.state === 'pre' ? 1 : 0;
+  if (up.length > skip) h += `<div class="card"><h2>Fixtures</h2><div class="list">${up.slice(skip, 7).map(m => { const o = opp(m), d = new Date(m.date); return `<div class="it">${crest(o)}<div class="grow"><b>${esc(o.name)}</b> <span class="small muted">(${isHome(m) ? 'H' : 'A'})</span><div class="small muted">${esc(m.comp)}</div></div><div style="text-align:right" class="small"><b>${fmtDate(d, {weekday: 'short', day: 'numeric', month: 'short'})}</b><div class="muted num">${fmtTime(d)}</div></div></div>`; }).join('')}</div></div>`;
   h += `<div class="foot" style="margin-top:4px">Updated ${fmtTime(new Date(ARS.at))} · ${esc(ARS.src)}${arsErr ? ' · offline' : ''}</div>`;
   el.innerHTML = h;
 }
@@ -1108,7 +1219,7 @@ $('#chkForm').addEventListener('submit', e => { e.preventDefault(); const v = $(
 
 /* ---------------- today tiles ---------------- */
 function renderTiles() {
-  const now = new Date(), k = ymd(now), done = !!S.gym[k], gs = gymStats();
+  const now = new Date(), k = ymd(now), ses = gymGet(k), gs = gymStats();
   const {live, up} = arsSplit(); const nx = live[0] || up[0];
   let ars = `<div class="v">Fixtures</div><div class="s">Tap to load</div>`;
   if (nx) { const o = opp(nx), d = new Date(nx.date); ars = nx.state === 'in' ? `<div class="v num">${esc(nx.home.score ?? 0)}–${esc(nx.away.score ?? 0)} v ${esc(o.name)}</div><div class="s">Live · ${esc(nx.detail)}</div>` : `<div class="v">${isHome(nx) ? 'v' : '@'} ${esc(o.name)}</div><div class="s">${rel(d)} · ${fmtTime(d)}</div>`; }
@@ -1117,8 +1228,10 @@ function renderTiles() {
   const c = mortCalc();
   const mort = c ? `<div class="v num">${c.daysFix >= 0 ? plural(c.daysFix, 'day') : 'Fix ended'}</div><div class="s">until fixed rate ends</div>` : `<div class="v">Set up</div><div class="s">Fixed-rate countdown</div>`;
   const cl = S.checklist, cd = cl.filter(x => x.done).length;
+  let gymSub = `${gs.thisWeek}/${gs.tgt} this week`;
+  if (ses) { const bits = []; if (ses.parts.length) bits.push(ses.parts.map(p => PART_NAME[p]).slice(0, 3).join(', ') + (ses.parts.length > 3 ? '…' : '')); if (Number.isFinite(ses.mins)) bits.push(fmtMins(ses.mins)); if (Number.isFinite(ses.rpe)) bits.push('RPE ' + ses.rpe); gymSub = bits.length ? bits.join(' · ') : 'Tap to add details'; }
   $('#tiles').innerHTML = `
-    <button type="button" class="tile ${done ? 'done' : ''}" data-act="gym-today" aria-pressed="${done}"><span class="k">Gym today</span><div class="v">${done ? '✓ Done' : 'Tap to log'}</div><div class="s">${gs.thisWeek}/${gs.tgt} this week</div></button>
+    <button type="button" class="tile ${ses ? 'done' : ''}" data-act="gym-today" aria-pressed="${!!ses}"><span class="k">Gym today</span><div class="v">${ses ? '✓ Done' : 'Tap to log'}</div><div class="s">${esc(gymSub)}</div></button>
     <button type="button" class="tile" data-go="arsenal"><span class="k">Arsenal</span>${ars}</button>
     <button type="button" class="tile" data-go="life"><span class="k">Next renewal</span>${ren}</button>
     <button type="button" class="tile" data-go="life"><span class="k">Mortgage</span>${mort}</button>
@@ -1126,7 +1239,12 @@ function renderTiles() {
 }
 $('#tiles').addEventListener('click', e => {
   const t = e.target.closest('.tile'); if (!t) return;
-  if (t.dataset.act === 'gym-today') { const k = ymd(new Date()); if (S.gym[k]) delete S.gym[k]; else { S.gym[k] = true; toast('Nice — gym logged 💪'); } save(); renderTiles(); renderGym(); renderHero(); }
+  if (t.dataset.act === 'gym-today') {
+    const k = ymd(new Date());
+    if (!S.gym[k]) { S.gym[k] = {parts: [], mins: null, rpe: null}; save(); toast('Gym logged 💪 add the details'); }
+    selDay = k; calOff = 0; renderTiles(); renderHero(); setTab('habits'); renderGym();
+    setTimeout(() => $('#session').scrollIntoView({behavior: 'smooth', block: 'start'}), 60);
+  }
   else if (t.dataset.go) setTab(t.dataset.go);
 });
 
@@ -1205,13 +1323,14 @@ function openApp() {
     loopStarted = true;
     setInterval(() => {
       if (document.hidden || $('#app').hidden) return;
-      if (ymd(new Date()) !== lastDay) { lastDay = ymd(new Date()); sleepDraft = null; renderAll(); }
+      if (ymd(new Date()) !== lastDay) { lastDay = ymd(new Date()); sleepDraft = null; selDay = lastDay; renderAll(); }
       renderTube(); renderHero(); refreshLive(false);
     }, 15000);
   }
 }
 
 /* ---------------- boot ---------------- */
+save(); // persist any data migrations
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 if (hasPw() && sessionStorage.getItem(UNLOCK)) openApp(); else showLock();
 })();
