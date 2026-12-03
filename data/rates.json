@@ -1,0 +1,156 @@
+{
+ "bankRate": 4.0,
+ "since": "2026-11-05",
+ "changes": [
+  [
+   "2021-12-16",
+   0.25
+  ],
+  [
+   "2022-02-03",
+   0.5
+  ],
+  [
+   "2022-03-17",
+   0.75
+  ],
+  [
+   "2022-05-05",
+   1
+  ],
+  [
+   "2022-06-16",
+   1.25
+  ],
+  [
+   "2022-08-04",
+   1.75
+  ],
+  [
+   "2022-09-22",
+   2.25
+  ],
+  [
+   "2022-11-03",
+   3
+  ],
+  [
+   "2022-12-15",
+   3.5
+  ],
+  [
+   "2023-02-02",
+   4
+  ],
+  [
+   "2023-03-23",
+   4.25
+  ],
+  [
+   "2023-05-11",
+   4.5
+  ],
+  [
+   "2023-06-22",
+   5
+  ],
+  [
+   "2023-08-03",
+   5.25
+  ],
+  [
+   "2024-08-01",
+   5
+  ],
+  [
+   "2024-11-07",
+   4.75
+  ],
+  [
+   "2025-02-06",
+   4.5
+  ],
+  [
+   "2025-05-08",
+   4.25
+  ],
+  [
+   "2025-08-07",
+   4
+  ],
+  [
+   "2025-12-18",
+   3.75
+  ],
+  [
+   "2026-11-05",
+   4
+  ]
+ ],
+ "fetchedAt": "2026-12-03T14:00:00Z",
+ "source": "Starter snapshot (replaced by the GitHub Action on its first run)",
+ "forecasts": {
+  "asOf": "2026-12-03",
+  "_howTo": "To refresh the forecast table: edit the rows, then set asOf to today's date (YYYY-MM-DD). The dashboard uses this block when its asOf is newer than the built-in one. Values are Bank Rate %; use [low, high] for a range; null where a source gives no view.",
+  "cols": [
+   [
+    "dec26",
+    "After 17 Dec",
+    "Dec"
+   ],
+   [
+    "q127",
+    "Q1 ’27",
+    "Q1 ’27"
+   ],
+   [
+    "end27",
+    "End ’27",
+    "End ’27"
+   ],
+   [
+    "long",
+    "Longer run",
+    "Long"
+   ]
+  ],
+  "next": {
+   "date": "2026-12-17",
+   "hikeProb": 85,
+   "note": "Market pricing reported by Reuters on 1 Dec 2026"
+  },
+  "rows": [
+   {
+    "src": "Markets (SONIA swaps)",
+    "note": "Reuters 1 Dec: ~85% chance of 4.25% on 17 Dec, then 2–3 more quarter-point rises in 2027",
+    "dec26": 4.25,
+    "end27": [
+     4.75,
+     5.0
+    ]
+   },
+   {
+    "src": "BoE Market Participants Survey",
+    "note": "Median response, Nov 2026 Monetary Policy Report",
+    "q127": 4.25,
+    "long": 3.5
+   },
+   {
+    "src": "Goldman Sachs",
+    "note": "Nov 2026: hold in Dec, rise in Feb, quarterly cuts from Q4 2027 to 3.25%",
+    "dec26": 4.0,
+    "q127": 4.25,
+    "end27": 4.0,
+    "long": 3.25
+   },
+   {
+    "src": "Trading Economics",
+    "note": "Models and analyst expectations, Dec 2026",
+    "dec26": 4.0,
+    "end27": 4.0,
+    "long": 3.5
+   }
+  ],
+  "extra": "HM Treasury’s average of independent forecasters (Nov 2026): 3.85% average across 2027."
+ }
+}

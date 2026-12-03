@@ -267,6 +267,50 @@ table.sc td.h3{background:color-mix(in srgb,#d70015 24%,transparent)!important;f
 .pr-badge{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:0 0 34px;color:#fff}
 .pr-badge .ic{width:18px;height:18px}
 
+/* v1.6: diesel */
+.fhero{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.fhero .big{font-size:38px}
+.fhero .big small{font-size:16px;font-weight:600;color:var(--muted);margin-left:2px}
+.fst{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.fst:first-child{border-top:0}
+.fst .pp{font-family:var(--rnd);font-weight:700;font-size:20px;letter-spacing:-.02em;width:72px;flex:0 0 72px}
+.fst .pp.best{color:var(--good)}
+.fst .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fst .meta{font-size:12px;color:var(--muted)}
+.fst .meta .stale{color:var(--warn);font-weight:600}
+a.btn{text-decoration:none}
+/* v1.6: Bank Rate */
+.rate-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.rate-big{font-family:var(--rnd);font-size:44px;font-weight:700;letter-spacing:-.03em;line-height:1}
+.fc-wrap{overflow-x:auto;margin-top:8px}
+table.fc{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+table.fc th,table.fc td{padding:7px 5px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+table.fc th:first-child,table.fc td:first-child{text-align:left;white-space:normal}
+table.fc th{font-size:11px;font-weight:650;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+table.fc tr.cons td{font-weight:700;background:var(--accent-soft);color:var(--accent)}
+table.fc tr.nb td{border-bottom:0;padding-bottom:1px;font-weight:600}
+table.fc td.note-row{text-align:left;white-space:normal;font-size:11.5px;color:var(--muted);padding-top:0}
+.kv.cons4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:420px){.kv.cons4{grid-template-columns:repeat(2,1fr)}}
+.mpc{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}
+.mpc div{background:var(--card2);border-radius:10px;padding:6px 4px;text-align:center;font-size:12px}
+.mpc div b{display:block;font-family:var(--rnd);font-size:15px}
+.mpc div.next{background:var(--accent-soft);color:var(--accent)}
+.mpc div.mpr b::after{content:"•";color:var(--sand);margin-left:2px}
+/* v1.6: quiz */
+.qz-q{font-size:17px;font-weight:600;line-height:1.35;margin:2px 0 12px}
+.qz-opts{display:grid;gap:8px}
+.qz-opt{appearance:none;text-align:left;border:1.5px solid var(--line);background:var(--card2);color:var(--text);border-radius:12px;padding:11px 12px;min-height:46px;font-size:15px;cursor:pointer;display:flex;align-items:center;gap:10px}
+.qz-opt .k{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;background:var(--fill);font-size:12px;font-weight:800;flex:0 0 24px}
+.qz-opt:disabled{cursor:default}
+.qz-opt.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,transparent)}
+.qz-opt.right .k{background:var(--good);color:#fff}
+.qz-opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.qz-opt.wrong .k{background:var(--bad);color:#fff}
+.qz-opt.dim{opacity:.55}
+.qz-week{display:flex;gap:5px;justify-content:flex-end}
+.qz-week i{width:12px;height:12px;border-radius:4px;background:var(--fill);display:block}
+.qz-week i.ok{background:var(--good)} .qz-week i.no{background:var(--bad)}
 /* Key dates / countdowns */
 .cd{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
 .cd:first-child{border-top:0}
@@ -472,6 +516,18 @@ section.in-l{animation:inl .22s ease-out} section.in-r{animation:inr .22s ease-o
           <div id="daylight"></div>
           <div class="divider"></div>
           <div id="air"><div class="skel"></div></div>
+        </div>
+        <div class="card" data-card="fuel" id="fuelCard">
+          <h2><span data-ic="pump"></span>Diesel near <span id="fuelPlace">Debden</span><span class="right small" id="fuelLbl"></span></h2>
+          <div id="fuel"><div class="skel"></div></div>
+        </div>
+        <div class="card" data-card="rates" id="ratesCard">
+          <h2><span data-ic="bank"></span>Bank Rate<span class="right small" id="ratesLbl"></span></h2>
+          <div id="rates"><div class="skel"></div></div>
+        </div>
+        <div class="card" data-card="quiz" id="quizCard">
+          <h2><span data-ic="bulb"></span>Daily quiz<span class="right small" id="quizLbl"></span></h2>
+          <div id="quiz" aria-live="polite"></div>
         </div>
         <div data-card="tiles"><div class="tiles" id="tiles"></div></div>
       </div>
@@ -858,6 +914,15 @@ section.in-l{animation:inl .22s ease-out} section.in-r{animation:inr .22s ease-o
         </div>
         <label class="f" for="stKey">TfL app key (optional, raises rate limits)</label><input class="in" id="stKey" placeholder="Leave blank to use anonymous access">
       </div>
+      <h3>Diesel</h3>
+      <div class="card">
+        <div class="grid2">
+          <div><label class="f" for="stFuelR">Search radius (miles)</label><input class="in num" id="stFuelR" type="number" min="1" max="15" step="0.5" inputmode="decimal"></div>
+          <div><label class="f" for="stTank">Fill-up size (litres)</label><input class="in num" id="stTank" type="number" min="10" max="120" inputmode="numeric"></div>
+        </div>
+        <label class="row small" style="margin-top:10px;gap:8px"><input type="checkbox" id="stNoMway"> Ignore motorway services</label>
+        <div class="tiny muted" style="margin-top:6px">Prices come from the data file your GitHub Action builds every few hours (stations within 15 miles of Debden).</div>
+      </div>
       <h3>Security</h3>
       <div class="card">
         <label class="f" for="stLock">Auto-lock after (minutes in background)</label><input class="in num" id="stLock" type="number" min="1" max="1440" inputmode="numeric">
@@ -899,7 +964,7 @@ section.in-l{animation:inl .22s ease-out} section.in-r{animation:inr .22s ease-o
 <script>
 (() => {
 'use strict';
-const VERSION = '1.5';
+const VERSION = '1.6';
 
 /* ---------------- helpers ---------------- */
 const $ = (s, r = document) => r.querySelector(s);
@@ -989,7 +1054,11 @@ const IC = {
   grass: '<path d="M2 21h20M5 21c0-5 1-9 3-12M9 21c0-6 1-11 4-15M14 21c0-4 1-8 3-10M19 21c0-3-.5-6-2-8"/>',
   list: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
   bank: '<path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2 21 7H3Z"/>',
-  trash: '<path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>'
+  trash: '<path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>',
+  pump: '<path d="M3 22h12M4 9h10M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0V9.8a2 2 0 0 0-.6-1.4L18 5"/>',
+  bulb: '<path d="M15 14c.2-1 .7-1.7 1.5-2.5A6 6 0 1 0 6 8c0 1.4.5 2.6 1.5 3.5.8.8 1.3 1.5 1.5 2.5M9 18h6M10 22h4"/>',
+  pin: '<path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+  refresh: '<path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M8 16H3v5"/>'
 };
 const ic = (n, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${IC[n] || ''}</svg>`;
 function fillIcons(root = document) { $$('[data-ic]', root).forEach(el => { el.outerHTML = ic(el.dataset.ic); }); }
@@ -1100,12 +1169,12 @@ const TB = {
   loc: 'Theydon Bois Golf Club, Theydon Road, Epping CM16 4EH'
 };
 const TB_PAR = sum(TB.par), TB_FW = TB.par.filter(p => p > 3).length;
-const CARDS = {wx: 'Conditions (weather)', tube: 'Central line', sleep: 'Sleep', dates: 'Countdowns', notes: 'To-dos', golf: 'Golf', air: 'Daylight & air', tiles: 'Quick tiles'};
-const DEF_ORDER = ['wx', 'tube', 'sleep', 'dates', 'notes', 'golf', 'air', 'tiles'];
+const CARDS = {wx: 'Conditions (weather)', tube: 'Central line', sleep: 'Sleep', dates: 'Countdowns', notes: 'To-dos', golf: 'Golf', air: 'Daylight & air', fuel: 'Diesel prices', rates: 'Bank Rate', quiz: 'Daily quiz', tiles: 'Quick tiles'};
+const DEF_ORDER = ['wx', 'tube', 'sleep', 'dates', 'notes', 'golf', 'air', 'fuel', 'rates', 'quiz', 'tiles'];
 const DEFAULTS = {
-  settings: {name: 'Dan', place: 'Debden', lat: 51.6455, lon: 0.0838, walkD: '', walkB: '', tflKey: '', sleepTarget: 7.5, gymTarget: 3, pracTarget: 120, lockMins: 15, bhRegion: 'england-and-wales'},
+  settings: {name: 'Dan', place: 'Debden', lat: 51.6455, lon: 0.0838, walkD: '', walkB: '', tflKey: '', sleepTarget: 7.5, gymTarget: 3, pracTarget: 120, lockMins: 15, bhRegion: 'england-and-wales', fuelRadius: 5, tankL: 50, fuelNoMway: true},
   gym: {}, sleep: {}, sleepTimes: {}, mortgage: null, mortgageLog: [], renewals: [], checklist: null,
-  dates: [], todos: [], notesText: '',
+  dates: [], todos: [], notesText: '', quiz: {log: {}, bonus: {n: 0, ok: 0}},
   golf: {index: 11.5, indexLog: [], rounds: [], practice: [], tee: 'Yellow', live: null, tees: {Yellow: {cr: 67.4, slope: 115}, White: {cr: 68.5, slope: 116}}},
   ui: {dir: {debden: 'W', bond: 'E'}, dirV: 2, rvDismiss: '', sleepMode: 'hours', walkAsked: {}, lastBackup: null, backupSnooze: null, firstUse: null, celebrated: {},
        layout: {order: DEF_ORDER.slice(), hidden: [], smart: true}},
@@ -1132,8 +1201,8 @@ function hydrate(s) {
   if (!o.ui.firstUse) o.ui.firstUse = ymd(new Date());
   const lay = su.layout || {};
   let order = Array.isArray(lay.order) ? lay.order.filter(k => CARDS[k]) : [];
-  // v1.5: new cards slot in before golf/tiles rather than at the very end
-  DEF_ORDER.forEach(k => { if (!order.includes(k)) { const at = order.indexOf(k === 'air' ? 'tiles' : 'golf'); if (at >= 0) order.splice(at, 0, k); else order.push(k); } });
+  // v1.5/v1.6: new cards slot in before golf/tiles rather than at the very end
+  DEF_ORDER.forEach(k => { if (!order.includes(k)) { const at = order.indexOf(k === 'dates' || k === 'notes' ? 'golf' : 'tiles'); if (at >= 0) order.splice(at, 0, k); else order.push(k); } });
   o.ui.layout = {order: [...new Set(order)], hidden: Array.isArray(lay.hidden) ? lay.hidden.filter(k => CARDS[k]) : [], smart: lay.smart !== false};
   o.gym = {}; Object.entries(s.gym || {}).forEach(([k, v]) => { const n = normSession(v); if (n && parseYmd(k)) o.gym[k] = n; });
   o.sleep = o.sleep || {}; o.sleepTimes = s.sleepTimes || {};
@@ -1141,6 +1210,8 @@ function hydrate(s) {
   o.dates = Array.isArray(s.dates) ? s.dates.filter(x => x && parseYmd(x.date)) : [];
   o.todos = Array.isArray(s.todos) ? s.todos.filter(x => x && typeof x.text === 'string') : [];
   o.notesText = typeof s.notesText === 'string' ? s.notesText : '';
+  const qz = s.quiz && typeof s.quiz === 'object' ? s.quiz : {};
+  o.quiz = {log: qz.log && typeof qz.log === 'object' ? qz.log : {}, bonus: {n: num((qz.bonus || {}).n) || 0, ok: num((qz.bonus || {}).ok) || 0}};
   o.mortgageLog = Array.isArray(o.mortgageLog) ? o.mortgageLog : []; o.cache = o.cache || {};
   if (!Array.isArray(o.checklist)) o.checklist = defaultChecklist();
   const g = s.golf || {};
@@ -1851,12 +1922,13 @@ function periodData(s, e) {
   const rounds = S.golf.rounds.filter(r => r.date >= ymd(s) && r.date <= ymd(e));
   const prac = S.golf.practice.filter(p => p.date >= ymd(s) && p.date <= ymd(e));
   const tdDone = S.todos.filter(t => t.done && t.doneAt && t.doneAt >= ymd(s) && t.doneAt <= ymd(e)).length;
+  const qz = keys.map(k => S.quiz.log[k]).filter(Boolean);
   const total = dayDiff(s, e) + 1;
   return {elapsed: keys.length, total, sessions: work.length, spa: ses.filter(x => x.parts.includes('spa')).length,
     mins: sum(mins), avgRpe: avg(rpe), parts, gymTgt: Math.max(1, Math.round(gymTarget() * total / 7)),
     sleepAvg: avg(sl), sleepN: sl.length, onTgt: sl.filter(v => v >= tgtS).length,
     rounds: rounds.length, avgScore: avg(rounds.map(r => r.score)), best: rounds.length ? Math.min(...rounds.map(r => r.score)) : NaN,
-    pracN: prac.length, pracMins: sum(prac.map(p => p.mins || 0)), tdDone};
+    pracN: prac.length, pracMins: sum(prac.map(p => p.mins || 0)), tdDone, quizN: qz.length, quizOk: qz.filter(x => x.ok).length};
 }
 function delta(cur, prev, fmt, higherBetter = true) {
   if (!Number.isFinite(cur) || !Number.isFinite(prev)) return '<span class="dl flat">&nbsp;</span>';
@@ -1871,7 +1943,7 @@ function renderReview() {
   const head = `<div class="row between"><button class="btn plain sm" type="button" data-rvnav="-1" aria-label="Previous ${word}">‹</button>
     <div style="text-align:center"><b>${esc(R.label)}</b><div class="tiny muted">${partial ? `So far · day ${c.elapsed} of ${c.total}` : rvOff === -1 ? `Last ${word}` : 'Complete'}</div></div>
     <button class="btn plain sm" type="button" data-rvnav="1" aria-label="Next ${word}" ${rvOff >= 0 ? 'disabled' : ''}>›</button></div>`;
-  const hasAny = c.sessions + c.spa + c.sleepN + c.rounds + c.pracN + c.tdDone > 0;
+  const hasAny = c.sessions + c.spa + c.sleepN + c.rounds + c.pracN + c.tdDone + c.quizN > 0;
   if (!hasAny) { el.innerHTML = head + `<div class="small muted" style="margin-top:12px">Nothing logged for this ${word} yet.</div>`; return; }
   const gymPct = Math.round(c.sessions / c.gymTgt * 100);
   const headline = c.sessions >= c.gymTgt ? `${ic('trophy')} Gym target hit: ${c.sessions} of ${c.gymTgt} sessions` : partial ? `${c.sessions} of ${c.gymTgt} sessions so far` : `${c.sessions} of ${c.gymTgt} sessions (${gymPct}%)`;
@@ -1890,6 +1962,7 @@ function renderReview() {
     </div>
     ${c.pracN || p.pracN ? `<div class="note inline-ic">${ic('target')}<span>Golf practice: <b>${plural(c.pracN, 'session')}</b>${c.pracMins ? ` · <b>${fmtMins(c.pracMins)}</b>` : ''} ${delta(c.pracMins || NaN, p.pracMins || NaN, fmtMins)}</span></div>` : ''}
     ${c.tdDone ? `<div class="note inline-ic">${ic('check')}<span><b>${plural(c.tdDone, 'to-do')}</b> ticked off</span></div>` : ''}
+    ${c.quizN ? `<div class="note inline-ic">${ic('bulb')}<span>Daily quiz: <b>${c.quizOk}/${c.quizN}</b> correct</span></div>` : ''}
     ${parts.length ? `<div class="sub-h">What you trained</div><div class="pbars">${parts.map(([k, n]) => `<div class="pr"><span>${esc(PART_NAME[k] || k)}</span><div class="bar"><i style="width:${n / mx * 100}%;${k === 'spa' ? 'background:var(--sand)' : k === 'cardio' ? 'background:var(--rain)' : ''}"></i></div><b class="num">${n}</b></div>`).join('')}</div>` : ''}
     ${missed.length ? `<div class="note warn">Not trained this ${word}: ${esc(missed.join(', '))}${c.parts.full ? ' (full-body sessions may have covered these)' : ''}</div>` : ''}`;
 }
@@ -2879,6 +2952,435 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-go-l
 
 function renderV15() { renderBH(); renderDatesMini(); renderDatesFull(); renderDaylight(); renderAir(); renderTodos(); }
 
+/* =====================================================================
+   v1.6: diesel near Debden · Bank Rate tracker · daily quiz
+   ===================================================================== */
+
+/* ---------------- Diesel prices ---------------- */
+// Data comes from data/fuel.json in the same GitHub Pages repo, rebuilt every few hours by
+// the "Update dashboard data" GitHub Action from the government's Fuel Finder open data.
+var FUEL_CENTRE = {lat: 51.6455, lon: 0.0838, name: 'Debden'}; // Debden station
+var FUEL = {j: S.cache.fuel ? S.cache.fuel.j : null, at: S.cache.fuel ? S.cache.fuel.at : 0, busy: false, err: null, sort: 'price', all: false};
+function milesBetween(a, b, c, d) { const r = Math.PI / 180, dLa = (c - a) * r, dLo = (d - b) * r; const x = Math.sin(dLa / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin(dLo / 2) ** 2; return 2 * 3958.8 * Math.asin(Math.min(1, Math.sqrt(x))); }
+async function loadFuel(force) {
+  if (FUEL.busy || (!force && FUEL.j && Date.now() - FUEL.at < 30 * 60000)) return;
+  FUEL.busy = true;
+  try {
+    const j = await getJSON('data/fuel.json?t=' + Date.now());
+    if (!j || !Array.isArray(j.stations)) throw new Error('The fuel data file isn’t in the expected format.');
+    FUEL.j = j; FUEL.at = Date.now(); FUEL.err = null; S.cache.fuel = {j, at: FUEL.at}; save();
+  } catch (e) { FUEL.err = /HTTP 404/.test(e.message) ? 'nofile' : e.message; }
+  FUEL.busy = false; renderFuel();
+}
+const fuelRadius = () => clamp(num(S.settings.fuelRadius) || 5, 1, 15);
+const fuelTank = () => clamp(Math.round(num(S.settings.tankL) || 50), 10, 120);
+function fuelList() {
+  const j = FUEL.j; if (!j) return [];
+  const R = fuelRadius(), now = Date.now();
+  return j.stations.filter(s => s && s.diesel && Number.isFinite(s.diesel.p) && s.diesel.p >= 100 && s.diesel.p <= 300 && Number.isFinite(s.lat) && Number.isFinite(s.lon))
+    .map(s => { const t = s.diesel.at ? new Date(s.diesel.at).getTime() : NaN; return {...s, mi: milesBetween(FUEL_CENTRE.lat, FUEL_CENTRE.lon, s.lat, s.lon), age: Number.isFinite(t) ? Math.max(0, (now - t) / 864e5) : null}; })
+    .filter(s => s.mi <= R && !(S.settings.fuelNoMway && s.mway));
+}
+const ppl = v => Number.isFinite(v) ? v.toFixed(1) + 'p' : '—';
+const ageLbl = a => a == null ? '' : a < 1 ? 'changed today' : a < 2 ? 'changed yesterday' : `changed ${Math.floor(a)} days ago`;
+function fuelSetupHtml() {
+  return `<div class="small"><b>Diesel prices need a one-off setup.</b></div>
+    <div class="small muted" style="margin-top:4px">Add the <b>update-data</b> GitHub Action and script to your repo, then run it once from the Actions tab. It writes <code>data/fuel.json</code> every 3 hours and this card reads it automatically.</div>`;
+}
+function renderFuel() {
+  const el = $('#fuel'); if (!el) return;
+  $('#fuelPlace').textContent = FUEL_CENTRE.name;
+  const R = fuelRadius(), tank = fuelTank(), j = FUEL.j;
+  if (!j) {
+    $('#fuelLbl').textContent = '';
+    el.innerHTML = FUEL.err === 'nofile' ? fuelSetupHtml() : FUEL.err ? errBox('Diesel prices unavailable', FUEL.err) : '<div class="skel"></div>';
+    return;
+  }
+  const gen = j.generatedAt ? new Date(j.generatedAt) : null, genAge = gen ? (Date.now() - gen) / 3600e3 : null;
+  $('#fuelLbl').textContent = `${R % 1 ? R.toFixed(1) : R} mi`;
+  const L = fuelList();
+  if (!L.length) { el.innerHTML = `<div class="small muted">No diesel prices within ${R} miles of ${FUEL_CENTRE.name}${S.settings.fuelNoMway ? ' (motorway services excluded)' : ''}. Try a wider radius in Settings.</div>`; return; }
+  const fresh = L.filter(s => s.age == null || s.age <= 30), pool = fresh.length ? fresh : L;
+  const byPrice = [...pool].sort((a, b) => a.diesel.p - b.diesel.p || a.mi - b.mi), best = byPrice[0];
+  const nearest = [...L].sort((a, b) => a.mi - b.mi)[0];
+  const localAvg = avg(pool.map(s => s.diesel.p)), uk = j.uk && Number.isFinite(j.uk.diesel) ? j.uk.diesel : null;
+  const fill = p => gbp(p * tank / 100, 2);
+  const vsUk = uk != null ? (uk - best.diesel.p) * tank / 100 : null;
+  let near = '';
+  if (nearest && nearest.id !== best.id) {
+    const d = nearest.diesel.p - best.diesel.p;
+    near = d > 0.05 ? `<div class="note inline-ic" style="align-items:flex-start">${ic('pin')}<span>Nearest is <b>${esc(nearest.name)}</b> (${nearest.mi.toFixed(1)} mi) at ${ppl(nearest.diesel.p)}: <b>${gbp(d * tank / 100, 2)} more</b> per ${tank} L than the cheapest.</span></div>` : '';
+  }
+  const sorted = FUEL.sort === 'near' ? [...L].sort((a, b) => a.mi - b.mi) : [...L].sort((a, b) => a.diesel.p - b.diesel.p || a.mi - b.mi);
+  const shown = FUEL.all ? sorted : sorted.slice(0, 5);
+  const rows = shown.map(s => {
+    const stale = s.age != null && s.age > 30;
+    const maps = `https://maps.apple.com/?daddr=${s.lat.toFixed(5)},${s.lon.toFixed(5)}&q=${encodeURIComponent(s.name)}`;
+    return `<div class="fst"><div class="pp num ${s.id === best.id ? 'best' : ''}">${s.diesel.p.toFixed(1)}<span class="small muted">p</span></div>
+      <div class="grow"><div class="nm">${esc(s.name)}</div>
+        <div class="meta">${s.mi.toFixed(1)} mi${s.postcode ? ' · ' + esc(s.postcode) : ''}${s.smkt ? ' · supermarket' : ''}${s.mway ? ' · motorway' : ''}${s.age != null ? ` · <span class="${stale ? 'stale' : ''}">${ageLbl(s.age)}</span>` : ''}</div></div>
+      <a class="btn plain icon" href="${maps}" target="_blank" rel="noopener" aria-label="Directions to ${esc(s.name)}">${ic('pin')}</a></div>`;
+  }).join('');
+  const H = Array.isArray(j.history) ? j.history.filter(h => h && Number.isFinite(h.min)).slice(-30) : [];
+  let trend = '';
+  if (H.length >= 3) {
+    const first = H[0].min, last = H[H.length - 1].min, ch = last - first;
+    trend = `<details style="margin-top:6px"><summary class="small">Local trend · ${H.length} days ${Math.abs(ch) < 0.05 ? '(flat)' : `(${ch > 0 ? '▲' : '▼'} ${Math.abs(ch).toFixed(1)}p)`}</summary>
+      ${lineChart(H.map(h => ({label: fmtDate(parseYmd(h.d), {day: 'numeric', month: 'short'}), v: h.min})), {fmt: v => v.toFixed(1), ref: uk ?? undefined, refLabel: uk != null ? 'UK avg' : '', label: 'Cheapest local diesel by day'})}
+      <div class="tiny muted">Cheapest diesel each day within ${j.historyRadius || 5} miles of ${FUEL_CENTRE.name}${uk != null ? '; dashed line is today’s UK average' : ''}.</div></details>`;
+  }
+  el.innerHTML = `
+    <div class="fhero">
+      <div class="grow" style="min-width:0"><div class="small muted">Cheapest within ${R} mi</div>
+        <div class="big num">${best.diesel.p.toFixed(1)}<small>p</small></div>
+        <div class="small" style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(best.name)}</div>
+        <div class="small muted">${best.mi.toFixed(1)} mi${best.age != null ? ' · ' + ageLbl(best.age) : ''}</div></div>
+      <div style="text-align:right;flex:0 0 auto"><div class="small muted">${tank} L fill</div><b class="num" style="font-size:20px;font-family:var(--rnd)">${fill(best.diesel.p)}</b>
+        ${uk != null ? `<div class="small" style="margin-top:4px">${vsUk >= 0.005 ? `<span style="color:var(--good);font-weight:600">${gbp(vsUk, 2)} under</span>` : vsUk <= -0.005 ? `<span style="color:var(--bad);font-weight:600">${gbp(-vsUk, 2)} over</span>` : 'level with'} UK avg</div>` : ''}</div>
+    </div>
+    <div class="kv" style="grid-template-columns:repeat(3,1fr)">
+      <div><span>Local average</span><b class="num">${ppl(localAvg)}</b></div>
+      <div><span>UK average</span><b class="num">${ppl(uk)}</b></div>
+      <div><span>Stations</span><b class="num">${L.length}</b></div>
+    </div>
+    ${near}
+    <div class="seg" role="group" aria-label="Sort stations" style="margin-top:12px">
+      <button type="button" data-fsort="price" aria-pressed="${FUEL.sort !== 'near'}">Cheapest</button>
+      <button type="button" data-fsort="near" aria-pressed="${FUEL.sort === 'near'}">Nearest</button>
+    </div>
+    <div style="margin-top:6px">${rows}</div>
+    ${L.length > 5 ? `<button class="btn plain sm" type="button" data-fall style="width:100%;margin-top:6px">${FUEL.all ? 'Show fewer' : `Show all ${L.length}`}</button>` : ''}
+    ${trend}
+    <div class="tiny muted" style="margin-top:8px">${gen ? `Data built ${fmtDate(gen, {day: 'numeric', month: 'short'})} ${fmtTime(gen)}` : 'Data'}${genAge != null && genAge > 12 ? ` · <span style="color:var(--warn);font-weight:600">${Math.round(genAge)}h old, check the GitHub Action</span>` : ''} · ${esc(j.source || 'GOV.UK Fuel Finder')} (OGL). Check the price at the pump.</div>`;
+}
+$('#fuel').addEventListener('click', e => {
+  const s = e.target.closest('[data-fsort]'); if (s) { FUEL.sort = s.dataset.fsort; renderFuel(); return; }
+  if (e.target.closest('[data-fall]')) { FUEL.all = !FUEL.all; renderFuel(); }
+});
+
+/* ---------------- Bank Rate tracker ---------------- */
+// Built-in snapshot (3 Dec 2026). data/rates.json from the GitHub Action overrides the rate and history;
+// a "forecasts" block in that file (newer asOf) overrides the forecast table below.
+var BR_BUILTIN = {rate: 4.00, since: '2026-11-05', asOf: '2026-12-03', changes: [
+  ['2021-12-16', 0.25], ['2022-02-03', 0.5], ['2022-03-17', 0.75], ['2022-05-05', 1], ['2022-06-16', 1.25], ['2022-08-04', 1.75], ['2022-09-22', 2.25],
+  ['2022-11-03', 3], ['2022-12-15', 3.5], ['2023-02-02', 4], ['2023-03-23', 4.25], ['2023-05-11', 4.5], ['2023-06-22', 5], ['2023-08-03', 5.25],
+  ['2024-08-01', 5], ['2024-11-07', 4.75], ['2025-02-06', 4.5], ['2025-05-08', 4.25], ['2025-08-07', 4], ['2025-12-18', 3.75], ['2026-11-05', 4]]};
+var MPC_DATES = [['2026-12-17', 0], ['2027-02-04', 1], ['2027-03-18', 0], ['2027-04-29', 1], ['2027-06-17', 0], ['2027-07-29', 1], ['2027-09-16', 0], ['2027-11-04', 1], ['2027-12-16', 0]];
+var RATE_FC_BUILTIN = {
+  asOf: '2026-12-03',
+  cols: [['dec26', 'After 17 Dec', 'Dec'], ['q127', 'Q1 ’27', 'Q1 ’27'], ['end27', 'End ’27', 'End ’27'], ['long', 'Longer run', 'Long']],
+  next: {date: '2026-12-17', hikeProb: 85, note: 'Market pricing reported by Reuters on 1 Dec 2026'},
+  rows: [
+    {src: 'Markets (SONIA swaps)', note: 'Reuters 1 Dec: ~85% chance of 4.25% on 17 Dec, then 2–3 more quarter-point rises in 2027', dec26: 4.25, end27: [4.75, 5.0]},
+    {src: 'BoE Market Participants Survey', note: 'Median response, Nov 2026 Monetary Policy Report', q127: 4.25, long: 3.5},
+    {src: 'Goldman Sachs', note: 'Nov 2026: hold in Dec, rise in Feb, quarterly cuts from Q4 2027 to 3.25%', dec26: 4.0, q127: 4.25, end27: 4.0, long: 3.25},
+    {src: 'Trading Economics', note: 'Models and analyst expectations, Dec 2026', dec26: 4.0, end27: 4.0, long: 3.5}
+  ],
+  extra: 'HM Treasury’s average of independent forecasters (Nov 2026): 3.85% average across 2027.'
+};
+var RATES = {j: S.cache.rates ? S.cache.rates.j : null, at: S.cache.rates ? S.cache.rates.at : 0, busy: false, err: null};
+async function loadRates(force) {
+  if (RATES.busy || (!force && RATES.j && Date.now() - RATES.at < 3 * 3600e3)) return;
+  RATES.busy = true;
+  try { const j = await getJSON('data/rates.json?t=' + Date.now()); if (!j || !Number.isFinite(j.bankRate)) throw new Error('bad'); RATES.j = j; RATES.at = Date.now(); RATES.err = null; S.cache.rates = {j, at: RATES.at}; save(); }
+  catch (e) { RATES.err = e.message; }
+  RATES.busy = false; renderRates();
+}
+function rateData() {
+  const j = RATES.j, ok = j && Number.isFinite(j.bankRate) && j.bankRate >= 0 && j.bankRate < 20 && parseYmd(j.since);
+  const ch = ok && Array.isArray(j.changes) && j.changes.length ? j.changes.filter(x => Array.isArray(x) && parseYmd(x[0]) && Number.isFinite(x[1])) : BR_BUILTIN.changes;
+  const asOf = ok && j.fetchedAt ? ymd(new Date(j.fetchedAt)) : BR_BUILTIN.asOf;
+  const useFile = ok && asOf >= BR_BUILTIN.asOf;
+  const fcF = j && j.forecasts && Array.isArray(j.forecasts.rows) && j.forecasts.asOf && j.forecasts.asOf > RATE_FC_BUILTIN.asOf ? j.forecasts : null;
+  return {rate: useFile ? j.bankRate : BR_BUILTIN.rate, since: useFile ? j.since : BR_BUILTIN.since, changes: useFile ? ch : BR_BUILTIN.changes, asOf: useFile ? asOf : BR_BUILTIN.asOf, live: !!useFile, fc: fcF || RATE_FC_BUILTIN};
+}
+const fcMid = v => Array.isArray(v) ? (v[0] + v[1]) / 2 : v;
+const fcTxt = v => v == null ? '—' : Array.isArray(v) ? `${v[0].toFixed(2)}–${v[1].toFixed(2)}` : v.toFixed(2);
+function median(a) { const s = [...a].sort((x, y) => x - y), n = s.length; return n ? (n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2) : NaN; }
+const roundQ = v => Math.round(v * 8) / 8; // nearest 0.125
+function mortgagePmt(bal, ratePct, months) { const r = ratePct / 100 / 12; if (months <= 0) return NaN; return r === 0 ? bal / months : bal * r / (1 - Math.pow(1 + r, -months)); }
+function nextMpc(now = new Date()) {
+  return MPC_DATES.map(([d, mpr]) => ({d: parseYmd(d), mpr: !!mpr, k: d})).find(x => { const t = new Date(x.d); t.setHours(12, 0, 0, 0); return t > now; }) || null;
+}
+function lastMpcPassed(now = new Date()) {
+  const past = MPC_DATES.map(([d]) => d).filter(d => { const t = parseYmd(d); t.setHours(12, 0, 0, 0); return t <= now; });
+  return past.length ? past[past.length - 1] : null;
+}
+function rateStepChart(changes, cur) {
+  const pts = changes.map(([d, v]) => ({t: parseYmd(d).getTime(), v})).filter(p => p.t >= new Date(2021, 11, 1).getTime()).sort((a, b) => a.t - b.t);
+  if (pts.length < 2) return '';
+  const now = Date.now(), W = 320, H = 120, pl = 26, pr = 8, pt = 10, pb = 18, t0 = pts[0].t, t1 = now;
+  const mx = Math.ceil(Math.max(...pts.map(p => p.v), cur)), x = t => pl + (t - t0) / (t1 - t0) * (W - pl - pr), y = v => pt + (mx - v) / mx * (H - pt - pb);
+  let d = `M${x(pts[0].t)},${y(pts[0].v)}`;
+  pts.forEach((p, i) => { if (i) d += ` H${x(p.t)} V${y(p.v)}`; });
+  d += ` H${x(now)}`;
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Bank Rate since December 2021" style="display:block;margin-top:6px">`;
+  [0, Math.round(mx / 2), mx].forEach(g => s += `<line x1="${pl}" x2="${W - pr}" y1="${y(g)}" y2="${y(g)}" stroke="currentColor" opacity=".08"/><text x="0" y="${y(g) + 4}" font-size="10" fill="currentColor" opacity=".5">${g}%</text>`);
+  s += `<path d="${d}" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/>`;
+  const yrs = []; for (let yv = new Date(t0).getFullYear() + 1; yv <= new Date().getFullYear(); yv++) yrs.push(yv);
+  yrs.forEach(yv => { const t = new Date(yv, 0, 1).getTime(); s += `<text x="${x(t)}" y="${H - 4}" font-size="9.5" text-anchor="middle" fill="currentColor" opacity=".55">${yv}</text>`; });
+  return s + '</svg>';
+}
+function renderRates() {
+  const el = $('#rates'); if (!el) return;
+  const R = rateData(), now = new Date(), nx = nextMpc(now), fc = R.fc;
+  const sinceD = parseYmd(R.since), prev = (() => { const c = [...R.changes].sort((a, b) => a[0] < b[0] ? -1 : 1); const i = c.findIndex(x => x[0] === R.since); return i > 0 ? c[i - 1][1] : null; })();
+  const move = prev != null ? R.rate - prev : null;
+  const boe = R.live && /bank of england/i.test((RATES.j && RATES.j.source) || '');
+  $('#ratesLbl').textContent = `${boe ? 'BoE · ' : 'as of '}${fmtDate(parseYmd(R.asOf), {day: 'numeric', month: 'short'})}`;
+  // stale check: a decision has passed since our data
+  const lp = lastMpcPassed(now), stale = lp && lp > R.asOf;
+  // consensus
+  const cons = {};
+  fc.cols.forEach(([k]) => {
+    const raw = fc.rows.map(r => r[k]).filter(v => v != null && (Array.isArray(v) ? v.every(Number.isFinite) : Number.isFinite(v)));
+    if (!raw.length) return;
+    const ends = raw.flatMap(v => Array.isArray(v) ? v : [v]);
+    cons[k] = {m: roundQ(median(raw.map(fcMid))), lo: Math.min(...ends), hi: Math.max(...ends), n: raw.length};
+  });
+  const nextTxt = nx ? (() => { const dd = dayDiff(now, nx.d); return dd === 0 ? 'Today, 12:00' : dd === 1 ? 'Tomorrow, 12:00' : `${fmtDate(nx.d, {weekday: 'short', day: 'numeric', month: 'short'})} · ${plural(dd, 'day')}`; })() : '—';
+  const prob = fc.next && nx && fc.next.date === nx.k && Number.isFinite(fc.next.hikeProb) ? fc.next.hikeProb : null;
+  // mortgage sensitivity
+  let mort = '';
+  const m = S.mortgage;
+  if (m && m.bal > 0 && parseYmd(m.end)) {
+    const n = Math.max(1, monthsDiff(now, parseYmd(m.end))), base = mortgagePmt(m.bal, m.rate, n), up = mortgagePmt(m.bal, m.rate + 0.25, n);
+    if (Number.isFinite(base) && Number.isFinite(up)) {
+      const c = mortCalc(), fixTxt = c && c.daysFix != null && c.daysFix >= 0 ? ` Your fix ends ${fmtDate(c.fix, {month: 'short', year: 'numeric'})}${cons.end27 && c.fix.getFullYear() <= 2027 ? `; forecasters’ median for end ’27 is ${cons.end27.m.toFixed(2)}%` : ''}.` : '';
+      mort = `<div class="note inline-ic" style="align-items:flex-start">${ic('home')}<span>Each 0.25% on your mortgage rate ≈ <b>${gbp(up - base, 2)} a month</b> on today’s balance.${fixTxt}</span></div>`;
+    }
+  }
+  const tbl = `<div class="fc-wrap noswipe"><table class="fc"><thead><tr><th>Source</th>${fc.cols.map(([, l, sh]) => `<th>${esc(sh || l)}</th>`).join('')}</tr></thead><tbody>
+    ${fc.rows.map(r => `<tr class="nb"><td>${esc(r.src)}</td>${fc.cols.map(([k]) => `<td>${fcTxt(r[k])}</td>`).join('')}</tr>${r.note ? `<tr><td colspan="${fc.cols.length + 1}" class="note-row">${esc(r.note)}</td></tr>` : ''}`).join('')}
+    <tr class="cons"><td>Median</td>${fc.cols.map(([k]) => `<td>${cons[k] ? cons[k].m.toFixed(2) : '—'}</td>`).join('')}</tr></tbody></table></div>`;
+  const mpcGrid = MPC_DATES.filter(([d]) => d >= ymd(addDays(now, -1))).slice(0, 8).map(([d, mpr]) => { const dt = parseYmd(d);
+    return `<div class="${nx && nx.k === d ? 'next' : ''} ${mpr ? 'mpr' : ''}"><b>${dt.getDate()}</b>${dt.toLocaleDateString('en-GB', {month: 'short'})} ’${String(dt.getFullYear()).slice(2)}</div>`; }).join('');
+  el.innerHTML = `
+    <div class="rate-top">
+      <div><div class="rate-big num">${R.rate.toFixed(2)}%</div>
+        <div class="small muted">${move ? `${move > 0 ? 'Raised' : 'Cut'} ${Math.abs(move).toFixed(2)}% on ` : 'Since '}${fmtDate(sinceD, {day: 'numeric', month: 'short', year: 'numeric'})}</div></div>
+      <div style="text-align:right"><div class="small muted">Next decision</div><b class="small">${esc(nextTxt)}</b>
+        ${prob != null ? `<div style="margin-top:4px"><span class="pill ${prob >= 60 ? 'warn' : prob <= 40 ? 'good' : 'neutral'}">Markets: ${prob}% rise</span></div>` : ''}</div>
+    </div>
+    ${stale ? `<div class="note warn">A decision was announced on ${fmtDate(parseYmd(lp), {day: 'numeric', month: 'short'})}. This card will show it after the next data update.</div>` : ''}
+    <div class="sub-h">Forecast consensus · median of ${fc.rows.length} sources</div>
+    <div class="kv cons4" style="margin-top:0">
+      ${fc.cols.filter(([k]) => cons[k]).map(([k, l]) => `<div><span>${esc(l)}</span><b class="num">${cons[k].m.toFixed(2)}%</b><span class="tiny">${cons[k].lo === cons[k].hi ? `${cons[k].n} source${cons[k].n > 1 ? 's' : ''}` : `${cons[k].lo.toFixed(2)}–${cons[k].hi.toFixed(2)}`}</span></div>`).join('')}
+    </div>
+    ${mort}
+    <details style="margin-top:6px"><summary class="small">Forecasts by source</summary>${tbl}
+      <div class="tiny muted" style="margin-top:6px">${fc.extra ? esc(fc.extra) + ' ' : ''}Ranges show where a source gives a span. Forecasts as of ${fmtDate(parseYmd(fc.asOf))}; they’re views, not guarantees.</div></details>
+    <details><summary class="small">Rate history &amp; MPC dates</summary>
+      ${rateStepChart(R.changes, R.rate)}
+      <div class="mpc">${mpcGrid}</div>
+      <div class="tiny muted" style="margin-top:6px">Decisions at 12:00. <span style="color:var(--sand)">•</span> = with a Monetary Policy Report.</div>
+      ${nx ? `<button class="btn ghost sm" type="button" data-mpccal style="margin-top:8px">${ic('calplus')}Add next decision to calendar</button>` : ''}</details>
+    <div class="tiny muted" style="margin-top:6px">${boe ? 'Bank Rate from the Bank of England database.' : 'Snapshot as of ' + fmtDate(parseYmd(R.asOf)) + '. Live updates arrive with the GitHub Action.'}</div>`;
+}
+$('#rates').addEventListener('click', e => {
+  if (!e.target.closest('[data-mpccal]')) return; const nx = nextMpc(); if (!nx) return;
+  const st = new Date(nx.d); st.setHours(12, 0, 0, 0);
+  downloadIcs('Bank of England rate decision', [{uid: 'mpc-' + nx.k, title: 'Bank of England rate decision', start: st, mins: 30, desc: `MPC announcement${nx.mpr ? ' with Monetary Policy Report' : ''}. Bank Rate is ${rateData().rate.toFixed(2)}%.`, alarms: [60 * 24, 15]}]);
+});
+
+/* ---------------- Daily quiz ---------------- */
+// [question, correct answer, wrong, wrong, wrong, fact]
+var QUIZ = [
+  ['Which planet has the most confirmed moons?', 'Saturn', 'Jupiter', 'Uranus', 'Neptune', 'Saturn passed 270 confirmed moons in 2025.'],
+  ['What is the capital of Australia?', 'Canberra', 'Sydney', 'Melbourne', 'Perth', 'Canberra was purpose-built as a compromise between Sydney and Melbourne.'],
+  ['Which element has the chemical symbol Fe?', 'Iron', 'Fluorine', 'Lead', 'Francium', 'Fe comes from the Latin “ferrum”.'],
+  ['In which year was the Battle of Hastings?', '1066', '1086', '1215', '1415', '1086 is the Domesday Book; 1215 is Magna Carta.'],
+  ['How many players does a rugby union side have on the pitch?', '15', '13', '11', '12', 'Rugby league uses 13.'],
+  ['What is the longest river in the UK?', 'River Severn', 'River Thames', 'River Trent', 'River Wye', 'The Severn runs about 220 miles from Wales to the Bristol Channel.'],
+  ['Who painted the Mona Lisa?', 'Leonardo da Vinci', 'Michelangelo', 'Raphael', 'Titian', 'It hangs in the Louvre in Paris.'],
+  ['What is the smallest prime number?', '2', '1', '3', '0', '2 is also the only even prime.'],
+  ['Which golfer has won the most men’s major championships?', 'Jack Nicklaus', 'Tiger Woods', 'Gary Player', 'Walter Hagen', 'Nicklaus won 18; Tiger Woods has 15.'],
+  ['Where is The Masters played every year?', 'Augusta National', 'Pebble Beach', 'St Andrews', 'Pinehurst', 'The winner receives the famous green jacket.'],
+  ['A hole-in-one on which type of hole is called a “condor”?', 'Par 5', 'Par 4', 'Par 3', 'Par 6', 'A condor is four under par on a single hole.'],
+  ['In which year was the BBC founded, as the British Broadcasting Company?', '1922', '1926', '1936', '1918', 'It became the British Broadcasting Corporation in 1927.'],
+  ['Where did Arsenal play before moving to the Emirates Stadium?', 'Highbury', 'White Hart Lane', 'Upton Park', 'Stamford Bridge', 'Arsenal moved to the Emirates in 2006.'],
+  ['Which is the oldest London Underground line?', 'Metropolitan', 'Central', 'District', 'Northern', 'The Metropolitan Railway opened in 1863.'],
+  ['What colour is the Central line on the Tube map?', 'Red', 'Yellow', 'Blue', 'Green', 'Yellow is the Circle line.'],
+  ['Which is the hardest natural substance?', 'Diamond', 'Quartz', 'Corundum', 'Topaz', 'Diamond scores 10 on the Mohs scale.'],
+  ['Which gas makes up most of Earth’s atmosphere?', 'Nitrogen', 'Oxygen', 'Argon', 'Carbon dioxide', 'Nitrogen is about 78%; oxygen about 21%.'],
+  ['Roughly how fast does light travel?', '300,000 km per second', '30,000 km per second', '3,000,000 km per second', '150,000 km per second', 'Sunlight takes about 8 minutes to reach Earth.'],
+  ['Who wrote Pride and Prejudice?', 'Jane Austen', 'Charlotte Brontë', 'George Eliot', 'Mary Shelley', 'It was published in 1813.'],
+  ['Which is the largest ocean?', 'Pacific', 'Atlantic', 'Indian', 'Southern', 'The Pacific covers about a third of Earth’s surface.'],
+  ['How many sides does a dodecagon have?', '12', '10', '20', '11', '“Dodeca” is Greek for twelve.'],
+  ['What is the currency of Japan?', 'Yen', 'Won', 'Yuan', 'Ringgit', 'The won is South Korea’s currency.'],
+  ['Who was the first person to walk on the Moon?', 'Neil Armstrong', 'Buzz Aldrin', 'Yuri Gagarin', 'Michael Collins', 'Apollo 11 landed in July 1969.'],
+  ['Which blood type is the universal red-cell donor?', 'O negative', 'AB positive', 'A negative', 'O positive', 'AB positive is the universal recipient.'],
+  ['What is the largest organ of the human body?', 'Skin', 'Liver', 'Brain', 'Lungs', 'The liver is the largest internal organ.'],
+  ['How many bones are in the adult human body?', '206', '212', '198', '186', 'Babies are born with around 300, many of which fuse.'],
+  ['Which British monarch reigned the longest?', 'Elizabeth II', 'Victoria', 'George III', 'Henry VIII', 'Elizabeth II reigned for 70 years.'],
+  ['In which town is the Royal and Ancient Golf Club based?', 'St Andrews', 'Carnoustie', 'Troon', 'Muirfield', 'St Andrews is known as the home of golf.'],
+  ['What is a “birdie” in golf?', 'One under par', 'Two under par', 'One over par', 'Level par', 'Two under is an eagle.'],
+  ['Who won the first football World Cup in 1930?', 'Uruguay', 'Argentina', 'Brazil', 'Italy', 'Uruguay also hosted it.'],
+  ['What is the chemical formula for table salt?', 'NaCl', 'KCl', 'NaHCO₃', 'CaCO₃', 'Sodium chloride.'],
+  ['Who developed the theory of general relativity?', 'Albert Einstein', 'Isaac Newton', 'Niels Bohr', 'Max Planck', 'Einstein published it in 1915.'],
+  ['What is the highest mountain in the UK?', 'Ben Nevis', 'Yr Wyddfa (Snowdon)', 'Scafell Pike', 'Ben Macdui', 'Ben Nevis is 1,345 m high.'],
+  ['What is the capital of Canada?', 'Ottawa', 'Toronto', 'Montreal', 'Vancouver', 'Ottawa sits on the border of Ontario and Quebec.'],
+  ['How many minutes are in a day?', '1,440', '1,240', '1,560', '1,480', '24 × 60 = 1,440.'],
+  ['Which Shakespeare play features Shylock?', 'The Merchant of Venice', 'Othello', 'Hamlet', 'The Tempest', 'Shylock demands his “pound of flesh”.'],
+  ['Which statement shows assets, liabilities and equity at a point in time?', 'Balance sheet', 'Profit and loss account', 'Cash flow statement', 'Notes to the accounts', 'Under FRS 102 and IFRS it’s the statement of financial position.'],
+  ['What is the standard rate of VAT in the UK?', '20%', '17.5%', '15%', '25%', 'It rose from 17.5% to 20% in January 2011.'],
+  ['Which planet is known as the Red Planet?', 'Mars', 'Venus', 'Mercury', 'Jupiter', 'Iron oxide on its surface gives it the colour.'],
+  ['What is the largest planet in the Solar System?', 'Jupiter', 'Saturn', 'Neptune', 'Uranus', 'More than 1,300 Earths would fit inside it.'],
+  ['Which country gave the Statue of Liberty to the USA?', 'France', 'United Kingdom', 'Spain', 'Italy', 'It was dedicated in 1886.'],
+  ['What is the main ingredient of guacamole?', 'Avocado', 'Tomato', 'Lime', 'Chickpeas', 'It originated with the Aztecs in Mexico.'],
+  ['Who composed The Four Seasons?', 'Antonio Vivaldi', 'J. S. Bach', 'Mozart', 'Handel', 'Four violin concertos, published in 1725.'],
+  ['In which year did the Titanic sink?', '1912', '1905', '1915', '1921', 'It sank on its maiden voyage in April 1912.'],
+  ['Which UK city is known as the Granite City?', 'Aberdeen', 'Edinburgh', 'Dundee', 'Inverness', 'Many buildings use locally quarried grey granite.'],
+  ['What is the square root of 144?', '12', '14', '11', '16', '144 is also called a gross.'],
+  ['How many players does a netball team have on court?', '7', '5', '6', '9', 'Each position is limited to certain areas of the court.'],
+  ['In which year did the UK switch to decimal currency?', '1971', '1966', '1969', '1975', 'Decimal Day was 15 February 1971.'],
+  ['What is the national animal of Scotland?', 'Unicorn', 'Lion', 'Red deer', 'Golden eagle', 'The unicorn appears on the Royal Arms in Scotland.'],
+  ['Which organ produces insulin?', 'Pancreas', 'Liver', 'Kidney', 'Spleen', 'Insulin is made by beta cells in the pancreas.'],
+  ['How many hearts does an octopus have?', 'Three', 'One', 'Two', 'Four', 'Two pump blood through the gills, one round the body.'],
+  ['What is the only mammal capable of true flight?', 'Bat', 'Flying squirrel', 'Sugar glider', 'Colugo', 'Flying squirrels and colugos only glide.'],
+  ['Who invented the World Wide Web?', 'Tim Berners-Lee', 'Bill Gates', 'Vint Cerf', 'Steve Jobs', 'He proposed it at CERN in 1989.'],
+  ['What is the capital of New Zealand?', 'Wellington', 'Auckland', 'Christchurch', 'Queenstown', 'Auckland is the largest city.'],
+  ['In which ship did Francis Drake sail around the world?', 'Golden Hind', 'Mary Rose', 'HMS Victory', 'Endeavour', 'The voyage ran from 1577 to 1580.'],
+  ['How long is a cricket pitch between the stumps?', '22 yards', '20 yards', '24 yards', '18 yards', '22 yards is one chain.'],
+  ['What colour is an aircraft’s “black box” flight recorder?', 'Orange', 'Black', 'Red', 'Yellow', 'Bright orange makes it easier to find after a crash.'],
+  ['Which is the only men’s golf major played outside the USA?', 'The Open', 'US Open', 'PGA Championship', 'The Masters', 'The Open was first played in 1860 at Prestwick.'],
+  ['The Ryder Cup is contested between Europe and which country?', 'USA', 'Australia', 'South Africa', 'Japan', 'Before 1979 it was Great Britain & Ireland against the USA.'],
+  ['What is an albatross in golf?', 'Three under par on a hole', 'Two under par on a hole', 'Four under par on a hole', 'A hole-in-one', 'Americans often call it a double eagle.'],
+  ['How many clubs may you carry under the Rules of Golf?', '14', '12', '13', '16', 'Carrying too many costs a two-stroke penalty per hole (max four).'],
+  ['Who has scored the most Premier League goals?', 'Alan Shearer', 'Harry Kane', 'Wayne Rooney', 'Thierry Henry', 'Shearer scored 260 Premier League goals.'],
+  ['What was Arsenal’s unbeaten 2003–04 league side nicknamed?', 'The Invincibles', 'The Untouchables', 'The Immortals', 'The Unbeatables', 'They went 38 league games without defeat.'],
+  ['Who is Arsenal’s all-time record goalscorer?', 'Thierry Henry', 'Ian Wright', 'Robin van Persie', 'Cliff Bastin', 'Henry scored 228 goals for the club.'],
+  ['In which year was the Bank of England founded?', '1694', '1666', '1720', '1801', 'It was set up to raise money for William III’s war against France.'],
+  ['What is the Bank of England’s nickname?', 'The Old Lady of Threadneedle Street', 'The Grand Dame of Lombard Street', 'The Iron Lady', 'The Old Lady of Cheapside', 'The name dates from a 1797 cartoon by James Gillray.'],
+  ['What CPI inflation target does the government set the Bank of England?', '2%', '1%', '2.5%', '3%', 'The Governor writes to the Chancellor if inflation misses by more than 1 point.'],
+  ['Which standard is the main UK GAAP framework for most private companies?', 'FRS 102', 'FRS 101', 'FRS 105', 'IAS 1', 'FRS 105 is for micro-entities; FRS 101 is reduced disclosure IFRS.'],
+  ['What does IFRS 16 deal with?', 'Leases', 'Revenue', 'Financial instruments', 'Insurance contracts', 'IFRS 15 covers revenue; IFRS 9 financial instruments.'],
+  ['What is the largest desert in the world?', 'Antarctica', 'Sahara', 'Arabian', 'Gobi', 'A desert is defined by low precipitation, not heat.'],
+  ['How many keys does a standard piano have?', '88', '76', '92', '84', '52 white and 36 black.'],
+  ['What is the boiling point of water at sea level in Fahrenheit?', '212°F', '200°F', '180°F', '220°F', 'That’s 100°C.'],
+  ['Which language has the most native speakers?', 'Mandarin Chinese', 'Spanish', 'English', 'Hindi', 'English has the most speakers when second-language users are counted.'],
+  ['What is the capital of Turkey?', 'Ankara', 'Istanbul', 'Izmir', 'Antalya', 'Ankara became the capital in 1923.'],
+  ['Which river flows through Paris?', 'Seine', 'Loire', 'Rhône', 'Garonne', 'The Loire is France’s longest river.'],
+  ['Who wrote Nineteen Eighty-Four?', 'George Orwell', 'Aldous Huxley', 'H. G. Wells', 'Ray Bradbury', 'It was published in 1949.'],
+  ['Which vitamin does your skin make from sunlight?', 'Vitamin D', 'Vitamin C', 'Vitamin A', 'Vitamin B12', 'The NHS suggests considering a supplement in autumn and winter.'],
+  ['What is the most abundant element in the universe?', 'Hydrogen', 'Helium', 'Oxygen', 'Carbon', 'Roughly three-quarters of normal matter is hydrogen.'],
+  ['How many time zones does Russia span?', '11', '9', '7', '13', 'From Kaliningrad to Kamchatka.'],
+  ['What is the official name of the tower that houses Big Ben?', 'Elizabeth Tower', 'Victoria Tower', 'Jewel Tower', 'St Stephen’s Tower', 'It was renamed in 2012 for the Diamond Jubilee.'],
+  ['Which body manages Epping Forest?', 'City of London Corporation', 'National Trust', 'Forestry England', 'Essex County Council', 'It has done so since the Epping Forest Act 1878.'],
+  ['Which station is the eastern end of the Central line’s Epping branch?', 'Epping', 'Ongar', 'Theydon Bois', 'Loughton', 'The Epping–Ongar section closed in 1994.'],
+  ['What is the national flower of Wales?', 'Daffodil', 'Thistle', 'Rose', 'Shamrock', 'The leek is the other Welsh emblem.'],
+  ['Who set out the three laws of motion?', 'Isaac Newton', 'Galileo Galilei', 'Johannes Kepler', 'Robert Hooke', 'In Principia, published in 1687.'],
+  ['In which country is Machu Picchu?', 'Peru', 'Bolivia', 'Chile', 'Mexico', 'It was built by the Incas in the 15th century.'],
+  ['What do the interior angles of a pentagon add up to?', '540°', '360°', '720°', '450°', 'Use (n − 2) × 180°.'],
+  ['Which metal is liquid at room temperature?', 'Mercury', 'Tin', 'Sodium', 'Lead', 'Its symbol, Hg, comes from “hydrargyrum”.'],
+  ['What is the chemical symbol for gold?', 'Au', 'Ag', 'Gd', 'Go', 'From the Latin “aurum”. Ag is silver.'],
+  ['Roughly how long is the M25?', '117 miles', '87 miles', '150 miles', '200 miles', 'It was completed in 1986.'],
+  ['In which year did the Channel Tunnel open?', '1994', '1990', '1997', '1988', 'The tunnel is just over 31 miles long.'],
+  ['Which is the largest country by area?', 'Russia', 'Canada', 'China', 'USA', 'Canada is second.'],
+  ['Which is the smallest country in the world?', 'Vatican City', 'Monaco', 'San Marino', 'Liechtenstein', 'It covers about 0.44 km².'],
+  ['Who painted the Sistine Chapel ceiling?', 'Michelangelo', 'Raphael', 'Leonardo da Vinci', 'Botticelli', 'He worked on it from 1508 to 1512.'],
+  ['Which is the oldest tennis tournament in the world?', 'Wimbledon', 'US Open', 'French Open', 'Australian Open', 'First played in 1877.'],
+  ['Which chess piece can only move diagonally?', 'Bishop', 'Knight', 'Rook', 'Queen', 'So each bishop stays on one colour all game.'],
+  ['On the UK Monopoly board, which property costs the most?', 'Mayfair', 'Park Lane', 'Bond Street', 'Oxford Street', 'Mayfair costs £400.'],
+  ['Which UK coin became 12-sided in 2017?', '£1', '50p', '£2', '20p', 'The new design was harder to counterfeit.'],
+  ['What is a word that reads the same backwards called?', 'Palindrome', 'Anagram', 'Homophone', 'Acronym', 'For example “racecar” or “level”.'],
+  ['What is the longest bone in the human body?', 'Femur', 'Tibia', 'Humerus', 'Fibula', 'The thigh bone.'],
+  ['Which planet’s day is longer than its year?', 'Venus', 'Mercury', 'Mars', 'Neptune', 'Venus takes about 243 Earth days to rotate and 225 to orbit the Sun.'],
+  ['Who was the first woman to win a Nobel Prize?', 'Marie Curie', 'Rosalind Franklin', 'Dorothy Hodgkin', 'Ada Lovelace', 'She won Physics in 1903 and Chemistry in 1911.'],
+  ['What is a group of crows called?', 'A murder', 'A parliament', 'A pride', 'A gaggle', 'A parliament is owls.'],
+  ['Which sea lies between Saudi Arabia and north-east Africa?', 'Red Sea', 'Arabian Sea', 'Dead Sea', 'Caspian Sea', 'It links to the Mediterranean via the Suez Canal.'],
+  ['Which London station is the Eurostar terminus?', 'St Pancras International', 'Waterloo', 'King’s Cross', 'Paddington', 'Eurostar moved from Waterloo in 2007.'],
+  ['Which actor played James Bond in the most official Eon films?', 'Roger Moore', 'Sean Connery', 'Daniel Craig', 'Pierce Brosnan', 'Moore made seven; Connery six for Eon.'],
+  ['How many hours ahead of the UK is Dubai in winter?', '4', '3', '2', '5', 'Dubai is on GMT+4 all year.'],
+  ['What does GDP stand for?', 'Gross Domestic Product', 'General Domestic Price', 'Gross Development Plan', 'Government Debt Position', 'It measures the value of goods and services produced.'],
+  ['Which golfer is nicknamed “The Golden Bear”?', 'Jack Nicklaus', 'Arnold Palmer', 'Greg Norman', 'Ernie Els', 'Greg Norman is “The Shark”.'],
+  ['Which golfer won the 2019 Masters for his 15th major?', 'Tiger Woods', 'Phil Mickelson', 'Brooks Koepka', 'Rory McIlroy', 'It was his fifth green jacket.'],
+  ['What does a lepidopterist study?', 'Butterflies and moths', 'Beetles', 'Fossils', 'Spiders', 'From the Greek for “scale wing”.'],
+  ['Which is the closest star to Earth?', 'The Sun', 'Proxima Centauri', 'Sirius', 'Alpha Centauri A', 'Proxima Centauri is the closest star beyond the Sun.'],
+  ['How many players are on a football team on the pitch?', '11', '10', '12', '9', 'Including the goalkeeper.'],
+  ['Which British scientist discovered penicillin?', 'Alexander Fleming', 'Joseph Lister', 'Edward Jenner', 'Francis Crick', 'He noticed it in 1928 at St Mary’s Hospital, London.'],
+  ['What is the capital of Spain?', 'Madrid', 'Barcelona', 'Seville', 'Valencia', 'Madrid sits almost at the centre of the country.'],
+  ['Which is the largest internal organ in the human body?', 'Liver', 'Lungs', 'Heart', 'Kidneys', 'An adult liver weighs about 1.5 kg.'],
+  ['How many years are in a millennium?', '1,000', '100', '10,000', '500', 'A century is 100.'],
+  ['Which bird lays the largest eggs?', 'Ostrich', 'Emu', 'Albatross', 'Swan', 'An ostrich egg weighs around 1.4 kg.'],
+  ['What is the freezing point of water in Fahrenheit?', '32°F', '0°F', '-10°F', '12°F', 'That’s 0°C.']
+];
+const dayNum = d => Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+const gcd = (a, b) => b ? gcd(b, a % b) : a;
+const QZ_STRIDE = (() => { let s = 37; while (gcd(s, QUIZ.length) !== 1) s++; return s; })();
+function rng(seed) { let t = seed >>> 0; return () => { t += 0x6D2B79F5; let x = Math.imul(t ^ t >>> 15, 1 | t); x ^= x + Math.imul(x ^ x >>> 7, 61 | x); return ((x ^ x >>> 14) >>> 0) / 4294967296; }; }
+function shuffleSeeded(a, seed) { const r = rng(seed), b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
+function quizFor(d) {
+  const n = dayNum(d), i = ((n * QZ_STRIDE) % QUIZ.length + QUIZ.length) % QUIZ.length, q = QUIZ[i];
+  return {i, q: q[0], ans: q[1], opts: shuffleSeeded(q.slice(1, 5), n * 7919 + i), fact: q[5] || ''};
+}
+var QZB = null; // bonus question state
+function quizStats() {
+  const log = S.quiz.log, today = new Date(), tk = ymd(today);
+  let streak = 0, d = log[tk] ? today : addDays(today, -1);
+  while (log[ymd(d)] && log[ymd(d)].ok) { streak++; d = addDays(d, -1); }
+  const last30 = []; for (let k = 0; k < 30; k++) { const e = log[ymd(addDays(today, -k))]; if (e) last30.push(e.ok); }
+  const all = Object.values(log);
+  return {streak, played: all.length, correct: all.filter(e => e.ok).length, acc30: last30.length ? Math.round(last30.filter(Boolean).length / last30.length * 100) : null};
+}
+function optHtml(opts, ans, pick, attr) {
+  const L = ['A', 'B', 'C', 'D'], done = pick != null;
+  return `<div class="qz-opts">${opts.map((o, k) => {
+    const cls = !done ? '' : o === ans ? 'right' : o === pick ? 'wrong' : 'dim';
+    return `<button type="button" class="qz-opt ${cls}" ${attr}="${k}" ${done ? 'disabled' : ''} aria-label="${L[k]}: ${esc(o)}${done && o === ans ? ' (correct answer)' : ''}"><span class="k">${done && o === ans ? '✓' : done && o === pick ? '✕' : L[k]}</span><span>${esc(o)}</span></button>`;
+  }).join('')}</div>`;
+}
+function renderQuiz() {
+  const el = $('#quiz'); if (!el) return;
+  const today = new Date(), Q = quizFor(today), e = S.quiz.log[ymd(today)], st = quizStats();
+  $('#quizLbl').textContent = st.streak ? `${st.streak}-day streak` : fmtDate(today, {day: 'numeric', month: 'short'});
+  const week = Array.from({length: 7}, (_, k) => { const d = addDays(today, k - 6), x = S.quiz.log[ymd(d)]; return `<i class="${x ? (x.ok ? 'ok' : 'no') : ''}" title="${fmtDate(d, {weekday: 'short', day: 'numeric'})}${x ? (x.ok ? ': correct' : ': wrong') : ''}"></i>`; }).join('');
+  const pick = e ? e.pick : null;
+  let res = '';
+  if (e) res = `<div class="note ${e.ok ? 'good' : 'bad'}" style="margin-top:10px"><b>${e.ok ? 'Correct!' : `Not this time. It’s ${esc(Q.ans)}.`}</b>${Q.fact ? `<div class="small" style="margin-top:2px">${esc(Q.fact)}</div>` : ''}</div>
+    <div class="row between" style="margin-top:10px"><div class="small muted">${st.correct}/${st.played} correct${st.acc30 != null ? ` · ${st.acc30}% last 30 days` : ''}</div><div class="qz-week" aria-label="Last 7 days">${week}</div></div>`;
+  let bonus = '';
+  if (e) {
+    if (!QZB) bonus = `<button class="btn ghost sm" type="button" data-qzb="new" style="width:100%;margin-top:10px">${ic('bulb')}Bonus question</button>`;
+    else if (QZB.loading) bonus = `<div class="skel" style="height:60px;margin-top:10px"></div>`;
+    else bonus = `<div class="divider"></div><div class="small muted" style="margin-bottom:4px">Bonus${QZB.cat ? ' · ' + esc(QZB.cat) : ''}</div><div class="qz-q">${esc(QZB.q)}</div>${optHtml(QZB.opts, QZB.ans, QZB.pick, 'data-qzbo')}
+      ${QZB.pick != null ? `<div class="note ${QZB.pick === QZB.ans ? 'good' : 'bad'}" style="margin-top:10px"><b>${QZB.pick === QZB.ans ? 'Correct!' : `It’s ${esc(QZB.ans)}.`}</b>${QZB.fact ? `<div class="small">${esc(QZB.fact)}</div>` : ''}</div>
+        <button class="btn plain sm" type="button" data-qzb="new" style="width:100%;margin-top:8px">Another one</button>` : ''}
+      <div class="tiny muted" style="margin-top:6px">Bonus: ${S.quiz.bonus.ok}/${S.quiz.bonus.n} correct${QZB.src ? ' · ' + esc(QZB.src) : ''}</div>`;
+  }
+  el.innerHTML = `<div class="qz-q">${esc(Q.q)}</div>${optHtml(Q.opts, Q.ans, pick, 'data-qz')}${res}${bonus}
+    ${!e ? `<div class="tiny muted" style="margin-top:8px">One question a day · ${st.streak ? `keep your ${st.streak}-day streak going` : 'start a streak'}</div>` : ''}`;
+}
+function decodeHtml(s) { const t = document.createElement('textarea'); t.innerHTML = s; return t.value; }
+async function newBonus() {
+  QZB = {loading: true}; renderQuiz();
+  try {
+    const j = await getJSON('https://opentdb.com/api.php?amount=1&category=9&type=multiple', 8000);
+    const r = j && j.response_code === 0 && j.results && j.results[0]; if (!r) throw new Error('no question');
+    const ans = decodeHtml(r.correct_answer), opts = shuffleSeeded([ans, ...r.incorrect_answers.map(decodeHtml)], Date.now() % 1e9);
+    QZB = {q: decodeHtml(r.question), ans, opts, pick: null, cat: 'General knowledge', src: 'Open Trivia DB', fact: ''};
+  } catch (x) {
+    const todayI = quizFor(new Date()).i; let i; do { i = Math.floor(Math.random() * QUIZ.length); } while (i === todayI && QUIZ.length > 1);
+    const q = QUIZ[i]; QZB = {q: q[0], ans: q[1], opts: shuffleSeeded(q.slice(1, 5), Date.now() % 1e9), pick: null, cat: '', src: 'offline question bank', fact: q[5] || ''};
+  }
+  renderQuiz();
+}
+$('#quiz').addEventListener('click', e => {
+  const o = e.target.closest('[data-qz]');
+  if (o && !o.disabled) {
+    const k = ymd(new Date()); if (S.quiz.log[k]) return;
+    const Q = quizFor(new Date()), pick = Q.opts[+o.dataset.qz], ok = pick === Q.ans;
+    S.quiz.log[k] = {i: Q.i, pick, ok}; save();
+    const st = quizStats();
+    if (ok && st.streak >= 3 && (st.streak === 3 || st.streak % 7 === 0)) celebrate(`${st.streak}-day quiz streak`, 'Nicely done');
+    renderQuiz(); renderReview(); return;
+  }
+  const b = e.target.closest('[data-qzbo]');
+  if (b && !b.disabled && QZB && QZB.pick == null) { QZB.pick = QZB.opts[+b.dataset.qzbo]; S.quiz.bonus.n++; if (QZB.pick === QZB.ans) S.quiz.bonus.ok++; save(); renderQuiz(); return; }
+  if (e.target.closest('[data-qzb]')) newBonus();
+});
+function renderV16() { renderFuel(); renderRates(); renderQuiz(); }
+
 /* ---------------- arsenal ---------------- */
 const ARS_ID = '359', LEAGUES = {'eng.1': 'Premier League', 'uefa.champions': 'Champions League', 'eng.fa': 'FA Cup', 'eng.league_cup': 'Carabao Cup'};
 let ARS = S.cache.ars || null, arsErr = null, arsBusy = false;
@@ -3204,6 +3706,7 @@ function renderLastBackup() {
 }
 function openSettings(focusLayout) {
   const s = S.settings; $('#stName').value = s.name; $('#stSleep').value = s.sleepTarget; $('#stGym').value = s.gymTarget; $('#stPrac').value = s.pracTarget; $('#stPlace').value = s.place;
+  $('#stFuelR').value = s.fuelRadius; $('#stTank').value = s.tankL; $('#stNoMway').checked = !!s.fuelNoMway;
   $('#stLat').value = s.lat; $('#stLon').value = s.lon; $('#stWalkD').value = s.walkD; $('#stWalkB').value = s.walkB; $('#stKey').value = s.tflKey; $('#stLock').value = s.lockMins;
   ['#setErr', '#pwErr', '#impErr'].forEach(x => $(x).textContent = '');
   renderLayoutEditor(); renderLastBackup(); renderFaceBox();
@@ -3223,8 +3726,11 @@ $('#setForm').addEventListener('submit', e => {
   if (!(pr >= 0 && pr <= 1200)) return er.textContent = 'Practice target should be 0–1200 minutes a week (0 turns it off).';
   if (!(lk >= 1 && lk <= 1440)) return er.textContent = 'Auto-lock should be 1–1440 minutes.';
   if ((wd !== '' && !(wd >= 0 && wd <= 60)) || (wb !== '' && !(wb >= 0 && wb <= 60))) return er.textContent = 'Walk times should be 0–60 minutes.';
+  const fr = num($('#stFuelR').value), tl = num($('#stTank').value);
+  if (!(fr >= 1 && fr <= 15)) return er.textContent = 'Diesel search radius should be 1–15 miles.';
+  if (!(tl >= 10 && tl <= 120)) return er.textContent = 'Fill-up size should be 10–120 litres.';
   const moved = lat !== num(S.settings.lat) || lon !== num(S.settings.lon);
-  Object.assign(S.settings, {name: $('#stName').value.trim().slice(0, 30), sleepTarget: sl, gymTarget: Math.round(gy), pracTarget: Math.round(pr), place: $('#stPlace').value.trim().slice(0, 30), lat, lon, walkD: wd, walkB: wb, tflKey: $('#stKey').value.trim(), lockMins: Math.round(lk)});
+  Object.assign(S.settings, {name: $('#stName').value.trim().slice(0, 30), sleepTarget: sl, gymTarget: Math.round(gy), pracTarget: Math.round(pr), place: $('#stPlace').value.trim().slice(0, 30), lat, lon, walkD: wd, walkB: wb, tflKey: $('#stKey').value.trim(), lockMins: Math.round(lk), fuelRadius: Math.round(fr * 2) / 2, tankL: Math.round(tl), fuelNoMway: $('#stNoMway').checked});
   er.textContent = ''; save(); walkShownFor = null; toast('Settings saved'); closeSettings(); renderAll(); if (moved) { loadWeather(true); loadAir(true); } loadTube();
 });
 $('#pwForm').addEventListener('submit', async e => {
@@ -3273,7 +3779,7 @@ document.addEventListener('click', async e => {
 
 /* ---------------- loop ---------------- */
 function renderAll() {
-  renderHero(); renderWeather(); renderTube(); renderPlanned(); renderSleepQuick(); renderGolfMini(); renderPrompts(); renderTiles(); renderV15(); applyLayout();
+  renderHero(); renderWeather(); renderTube(); renderPlanned(); renderSleepQuick(); renderGolfMini(); renderPrompts(); renderTiles(); renderV15(); renderV16(); applyLayout();
   renderGym(); renderReview(); renderInsights(); renderSleepTrends(); renderGolf(); renderArsenal(); renderMortgage(); renderRenewals(); renderChecklist(); fillMortForm();
   $('#ver').textContent = 'v' + VERSION;
 }
@@ -3281,7 +3787,7 @@ let lastTube = 0, lastDay = ymd(new Date());
 function refreshLive(force) {
   if (document.hidden || $('#app').hidden) return;
   if (force || Date.now() - lastTube > 30000) { lastTube = Date.now(); loadTube(); }
-  loadWeather(force); loadPlanned(false); loadAir(false); loadBH(false);
+  loadWeather(force); loadPlanned(false); loadAir(false); loadBH(false); loadFuel(false); loadRates(false);
   if (force || tab === 'arsenal' || !ARS || Date.now() - ARS.at > 30 * 60e3) loadArsenal(false);
 }
 let loopStarted = false;
