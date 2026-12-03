@@ -1,0 +1,49 @@
+name: Update dashboard data
+
+on:
+  schedule:
+    - cron: '23 */3 * * *'   # every 3 hours (UTC)
+  workflow_dispatch:          # "Run workflow" button on the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Build data/fuel.json and data/rates.json
+        run: node scripts/update-data.mjs
+        env:
+          # Optional overrides: Settings → Secrets and variables → Actions → Variables
+          FUEL_STORE_MILES: ${{ vars.FUEL_STORE_MILES }}
+          FUEL_HISTORY_MILES: ${{ vars.FUEL_HISTORY_MILES }}
+          FUEL_BASE_URL: ${{ vars.FUEL_BASE_URL }}
+          FUEL_STATIONS_URL: ${{ vars.FUEL_STATIONS_URL }}
+          FUEL_HISTORY_URL: ${{ vars.FUEL_HISTORY_URL }}
+          FUEL_UK_DAILY_URL: ${{ vars.FUEL_UK_DAILY_URL }}
+          FUEL_CSV_URL: ${{ vars.FUEL_CSV_URL }}
+          BOE_URL: ${{ vars.BOE_URL }}
+
+      - name: Commit if changed
+        run: |
+          git config user.name  "clubhouse-bot"
+          git config user.email "clubhouse-bot@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Update dashboard data $(date -u +'%Y-%m-%d %H:%M')"
+            git push
+          fi
