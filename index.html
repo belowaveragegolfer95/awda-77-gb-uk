@@ -151,6 +151,7 @@ select.in{appearance:none;-webkit-appearance:none;background-image:linear-gradie
 .train .m{width:58px;font-size:22px;font-weight:700;letter-spacing:-.02em;color:var(--central)}
 .train .m small{font-size:12px;font-weight:600;color:var(--muted);margin-left:2px}
 .train .d{flex:1;min-width:0}
+.train.est .m{color:color-mix(in srgb,var(--central) 70%,var(--muted))}
 .train .d b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
 .filter-note{margin-top:10px;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
 .hint{margin-top:10px;font-size:14px;font-weight:600;color:var(--accent);display:flex;gap:6px;align-items:center}
@@ -964,7 +965,7 @@ section.in-l{animation:inl .22s ease-out} section.in-r{animation:inr .22s ease-o
 <script>
 (() => {
 'use strict';
-const VERSION = '1.6';
+const VERSION = '1.7';
 
 /* ---------------- helpers ---------------- */
 const $ = (s, r = document) => r.querySelector(s);
@@ -1513,7 +1514,7 @@ function renderWeather() {
 const STATIONS = {debden: {id: '940GZZLUDBN', name: 'Debden', walk: 'walkD'}, bond: {id: '940GZZLUBND', name: 'Bond Street', walk: 'walkB'}};
 const HOME_DEST = /epping|loughton|debden/i;
 const ROUTE_RE = /epping|theydon|debden|loughton|buckhurst|woodford|snaresbrook|leytonstone|leyton|stratford|mile end|bethnal|liverpool st|bank|st\.? paul|chancery|holborn|tottenham court|oxford circus|bond st|entire line|whole line|no service on the central/i;
-const TUBE = {status: null, statusText: '', arr: {}, at: 0, err: null, busy: false, again: false};
+const TUBE = {status: null, statusText: '', arr: {}, arrAt: {}, nb: {}, nbAt: 0, at: 0, err: null, busy: false, again: false};
 const PLAN = {list: [], at: 0, busy: false, err: null};
 let manualSt = null;
 const curStation = () => (manualSt && Date.now() - manualSt.at < 2 * 3600e3) ? manualSt.st : (new Date().getHours() >= 12 ? 'bond' : 'debden');
@@ -1526,10 +1527,17 @@ async function loadTube() {
     getJSON(`https://api.tfl.gov.uk/StopPoint/${STATIONS[st].id}/Arrivals${tflQ()}`)
   ]);
   if (s.status === 'fulfilled' && Array.isArray(s.value) && s.value[0]) TUBE.status = s.value[0].lineStatuses || [];
-  if (a.status === 'fulfilled' && Array.isArray(a.value)) TUBE.arr[st] = a.value.filter(x => !x.lineId || x.lineId === 'central');
+  if (a.status === 'fulfilled' && Array.isArray(a.value)) {
+    const fresh = a.value.filter(x => !x.lineId || x.lineId === 'central');
+    // TfL sometimes returns an empty list for one poll; keep the last good list for up to 2 minutes
+    const prev = TUBE.arr[st], prevAt = TUBE.arrAt[st] || 0;
+    if (fresh.length || !prev || !prev.length || Date.now() - prevAt > 120000) { TUBE.arr[st] = fresh; TUBE.arrAt[st] = Date.now(); }
+  }
+  if (st === 'debden' && (S.ui.dir.debden || 'W') === 'W') await loadNeighbours();
   TUBE.err = (s.status === 'rejected' && a.status === 'rejected') ? (a.reason && a.reason.message) : null;
   if (s.status === 'fulfilled' || a.status === 'fulfilled') TUBE.at = Date.now();
   TUBE.busy = false; renderTube(); renderHero();
+  loadDebdenTT(false);
   if (TUBE.again) loadTube();
 }
 async function loadPlanned(force) {
@@ -1553,7 +1561,110 @@ async function loadPlanned(force) {
   } catch (e) { PLAN.err = e.message; }
   PLAN.busy = false; renderPlanned(); renderAlerts();
 }
-const dirOf = a => /east/i.test(a.platformName || '') ? 'E' : /west/i.test(a.platformName || '') ? 'W' : '?';
+const dirOf = a => /east/i.test(a.platformName || '') ? 'E' : /west/i.test(a.platformName || '') ? 'W' : a.direction === 'inbound' ? 'W' : a.direction === 'outbound' ? 'E' : '?';
+/* ---------- v1.7: Debden westbound, built from Debden + neighbouring stations + timetable ----------
+   Westbound trains towards Debden come from Epping (terminus) via Theydon Bois. TfL often doesn't
+   predict a train at Debden until it has left Epping, so the Debden board alone is patchy. We add:
+   · Theydon Bois westbound predictions + run time to Debden
+   · Epping departures + run time, and trains arriving at Epping + turnaround (estimate)
+   · Loughton westbound predictions for trains still at/between Epping, Theydon Bois or Debden,
+     minus the Debden→Loughton run time (trains starting at Loughton are ignored: they never call at Debden)
+   · the TfL timetable to fill gaps.
+   Run times are learned from trains seen at both stations. */
+const NB = {thb: '940GZZLUTHB', epg: '940GZZLUEPG', lgn: '940GZZLULGN'};
+const NB_DEF = {thb: 3, epg: 6, lgn: 2, turn: 4};   // minutes: TB→Debden, Epping dep→Debden, Debden→Loughton, Epping turnaround
+const UPSTREAM_RE = /epping|theydon|debden/i;
+function nbOff() { const o = S.cache.tubeOff || {}; return {thb: clamp(num(o.thb) || NB_DEF.thb, 1.5, 6), epg: clamp(num(o.epg) || NB_DEF.epg, 3.5, 10), lgn: clamp(num(o.lgn) || NB_DEF.lgn, 1, 5), turn: NB_DEF.turn}; }
+function learnOff(k, v, lo, hi) { if (!(v >= lo && v <= hi)) return; const o = S.cache.tubeOff = S.cache.tubeOff || {}; const cur = num(o[k]) || NB_DEF[k]; o[k] = Math.round((cur * 0.8 + v * 0.2) * 100) / 100; }
+async function loadNeighbours() {
+  if (Date.now() - TUBE.nbAt < 25000) return;
+  const keys = Object.keys(NB);
+  const res = await Promise.allSettled(keys.map(k => getJSON(`https://api.tfl.gov.uk/StopPoint/${NB[k]}/Arrivals${tflQ()}`, 9000)));
+  res.forEach((r, i) => { if (r.status === 'fulfilled' && Array.isArray(r.value)) TUBE.nb[keys[i]] = r.value.filter(x => !x.lineId || x.lineId === 'central'); });
+  TUBE.nbAt = Date.now();
+}
+/* Timetable (scheduled departures from Debden towards London), cached for a week */
+const TT = {busy: false, err: null};
+async function fetchTT(direction) {
+  const sep = tflQ() ? '&' + tflQ().slice(1) : '';
+  const j = await getJSON(`https://api.tfl.gov.uk/Line/central/Timetable/940GZZLUDBN?direction=${direction}${sep}`, 15000);
+  const routes = (j && j.timetable && j.timetable.routes) || [];
+  const west = routes.some(r => (r.stationIntervals || []).some(si => (si.intervals || []).some(iv => iv.stopId === NB.lgn)));
+  if (!west) return null;
+  const sched = {};
+  routes.forEach(r => (r.schedules || []).forEach(s => {
+    const mins = (s.knownJourneys || []).map(k => (+k.hour) * 60 + (+k.minute)).filter(Number.isFinite);
+    if (s.name && mins.length) sched[s.name] = [...new Set([...(sched[s.name] || []), ...mins])].sort((a, b) => a - b);
+  }));
+  return Object.keys(sched).length ? sched : null;
+}
+async function loadDebdenTT(force) {
+  const c = S.cache.dbnTT;
+  if (TT.busy || (!force && c && Date.now() - c.at < 7 * 864e5) || (TT.err && Date.now() - TT.err < 3600e3)) return;
+  TT.busy = true;
+  try {
+    let sched = await fetchTT('inbound');
+    if (!sched) sched = await fetchTT('outbound');
+    if (!sched) throw new Error('no westbound timetable');
+    S.cache.dbnTT = {at: Date.now(), sched}; save(); TT.err = null; renderTube();
+  } catch (e) { TT.err = Date.now(); }
+  TT.busy = false;
+}
+function schedFor(d) {
+  const c = S.cache.dbnTT; if (!c || !c.sched) return [];
+  const names = Object.keys(c.sched), wd = d.getDay(), bh = isBH(d);
+  const pick = res => { for (const re of res) { const n = names.find(x => re.test(x)); if (n) return c.sched[n]; } return null; };
+  let L;
+  if (bh || wd === 0) L = pick([/^sunday/i, /sunday/i]);
+  else if (wd === 6) L = pick([/^saturday/i, /saturday/i]);
+  else if (wd === 5) L = pick([/^friday/i, /monday\s*-\s*friday/i, /weekday/i, /monday/i]);
+  else L = pick([/monday\s*-\s*thursday/i, /monday\s*-\s*friday/i, /weekday/i, /monday/i]);
+  return L || [];
+}
+function ttTimes(now = new Date()) {
+  const out = [], base = d => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+  const today = base(now), yest = addDays(new Date(today), -1);
+  schedFor(yest).filter(m => m >= 1440).forEach(m => out.push(base(yest) + m * 60000));
+  schedFor(now).forEach(m => out.push(today + m * 60000));
+  return out;
+}
+const SRC_LBL = {live: '', thb: 'via Theydon Bois', lgn: 'via Loughton', epg: 'leaving Epping', turn: 'estimate · turning at Epping', tt: 'timetable'};
+function debdenWest() {
+  const now = Date.now(), W = a => dirOf(a) === 'W', off = nbOff(), out = [], byVid = new Map();
+  const add = (t, a, src, pri) => {
+    if (!Number.isFinite(t) || t < now - 45000 || t > now + 60 * 60000) return;
+    const vid = a && a.vehicleId && a.vehicleId !== '000' ? String(a.vehicleId) : null;
+    if (vid && byVid.has(vid)) { const e = byVid.get(vid); if (pri < e.pri) Object.assign(e, {t, src, pri}); return; }
+    const e = {t, src, pri, vid, dest: a ? cleanDest(a) : 'Westbound', plat: a ? (a.platformName || '') : '', loc: a ? (a.currentLocation || '') : ''};
+    out.push(e); if (vid) byVid.set(vid, e);
+  };
+  const at = a => +new Date(a.expectedArrival);
+  const deb = (TUBE.arr.debden || []).filter(W);
+  const debByVid = new Map(deb.filter(a => a.vehicleId).map(a => [String(a.vehicleId), at(a)]));
+  deb.forEach(a => add(at(a), a, 'live', 0));
+  const thb = (TUBE.nb.thb || []).filter(W), lgn = (TUBE.nb.lgn || []).filter(W), epg = TUBE.nb.epg || [];
+  thb.forEach(a => { const d = debByVid.get(String(a.vehicleId)); if (d) learnOff('thb', (d - at(a)) / 60000, 1.5, 6); });
+  lgn.forEach(a => { const d = debByVid.get(String(a.vehicleId)); if (d) learnOff('lgn', (at(a) - d) / 60000, 1, 5); });
+  thb.forEach(a => add(at(a) + off.thb * 60000, a, 'thb', 1));
+  lgn.filter(a => UPSTREAM_RE.test(a.currentLocation || '') && !/left debden|debden and loughton/i.test(a.currentLocation || '')).forEach(a => add(at(a) - off.lgn * 60000, a, 'lgn', 2));
+  epg.forEach(a => {
+    const toEpping = /epping/i.test(a.destinationName || a.towards || '') || dirOf(a) === 'E';
+    if (toEpping) add(at(a) + (off.turn + off.epg) * 60000, {destinationName: 'Next train from Epping'}, 'turn', 4);
+    else if (dirOf(a) === 'W' || dirOf(a) === '?') add(at(a) + off.epg * 60000, a, 'epg', 3);
+  });
+  out.sort((a, b) => a.t - b.t);
+  const merged = [];
+  // Epping-branch trains run every ~10 min, so two entries within 2 min are the same train
+  out.forEach(e => { const m = merged.find(x => Math.abs(x.t - e.t) < 120000); if (m) { if (e.pri < m.pri) Object.assign(m, e); } else merged.push(e); });
+  const tt = ttTimes(), horizon = now + 40 * 60000;
+  if (merged.filter(e => e.t <= horizon).length < 4) {
+    tt.filter(t => t > now - 30000 && t <= horizon).forEach(t => {
+      if (merged.some(e => Math.abs(e.t - t) < 150000)) return;
+      merged.push({t, src: 'tt', pri: 5, vid: null, dest: 'Westbound', plat: '', loc: ''});
+    });
+  }
+  return merged.sort((a, b) => a.t - b.t);
+}
 const cleanDest = a => (a.destinationName || a.towards || 'Check front of train').replace(/ Underground Station$/i, '').replace(/^Central Line/i, '').trim() || 'Check front of train';
 function statusClass(desc) { return /good/i.test(desc) ? 'good' : /severe|suspend|closed|closure/i.test(desc) ? 'bad' : 'warn'; }
 const tubeBad = () => !!(TUBE.status && TUBE.status.some(x => !/good service/i.test(x.statusSeverityDescription || '')));
@@ -1573,25 +1684,33 @@ function renderTube() {
     const rs = [...new Set(TUBE.status.map(x => (x.reason || '').replace(/^CENTRAL LINE:\s*/i, '').trim()).filter(Boolean))];
     if (rs.length) reasons = `<details class="reason"><summary>What’s happening</summary>${rs.map(r => `<p>${esc(r)}</p>`).join('')}</details>`;
   }
-  const arr = (TUBE.arr[st] || []).map(a => ({...a, ms: new Date(a.expectedArrival) - Date.now()})).filter(a => a.ms > -45000);
-  const seen = new Set();
-  const list = arr.filter(a => { const d = dirOf(a); return d === dir || d === '?'; })
-    .filter(a => !homeOnly || HOME_DEST.test(cleanDest(a)))
-    .sort((a, b) => a.ms - b.ms)
-    .filter(a => { const k = `${a.platformName}|${cleanDest(a)}|${Math.round(a.ms / 40000)}`; if (seen.has(k)) return false; seen.add(k); return true; })
-    .slice(0, 4);
+  const merge = st === 'debden' && dir === 'W';
+  let list;
+  if (merge) {
+    list = debdenWest().map(e => ({ms: e.t - Date.now(), expectedArrival: new Date(e.t).toISOString(), destinationName: e.dest, platformName: e.plat, src: e.src})).slice(0, 4);
+  } else {
+    const arr = (TUBE.arr[st] || []).map(a => ({...a, ms: new Date(a.expectedArrival) - Date.now()})).filter(a => a.ms > -45000);
+    const seen = new Set();
+    list = arr.filter(a => { const d = dirOf(a); return d === dir || d === '?'; })
+      .filter(a => !homeOnly || HOME_DEST.test(cleanDest(a)))
+      .sort((a, b) => a.ms - b.ms)
+      .filter(a => { const k = `${a.platformName}|${cleanDest(a)}|${Math.round(a.ms / 40000)}`; if (seen.has(k)) return false; seen.add(k); return true; })
+      .slice(0, 4);
+  }
   const walk = num(S.settings[STATIONS[st].walk]);
   let hint = '';
   if (list.length && Number.isFinite(walk) && walk > 0) {
     const catchable = list.find(a => a.ms / 60000 >= walk);
-    if (catchable) { const leave = Math.floor(catchable.ms / 60000 - walk); hint = `<div class="hint">${ic('clock')}Leave ${leave <= 0 ? 'now' : 'in ' + plural(leave, 'min')} for the ${fmtTime(new Date(catchable.expectedArrival))} to ${esc(cleanDest(catchable))}</div>`; }
+    if (catchable) { const leave = Math.floor(catchable.ms / 60000 - walk); hint = `<div class="hint">${ic('clock')}Leave ${leave <= 0 ? 'now' : 'in ' + plural(leave, 'min')} for the ${fmtTime(new Date(catchable.expectedArrival))}${catchable.src === 'tt' ? ' (scheduled)' : ' to ' + esc(cleanDest(catchable))}</div>`; }
   }
   const dirWord = dir === 'E' ? 'eastbound' : 'westbound';
   const empty = homeOnly ? 'No Epping, Loughton or Debden trains predicted right now.' : `No ${dirWord} trains predicted right now${TUBE.arr[st] ? '' : ' (no data yet)'}.`;
   const rows = list.length ? list.map(a => {
-    const m = Math.max(0, Math.round(a.ms / 60000));
-    return `<div class="train"><div class="m num">${m === 0 ? 'Due' : m + '<small>min</small>'}</div><div class="d"><b>${esc(cleanDest(a))}</b><span class="small muted">${esc(a.platformName || '')} · ${fmtTime(new Date(a.expectedArrival))}</span></div></div>`;
+    const m = Math.max(0, Math.round(a.ms / 60000)), est = a.src && a.src !== 'live', tt = a.src === 'tt';
+    const sub = [a.src && SRC_LBL[a.src] ? SRC_LBL[a.src] : (a.platformName || ''), fmtTime(new Date(a.expectedArrival))].filter(Boolean).join(' · ');
+    return `<div class="train ${est ? 'est' : ''}"><div class="m num">${m === 0 ? 'Due' : (est ? '~' : '') + m + '<small>min</small>'}</div><div class="d"><b>${esc(tt ? 'Scheduled train' : cleanDest(a))}</b><span class="small muted">${esc(sub)}</span></div>${est ? `<span class="pill neutral" style="font-size:11px;padding:2px 8px">${tt ? 'Sched.' : 'Est.'}</span>` : ''}</div>`;
   }).join('') : `<div class="small muted" style="padding:10px 0">${empty}</div>`;
+  const mergeNote = merge ? `<div class="filter-note">${ic('train')}Debden board plus trains seen at Epping, Theydon Bois and Loughton. ~ times are estimates.</div>` : '';
   const bh = bhOn(new Date());
   el.innerHTML = `
     <div class="row between wrapf"><span class="line-tag"><span class="rd" aria-hidden="true"></span>Central</span>${statusHtml}</div>
@@ -1608,6 +1727,7 @@ function renderTube() {
       </div>
     </div>
     ${homeOnly ? `<div class="filter-note">${ic('home')}Showing trains to Epping, Loughton &amp; Debden only</div>` : ''}
+    ${mergeNote}
     <div class="trains" aria-live="polite">${rows}</div>
     ${hint}`;
   $('#tubeAt').textContent = TUBE.at ? `${STATIONS[st].name} · ${fmtTime(new Date(TUBE.at))}` : '';
@@ -1668,7 +1788,7 @@ $('#alerts').addEventListener('click', e => {
 $('#tube').addEventListener('click', e => {
   const s = e.target.closest('[data-st]'), d = e.target.closest('[data-dir]');
   if (s) { manualSt = {st: s.dataset.st, at: Date.now()}; renderTube(); loadTube(); }
-  if (d) { S.ui.dir[curStation()] = d.dataset.dir; save(); renderTube(); }
+  if (d) { S.ui.dir[curStation()] = d.dataset.dir; save(); renderTube(); if (curStation() === 'debden' && d.dataset.dir === 'W') loadTube(); }
 });
 
 /* ---------------- sleep ---------------- */
