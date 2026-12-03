@@ -43,14 +43,11 @@ input,select,textarea{font-size:16px}
 .row{display:flex;align-items:center;gap:10px} .between{justify-content:space-between} .wrapf{flex-wrap:wrap}
 .grow{flex:1;min-width:0}
 
-/* Icons */
 .ic{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.18em;flex:0 0 auto;display:inline-block}
 .ic.k-sun{color:var(--sun)} .ic.k-rain{color:var(--rain)} .ic.k-snow{color:#7fb6e6} .ic.k-storm{color:#8a6bd1} .ic.k-cloud,.ic.k-fog,.ic.k-moon{color:var(--muted)}
 
-/* Rounded numerals for big figures */
 .wx-temp,.big,.hcp-big,.stats b,.tile .v,.tt,.match .sc,.rd .sc,.train .m,.kv b,.lv-strokes,.lv-tot b{font-family:var(--rnd)}
 
-/* Hero: mown-fairway stripes */
 .hero{color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 20px 16px;border-radius:0 0 26px 26px;
   background:repeating-linear-gradient(100deg,rgba(255,255,255,.055) 0 34px,rgba(0,0,0,.035) 34px 68px),
              linear-gradient(160deg,#247c50 0%,#14563a 55%,#0c3a27 100%)}
@@ -90,6 +87,7 @@ input,select,textarea{font-size:16px}
 .chip[aria-pressed="true"]{background:var(--fillac);border-color:var(--fillac);color:#fff}
 .chip.alt[aria-pressed="true"]{background:var(--rain);border-color:var(--rain)}
 .chip.spa[aria-pressed="true"]{background:var(--sand);border-color:var(--sand);color:#1c1c1e}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
 
 .seg{display:flex;background:var(--fill);border-radius:10px;padding:2px;gap:2px}
 .seg button{flex:1;appearance:none;border:0;background:transparent;padding:7px 8px;border-radius:8px;font-size:13.5px;font-weight:600;cursor:pointer;color:var(--text)}
@@ -117,7 +115,6 @@ select.in{appearance:none;-webkit-appearance:none;background-image:linear-gradie
 .note.bad{background:color-mix(in srgb,var(--bad) 12%,transparent)}
 .inline-ic{display:inline-flex;align-items:center;gap:6px}
 
-/* Weather */
 .wx-top{display:flex;align-items:center;gap:14px}
 .wx-ico .ic{width:56px;height:56px;stroke-width:1.4}
 .wx-temp{font-size:52px;font-weight:300;letter-spacing:-.03em;line-height:1}
@@ -142,7 +139,6 @@ select.in{appearance:none;-webkit-appearance:none;background-image:linear-gradie
 .hr .pb i{width:6px;border-radius:3px;background:var(--rain);display:block;min-height:2px}
 .hr .pp{color:var(--rain);font-weight:600;font-size:11px}
 
-/* Tube */
 .line-tag{display:inline-flex;align-items:center;gap:7px;font-weight:700}
 .line-tag .rd{width:22px;height:22px;border-radius:50%;border:4px solid var(--central);position:relative}
 .line-tag .rd::after{content:"";position:absolute;left:-7px;right:-7px;top:50%;height:5px;margin-top:-2.5px;background:#0019a8;border-radius:1px}
@@ -161,7 +157,6 @@ select.in{appearance:none;-webkit-appearance:none;background-image:linear-gradie
 .pw:first-child{border-top:0}
 .pw .when{font-weight:600;font-size:14px}
 
-/* Sleep */
 .big{font-size:40px;font-weight:700;letter-spacing:-.03em;line-height:1.05}
 .minibars{display:flex;gap:6px;align-items:flex-end;height:64px;margin-top:12px}
 .minibars div{flex:1;text-align:center;font-size:10.5px;color:var(--muted);display:flex;flex-direction:column;justify-content:flex-end;height:100%}
@@ -170,7 +165,6 @@ select.in{appearance:none;-webkit-appearance:none;background-image:linear-gradie
 .minibars .today{color:var(--text);font-weight:700}
 .times{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 
-/* Tiles */
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 16px}
 .tile{appearance:none;text-align:left;border:0;background:var(--card);border-radius:18px;padding:14px;box-shadow:var(--shadow);cursor:pointer;min-height:110px;display:flex;flex-direction:column;gap:4px;color:var(--text)}
 .tile .k{font-size:12px;font-weight:650;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
@@ -179,7 +173,6 @@ select.in{appearance:none;-webkit-appearance:none;background-image:linear-gradie
 .tile.done{background:var(--fillac);color:#fff}.tile.done .k,.tile.done .s{color:rgba(255,255,255,.85)}
 .edit-link{display:flex;justify-content:center;margin:4px 16px 0}
 
-/* Calendar + gym session */
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
 .cal .h{text-align:center;font-size:11px;font-weight:600;color:var(--muted)}
 .cal button{appearance:none;border:0;aspect-ratio:1;border-radius:50%;background:transparent;font-size:15px;font-weight:500;cursor:pointer;position:relative;color:var(--text);padding:0;font-family:var(--rnd)}
@@ -196,7 +189,6 @@ select.in{appearance:none;-webkit-appearance:none;background-image:linear-gradie
 .stats .dl{display:block;font-size:11px;font-weight:600;margin-top:2px}
 .dl.up{color:var(--good)} .dl.down{color:var(--bad)} .dl.flat{color:var(--muted)}
 .session{margin-top:16px;padding:14px;border-radius:16px;background:var(--card2)}
-.session .chips{display:flex;flex-wrap:wrap;gap:6px}
 .rpe{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
 @media (max-width:370px){.rpe{grid-template-columns:repeat(5,1fr)}}
 .rpe button{appearance:none;border:1px solid var(--line);background:var(--card);border-radius:10px;min-height:42px;font-weight:700;font-size:15px;cursor:pointer;color:var(--text);padding:0;font-family:var(--rnd)}
@@ -206,14 +198,14 @@ select.in{appearance:none;-webkit-appearance:none;background-image:linear-gradie
 .lt div{display:flex;justify-content:space-between;gap:6px;background:var(--card2);border-radius:10px;padding:8px 10px;font-size:13px}
 .lt .ago{color:var(--muted);white-space:nowrap}
 .lt .stale{color:var(--warn)}
-.pbars .pr{display:grid;grid-template-columns:80px 1fr 24px;gap:8px;align-items:center;font-size:13px;margin:5px 0}
+.pbars .pr{display:grid;grid-template-columns:92px 1fr 34px;gap:8px;align-items:center;font-size:13px;margin:5px 0}
+.pbars .pr b{text-align:right}
 .ins{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:14px}
 .ins:first-child{border-top:0}
 .ins .ii{width:32px;height:32px;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:0 0 32px}
 .ins .ii .ic{width:17px;height:17px}
 .ins .is{font-size:12px;color:var(--muted);margin-top:2px}
 
-/* Golf */
 .hcp-big{font-size:46px;font-weight:700;letter-spacing:-.03em;line-height:1}
 .teeday{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
 .teeday:first-child{border-top:0}
@@ -225,7 +217,6 @@ select.in{appearance:none;-webkit-appearance:none;background-image:linear-gradie
 .rd:first-child{border-top:0}
 .rd .sc{font-size:22px;font-weight:700;letter-spacing:-.02em}
 
-/* Printed club scorecard look */
 .sc-wrap{overflow-x:auto;margin-top:10px;border-radius:12px;border:1.5px solid var(--cardline);background:var(--paper);color:var(--ink)}
 .sc-head{display:flex;justify-content:space-between;align-items:baseline;padding:10px 12px 8px;border-bottom:1.5px double var(--cardline);font-family:var(--serif)}
 .sc-head b{font-size:15px;letter-spacing:.04em;text-transform:uppercase}
@@ -238,8 +229,20 @@ table.sc tbody tr:nth-child(even) td{background:var(--paper2)}
 table.sc tr.tot td{font-weight:700;background:color-mix(in srgb,var(--cardline) 30%,var(--paper))!important;font-family:var(--serif)}
 table.sc .shots{color:#14563a;font-weight:800;letter-spacing:1px}
 @media (prefers-color-scheme:dark){table.sc .shots{color:#7fd6a8}}
+table.sc td.h0{background:color-mix(in srgb,#1e8e4f 30%,transparent)!important;font-weight:700}
+table.sc td.h1{background:color-mix(in srgb,#1e8e4f 12%,transparent)!important;font-weight:700}
+table.sc td.h2{background:color-mix(in srgb,#e39a1c 24%,transparent)!important;font-weight:700}
+table.sc td.h3{background:color-mix(in srgb,#d70015 24%,transparent)!important;font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:11px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.dist{display:flex;height:24px;border-radius:8px;overflow:hidden;margin-top:6px;background:var(--fill)}
+.dist i{display:grid;place-items:center;height:100%;font-size:11px;font-weight:700;color:#fff;font-style:normal;min-width:0;overflow:hidden}
+.hlist{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.hlist>div{background:var(--card2);border-radius:12px;padding:10px}
+.hlist .hi{display:flex;justify-content:space-between;font-size:13px;padding:3px 0}
+.focus{display:flex;gap:12px;align-items:flex-start;margin-top:12px;padding:12px;border-radius:14px;background:var(--accent-soft)}
+.focus .ic{width:22px;height:22px;color:var(--accent);margin-top:2px}
 
-/* Live scorecard */
 .lv-hole{display:flex;justify-content:space-between;align-items:flex-end}
 .lv-hole .hn{font-family:var(--serif);font-size:30px;font-weight:700;line-height:1}
 .lv-strokes{font-size:56px;font-weight:700;letter-spacing:-.03em;line-height:1;min-width:80px;text-align:center}
@@ -257,7 +260,11 @@ table.sc .shots{color:#14563a;font-weight:800;letter-spacing:1px}
 .lvgrid button .u{color:#d70015} .lvgrid button .o{color:#14563a}
 @media (prefers-color-scheme:dark){.lvgrid button .o{color:#7fd6a8}}
 
-/* Arsenal */
+.pr-it{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.pr-it:first-child{border-top:0}
+.pr-badge{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:0 0 34px;color:#fff}
+.pr-badge .ic{width:18px;height:18px}
+
 .match{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;text-align:center;margin:6px 0 4px}
 .match img{object-fit:contain}
 .match .nm{font-weight:600;font-size:14px;margin-top:4px}
@@ -270,7 +277,6 @@ table.sc .shots{color:#14563a;font-weight:800;letter-spacing:1px}
 .list .it img{object-fit:contain}
 .res{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:11px;font-weight:800;color:#fff;flex:0 0 24px}
 
-/* Life */
 .ring{--p:0;width:96px;height:96px;border-radius:50%;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--fill) 0);display:grid;place-items:center;flex:0 0 96px}
 .ring>div{width:76px;height:76px;border-radius:50%;background:var(--card);display:grid;place-items:center;text-align:center;line-height:1.1}
 .ring b{font-size:22px;font-family:var(--rnd)}
@@ -291,13 +297,11 @@ details>summary::-webkit-details-marker{display:none}
 .chk .t{font-weight:500}
 .chk .n{font-size:13px;color:var(--muted)}
 
-/* Layout editor */
 .lay{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
 .lay:first-child{border-top:0}
 .lay .nm{flex:1;font-weight:600}
 .lay.off .nm{color:var(--muted);text-decoration:line-through}
 
-/* Tab bar */
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:6px 8px calc(6px + env(safe-area-inset-bottom));
   background:color-mix(in srgb,var(--card) 82%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--line)}
 .tabbar .in2{max-width:560px;margin:0 auto;display:flex}
@@ -311,7 +315,6 @@ section.in-l{animation:inl .22s ease-out} section.in-r{animation:inr .22s ease-o
 @keyframes inl{from{opacity:.3;transform:translateX(28px)}to{opacity:1;transform:none}}
 @keyframes inr{from{opacity:.3;transform:translateX(-28px)}to{opacity:1;transform:none}}
 
-/* Celebration flag */
 .celebrate{position:fixed;inset:0;z-index:70;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .25s}
 .celebrate.on{opacity:1}
 .celebrate .box{background:color-mix(in srgb,var(--card) 94%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-radius:24px;padding:22px 26px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.25);max-width:80vw;transform:scale(.92);transition:transform .3s cubic-bezier(.2,1.4,.4,1)}
@@ -325,7 +328,6 @@ section.in-l{animation:inl .22s ease-out} section.in-r{animation:inr .22s ease-o
 .celebrate span{font-size:14px;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){.skel,.celebrate .flagcloth,.celebrate .ball,section.in-l,section.in-r{animation:none}}
 
-/* Lock + modal */
 .lock{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;color:#fff;
   background:repeating-linear-gradient(100deg,rgba(255,255,255,.05) 0 34px,rgba(0,0,0,.035) 34px 68px),linear-gradient(160deg,#247c50,#0c3a27)}
 .lock .box{width:100%;max-width:340px;text-align:center}
@@ -334,6 +336,9 @@ section.in-l{animation:inl .22s ease-out} section.in-r{animation:inr .22s ease-o
 .lock .in{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.25);color:#fff;text-align:center;margin-top:10px}
 .lock .in::placeholder{color:rgba(255,255,255,.6)}
 .lock .btn{width:100%;margin-top:14px;background:#fff;color:#14563a}
+.lock .btn.face{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);min-height:52px;font-size:17px}
+.lock .btn.face .ic{width:24px;height:24px}
+.lock .or{margin-top:16px;font-size:12px;opacity:.7;text-transform:uppercase;letter-spacing:.08em}
 .lock .err{color:#ffd0cc}
 .lock .link{background:none;border:0;color:rgba(255,255,255,.75);margin-top:18px;font-size:13px;text-decoration:underline;cursor:pointer}
 .modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.4);display:flex;align-items:flex-end;justify-content:center}
@@ -349,10 +354,14 @@ section.in-l{animation:inl .22s ease-out} section.in-r{animation:inr .22s ease-o
 
 <!-- ============ LOCK SCREEN ============ -->
 <div id="lock" class="lock" hidden>
-  <form class="box" id="lockForm" autocomplete="off">
+  <form novalidate class="box" id="lockForm" autocomplete="off">
     <img src="apple-touch-icon.png" alt="">
     <h1 id="lockTitle">Clubhouse</h1>
     <div id="lockSub" style="opacity:.85">Enter your passcode</div>
+    <div id="faceWrap" hidden>
+      <button class="btn face" type="button" id="faceBtn"><span data-ic="face"></span>Unlock with Face ID</button>
+      <div class="or">or use your passcode</div>
+    </div>
     <label class="f" for="pw1" style="color:rgba(255,255,255,.7);text-align:left">Passcode</label>
     <input id="pw1" class="in" type="password" autocomplete="current-password" placeholder="Passcode">
     <div id="pw2wrap" hidden>
@@ -451,7 +460,7 @@ section.in-l{animation:inl .22s ease-out} section.in-r{animation:inr .22s ease-o
         <div class="stats" id="sleepStats"></div>
         <div id="sleepTimesStat"></div>
         <div class="divider"></div>
-        <form id="sleepForm" autocomplete="off">
+        <form novalidate id="sleepForm" autocomplete="off">
           <div class="grid2">
             <div><label class="f" for="sDate">Night ending</label><input class="in" type="date" id="sDate"></div>
             <div><label class="f" for="sHrs">Hours</label><input class="in num" type="number" id="sHrs" min="0" max="16" step="0.25" inputmode="decimal" placeholder="or use times"></div>
@@ -472,7 +481,7 @@ section.in-l{animation:inl .22s ease-out} section.in-r{animation:inr .22s ease-o
         <div id="hcp"></div>
         <details id="idxEdit">
           <summary>Update handicap index</summary>
-          <form id="idxForm" class="row wrapf" style="align-items:flex-end" autocomplete="off">
+          <form novalidate id="idxForm" class="row wrapf" style="align-items:flex-end" autocomplete="off">
             <div class="grow" style="min-width:130px"><label class="f" for="ixDate">Date</label><input class="in" type="date" id="ixDate"></div>
             <div style="width:110px"><label class="f" for="ixVal">Index</label><input class="in num" id="ixVal" inputmode="decimal" placeholder="11.5"></div>
             <button class="btn" type="submit">Save</button>
@@ -492,9 +501,44 @@ section.in-l{animation:inl .22s ease-out} section.in-r{animation:inr .22s ease-o
         <div id="tee"><div class="skel"></div></div>
       </div>
 
+      <div class="card" id="holeCard">
+        <h2><span data-ic="chart"></span>Hole-by-hole stats<span class="right small" id="hsLbl"></span></h2>
+        <div class="seg" role="group" aria-label="Rounds included" id="hsSeg">
+          <button type="button" data-hs="5" aria-pressed="false">Last 5</button>
+          <button type="button" data-hs="10" aria-pressed="false">Last 10</button>
+          <button type="button" data-hs="0" aria-pressed="true">All</button>
+        </div>
+        <div id="holeStats" style="margin-top:12px"></div>
+      </div>
+
+      <div class="card" id="pracCard">
+        <h2><span data-ic="target"></span>Practice<span class="right small" id="pracLbl"></span></h2>
+        <div id="pracStats"></div>
+        <div class="sub-h" id="pracFormTitle">Log practice</div>
+        <form novalidate id="pracForm" autocomplete="off">
+          <input type="hidden" id="prId">
+          <div class="chips" role="group" aria-label="Practice type" id="prTypes"></div>
+          <div class="grid2">
+            <div><label class="f" for="prDate">Date</label><input class="in" type="date" id="prDate"></div>
+            <div><label class="f" for="prMins">Minutes</label><input class="in num" type="number" id="prMins" min="5" max="480" inputmode="numeric"></div>
+          </div>
+          <div class="chips" style="margin-top:8px" id="prMinChips"></div>
+          <div class="grid2">
+            <div><label class="f" for="prBalls">Balls (optional)</label><input class="in num" type="number" id="prBalls" min="0" max="2000" inputmode="numeric"></div>
+            <div><label class="f" for="prQual">How it went</label>
+              <select class="in" id="prQual"><option value="">—</option><option value="3">Good</option><option value="2">OK</option><option value="1">Poor</option></select></div>
+          </div>
+          <label class="f" for="prNotes">Focus / notes</label><input class="in" id="prNotes" placeholder="e.g. 7-iron strike, 6ft putts, bunker exits">
+          <div class="err" id="prErr" aria-live="polite"></div>
+          <div class="row" style="margin-top:12px"><button class="btn grow" type="submit" id="prSave">Save practice</button><button class="btn plain" type="button" data-act="pr-cancel" id="prCancel" hidden>Cancel</button></div>
+        </form>
+        <div class="sub-h">Recent</div>
+        <div id="pracList"></div>
+      </div>
+
       <div class="card" id="rdCard">
         <h2 id="rdTitle">Log a round (totals)</h2>
-        <form id="rdForm" autocomplete="off">
+        <form novalidate id="rdForm" autocomplete="off">
           <input type="hidden" id="rdId">
           <div class="grid2">
             <div><label class="f" for="rdDate">Date</label><input class="in" type="date" id="rdDate"></div>
@@ -520,7 +564,7 @@ section.in-l{animation:inl .22s ease-out} section.in-r{animation:inr .22s ease-o
           <div class="note" id="rdPreview" aria-live="polite" hidden></div>
           <div class="err" id="rdErr" aria-live="polite"></div>
           <div class="row" style="margin-top:12px"><button class="btn grow" type="submit" id="rdSave">Save round</button><button class="btn plain" type="button" data-act="rd-cancel" id="rdCancel" hidden>Cancel</button></div>
-          <div class="tiny muted" style="margin-top:8px">Adjusted gross = your score with each hole capped at net double bogey, as used for WHS. The hole-by-hole scorecard does this for you.</div>
+          <div class="tiny muted" style="margin-top:8px">Adjusted gross = your score with each hole capped at net double bogey, as used for WHS. The hole-by-hole scorecard does this for you and feeds the hole stats.</div>
         </form>
       </div>
 
@@ -543,7 +587,7 @@ section.in-l{animation:inl .22s ease-out} section.in-r{animation:inr .22s ease-o
         <div id="scard"></div>
         <details id="crEdit">
           <summary>Edit course ratings</summary>
-          <form id="crForm" autocomplete="off">
+          <form novalidate id="crForm" autocomplete="off">
             <div class="grid2">
               <div><label class="f" for="crYc">Yellow · course rating</label><input class="in num" id="crYc" inputmode="decimal"></div>
               <div><label class="f" for="crYs">Yellow · slope</label><input class="in num" id="crYs" inputmode="numeric"></div>
@@ -573,7 +617,7 @@ section.in-l{animation:inl .22s ease-out} section.in-r{animation:inr .22s ease-o
         <details id="opWrap">
           <summary>Overpayment calculator</summary>
           <div id="opNone" class="small muted" hidden>Save your mortgage details first.</div>
-          <form id="opForm" autocomplete="off">
+          <form novalidate id="opForm" autocomplete="off">
             <div class="grid2" style="grid-template-columns:1fr 1fr 1fr">
               <div><label class="f" for="opExtra">Extra / month (£)</label><input class="in num" id="opExtra" inputmode="decimal" placeholder="0"></div>
               <div><label class="f" for="opLump">One-off now (£)</label><input class="in num" id="opLump" inputmode="decimal" placeholder="0"></div>
@@ -584,7 +628,7 @@ section.in-l{animation:inl .22s ease-out} section.in-r{animation:inr .22s ease-o
         </details>
         <details id="mortEdit">
           <summary>Edit mortgage details</summary>
-          <form id="mortForm" autocomplete="off">
+          <form novalidate id="mortForm" autocomplete="off">
             <label class="f" for="mLender">Lender</label><input class="in" id="mLender" placeholder="e.g. Nationwide">
             <div class="grid2">
               <div><label class="f" for="mOrig">Original loan (£)</label><input class="in num" id="mOrig" inputmode="decimal"></div>
@@ -600,7 +644,7 @@ section.in-l{animation:inl .22s ease-out} section.in-r{animation:inr .22s ease-o
         </details>
         <details id="mortLogWrap">
           <summary>Log a statement balance</summary>
-          <form id="mortLogForm" class="row wrapf" style="align-items:flex-end">
+          <form novalidate id="mortLogForm" class="row wrapf" style="align-items:flex-end">
             <div class="grow" style="min-width:130px"><label class="f" for="mlDate">Date</label><input class="in" type="date" id="mlDate"></div>
             <div class="grow" style="min-width:120px"><label class="f" for="mlBal">Balance (£)</label><input class="in num" id="mlBal" inputmode="decimal"></div>
             <button class="btn" type="submit">Add</button>
@@ -617,7 +661,7 @@ section.in-l{animation:inl .22s ease-out} section.in-r{animation:inr .22s ease-o
         <div class="divider"></div>
         <div class="small muted" style="margin-bottom:6px">Quick add</div>
         <div class="row wrapf" style="gap:6px" id="renChips"></div>
-        <form id="renForm" autocomplete="off">
+        <form novalidate id="renForm" autocomplete="off">
           <input type="hidden" id="rId">
           <div class="grid2">
             <div><label class="f" for="rName">What</label><input class="in" id="rName" placeholder="e.g. Car insurance"></div>
@@ -637,7 +681,7 @@ section.in-l{animation:inl .22s ease-out} section.in-r{animation:inr .22s ease-o
         <div id="chkBody">
           <div class="bar" style="margin-bottom:6px"><i id="chkBar" style="width:0"></i></div>
           <div id="chkList"></div>
-          <form id="chkForm" class="row" style="margin-top:10px" autocomplete="off">
+          <form novalidate id="chkForm" class="row" style="margin-top:10px" autocomplete="off">
             <input class="in grow" id="chkNew" placeholder="Add your own item" aria-label="New checklist item">
             <button class="btn" type="submit">Add</button>
           </form>
@@ -649,7 +693,7 @@ section.in-l{animation:inl .22s ease-out} section.in-r{animation:inr .22s ease-o
       </div>
     </section>
 
-    <div class="foot">Swipe left or right to change tab · data stored only on this device · <span id="ver">v1.3</span></div>
+    <div class="foot">Swipe left or right to change tab · data stored only on this device · <span id="ver">v1.4</span></div>
   </main>
 
   <nav class="tabbar" aria-label="Sections">
@@ -675,7 +719,9 @@ section.in-l{animation:inl .22s ease-out} section.in-r{animation:inr .22s ease-o
       <div id="layList"></div>
       <button class="btn plain sm" type="button" data-act="lay-reset" style="margin-top:8px">Reset layout</button>
     </div>
-    <form id="setForm" autocomplete="off">
+    <h3>Face ID</h3>
+    <div class="card" id="faceBox"></div>
+    <form novalidate id="setForm" autocomplete="off">
       <h3>You</h3>
       <div class="card">
         <label class="f" for="stName">First name</label><input class="in" id="stName">
@@ -683,6 +729,7 @@ section.in-l{animation:inl .22s ease-out} section.in-r{animation:inr .22s ease-o
           <div><label class="f" for="stSleep">Sleep target (hrs)</label><input class="in num" id="stSleep" type="number" min="4" max="12" step="0.25" inputmode="decimal"></div>
           <div><label class="f" for="stGym">Gym target / week</label><input class="in num" id="stGym" type="number" min="1" max="7" step="1" inputmode="numeric"></div>
         </div>
+        <label class="f" for="stPrac">Practice target (minutes / week)</label><input class="in num" id="stPrac" type="number" min="0" max="1200" step="15" inputmode="numeric">
       </div>
       <h3>Weather location</h3>
       <div class="card">
@@ -708,7 +755,7 @@ section.in-l{animation:inl .22s ease-out} section.in-r{animation:inr .22s ease-o
       </div>
     </form>
     <h3>Passcode</h3>
-    <form class="card" id="pwForm" autocomplete="off">
+    <form novalidate class="card" id="pwForm" autocomplete="off">
       <label class="f" for="pwOld">Current passcode</label><input class="in" type="password" id="pwOld" autocomplete="current-password">
       <label class="f" for="pwNew">New passcode</label><input class="in" type="password" id="pwNew" autocomplete="new-password">
       <label class="f" for="pwNew2">Confirm new passcode</label><input class="in" type="password" id="pwNew2" autocomplete="new-password">
@@ -741,7 +788,7 @@ section.in-l{animation:inl .22s ease-out} section.in-r{animation:inr .22s ease-o
 <script>
 (() => {
 'use strict';
-const VERSION = '1.3';
+const VERSION = '1.4';
 
 /* ---------------- helpers ---------------- */
 const $ = (s, r = document) => r.querySelector(s);
@@ -773,12 +820,11 @@ const hm2min = s => { const m = /^(\d{1,2}):(\d{2})$/.exec(s || ''); return m ? 
 const min2hm = m => `${pad(Math.floor(((m % 1440) + 1440) % 1440 / 60))}:${pad(((m % 60) + 60) % 60)}`;
 
 /* ---------------- line icons ---------------- */
-const CLOUD = '<path d="M17.5 19H9a7 7 0 1 1 6.7-9h1.8a4.5 4.5 0 1 1 0 9Z"/>';
 const RCLOUD = '<path d="M4 14.9A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 2.5 8.2"/>';
 const IC = {
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
   moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>',
-  cloud: CLOUD,
+  cloud: '<path d="M17.5 19H9a7 7 0 1 1 6.7-9h1.8a4.5 4.5 0 1 1 0 9Z"/>',
   partly: '<path d="M12 2v2M4.9 4.9l1.4 1.4M20 12h2M19.1 4.9l-1.4 1.4"/><path d="M15.9 12.6a4 4 0 0 0-5.9-4.1"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/>',
   nightcloud: '<path d="M13 16a3 3 0 1 1 0 6H7a5 5 0 1 1 4.9-6Z"/><path d="M10.1 9A6 6 0 0 1 16 4a4.2 4.2 0 0 0 6 6 6 6 0 0 1-3 5.2"/>',
   rain: RCLOUD + '<path d="M16 14v6M8 14v6M12 16v6"/>',
@@ -790,7 +836,6 @@ const IC = {
   umbrella: '<path d="M22 12a10 10 0 0 0-20 0Z"/><path d="M12 12v8a2 2 0 0 0 4 0M12 2v1"/>',
   drop: '<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7Z"/>',
   alert: '<path d="m21.7 18-8-14a2 2 0 0 0-3.5 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3Z"/><path d="M12 9v4M12 17h.01"/>',
-  cone: '<path d="M2 21h20M6 21 10 4h4l4 17M7.6 14h8.8M9 9h6"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   home: '<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/>',
   flag: '<path d="M7 3v18"/><path d="M7 4l11 4-11 4"/>',
@@ -814,8 +859,14 @@ const IC = {
   bed: '<path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"/>',
   pencil: '<path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>',
   sliders: '<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M2 14h4M10 8h4M18 16h4"/>',
-  shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>',
-  star: '<path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1Z"/>'
+  star: '<path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1Z"/>',
+  face: '<path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M8.5 9v1.2M15.5 9v1.2M12 9v4.2h-1M9 16.2c1.7 1.2 4.3 1.2 6 0"/>',
+  target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  putter: '<path d="M14 3l-4 15"/><path d="M6 18h7v3H6z"/><circle cx="18" cy="19" r="2"/>',
+  chip: '<path d="M4 20c4-1 7-5 9-11"/><circle cx="16" cy="6" r="2"/><path d="M2 21h20"/>',
+  sand: '<path d="M2 18c3-3 6-3 9-1s6 2 11-1M2 22h20"/><circle cx="15" cy="9" r="2"/><path d="M9 12l2-6"/>',
+  person: '<circle cx="12" cy="6" r="3"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/>',
+  drive: '<path d="M4 20 15 6"/><path d="M15 6c1-2 4-3 5-1s-1 4-3 4l-2-3Z"/><circle cx="7" cy="19" r="1.6"/>'
 };
 const ic = (n, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${IC[n] || ''}</svg>`;
 function fillIcons(root = document) { $$('[data-ic]', root).forEach(el => { el.outerHTML = ic(el.dataset.ic); }); }
@@ -841,7 +892,6 @@ const icsEsc = s => String(s || '').replace(/\\/g, '\\\\').replace(/\n/g, '\\n')
 const icsUtc = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
 const icsDay = d => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}`;
 function icsFold(line) { const out = []; while (line.length > 74) { out.push(line.slice(0, 74)); line = ' ' + line.slice(74); } out.push(line); return out.join('\r\n'); }
-/* ev: {uid, title, start: Date, allDay, mins, desc, loc, alarms: [minutes before start]} */
 function buildIcs(evs) {
   const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Clubhouse//Dashboard//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
   evs.forEach(e => {
@@ -857,7 +907,6 @@ function buildIcs(evs) {
   L.push('END:VCALENDAR');
   return L.map(icsFold).join('\r\n') + '\r\n';
 }
-/* All-day reminder N days before at 09:00 → minutes before midnight start */
 const dayAlarm = days => days * 1440 - 540;
 function downloadIcs(name, evs) {
   if (!evs.length) { toast('Nothing to add'); return; }
@@ -889,7 +938,7 @@ function lineChart(pts, o = {}) {
 }
 
 /* ---------------- state ---------------- */
-const KEY = 'clubhouse.v1', PWKEY = 'clubhouse.pw', UNLOCK = 'clubhouse.unlocked';
+const KEY = 'clubhouse.v1', PWKEY = 'clubhouse.pw', FKEY = 'clubhouse.faceid', UNLOCK = 'clubhouse.unlocked';
 const CHECK_DEFAULT = [
   'Confirm what evidence you need — Marriage certificate vs deed poll: going from a double-barrelled name to one half of it may need a deed poll. Check with HM Passport Office first.',
   'Get the documents — Certified copies of your marriage certificate and/or a deed poll (enrolled or unenrolled).',
@@ -916,7 +965,6 @@ const CHECK_DEFAULT = [
   'Online accounts, email signature and LinkedIn'
 ];
 const defaultChecklist = () => CHECK_DEFAULT.map((t, i) => ({id: 'd' + i, text: t, done: false, doneDate: null}));
-/* Theydon Bois GC – men's card. Ratings: England Golf. Yardages/SI: published scorecard. */
 const TB = {
   name: 'Theydon Bois Golf Club',
   par: [4,4,3,5,4,4,4,3,4, 4,4,4,4,4,3,4,4,3],
@@ -929,9 +977,9 @@ const TB_PAR = sum(TB.par), TB_FW = TB.par.filter(p => p > 3).length;
 const CARDS = {wx: 'Conditions (weather)', tube: 'Central line', sleep: 'Sleep', golf: 'Golf', tiles: 'Quick tiles'};
 const DEF_ORDER = ['wx', 'tube', 'sleep', 'golf', 'tiles'];
 const DEFAULTS = {
-  settings: {name: 'Dan', place: 'Debden', lat: 51.6455, lon: 0.0838, walkD: '', walkB: '', tflKey: '', sleepTarget: 7.5, gymTarget: 3, lockMins: 15},
+  settings: {name: 'Dan', place: 'Debden', lat: 51.6455, lon: 0.0838, walkD: '', walkB: '', tflKey: '', sleepTarget: 7.5, gymTarget: 3, pracTarget: 120, lockMins: 15},
   gym: {}, sleep: {}, sleepTimes: {}, mortgage: null, mortgageLog: [], renewals: [], checklist: null,
-  golf: {index: 11.5, indexLog: [], rounds: [], tee: 'Yellow', live: null, tees: {Yellow: {cr: 67.4, slope: 115}, White: {cr: 68.5, slope: 116}}},
+  golf: {index: 11.5, indexLog: [], rounds: [], practice: [], tee: 'Yellow', live: null, tees: {Yellow: {cr: 67.4, slope: 115}, White: {cr: 68.5, slope: 116}}},
   ui: {dir: {debden: 'W', bond: 'E'}, dirV: 2, rvDismiss: '', sleepMode: 'hours', walkAsked: {}, lastBackup: null, backupSnooze: null, firstUse: null,
        layout: {order: DEF_ORDER.slice(), hidden: [], smart: true}},
   cache: {}
@@ -967,6 +1015,7 @@ function hydrate(s) {
   o.golf = Object.assign({}, JSON.parse(JSON.stringify(DEFAULTS.golf)), g);
   o.golf.tees = {Yellow: Object.assign({}, DEFAULTS.golf.tees.Yellow, (g.tees || {}).Yellow || {}), White: Object.assign({}, DEFAULTS.golf.tees.White, (g.tees || {}).White || {})};
   o.golf.rounds = Array.isArray(g.rounds) ? g.rounds : [];
+  o.golf.practice = Array.isArray(g.practice) ? g.practice.filter(p => p && parseYmd(p.date)) : [];
   o.golf.indexLog = Array.isArray(g.indexLog) && g.indexLog.length ? g.indexLog : [{id: uid(), date: ymd(new Date()), index: Number.isFinite(g.index) ? g.index : 11.5}];
   if (!['Yellow', 'White'].includes(o.golf.tee)) o.golf.tee = 'Yellow';
   if (o.golf.live && !(Array.isArray(o.golf.live.holes) && o.golf.live.holes.length === 18)) o.golf.live = null;
@@ -987,6 +1036,74 @@ async function hashPw(pw) {
   return 'fnv' + h.toString(16);
 }
 const hasPw = () => !!localStorage.getItem(PWKEY);
+
+/* ---------------- Face ID (WebAuthn platform passkey) ---------------- */
+const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const faceEnrolled = () => !!localStorage.getItem(FKEY);
+let faceOK = null;
+async function faceAvailable() {
+  if (faceOK != null) return faceOK;
+  try { faceOK = !!(window.PublicKeyCredential && window.isSecureContext && navigator.credentials && await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()); }
+  catch (e) { faceOK = false; }
+  return faceOK;
+}
+async function faceEnroll() {
+  const cred = await navigator.credentials.create({publicKey: {
+    challenge: crypto.getRandomValues(new Uint8Array(32)),
+    rp: {name: 'Clubhouse'},
+    user: {id: crypto.getRandomValues(new Uint8Array(16)), name: 'clubhouse', displayName: `${S.settings.name || 'My'} Clubhouse`},
+    pubKeyCredParams: [{type: 'public-key', alg: -7}, {type: 'public-key', alg: -257}],
+    authenticatorSelection: {authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'preferred'},
+    timeout: 60000, attestation: 'none'
+  }});
+  if (!cred) throw new Error('No credential returned');
+  localStorage.setItem(FKEY, b64(cred.rawId));
+}
+async function faceVerify() {
+  const id = localStorage.getItem(FKEY); if (!id) throw new Error('Not set up');
+  const a = await navigator.credentials.get({publicKey: {
+    challenge: crypto.getRandomValues(new Uint8Array(32)),
+    allowCredentials: [{type: 'public-key', id: unb64(id), transports: ['internal', 'hybrid']}],
+    userVerification: 'required', timeout: 60000
+  }});
+  if (!a || !a.response || !(a.response.authenticatorData && a.response.authenticatorData.byteLength >= 37)) throw new Error('Verification failed');
+  const flags = new Uint8Array(a.response.authenticatorData)[32];
+  if (!(flags & 0x04)) throw new Error('Face ID was not confirmed'); // UV flag must be set
+  return true;
+}
+let faceBusy = false;
+async function faceUnlock(auto) {
+  if (faceBusy) return; faceBusy = true;
+  try { await faceVerify(); sessionStorage.setItem(UNLOCK, '1'); openApp(); }
+  catch (e) {
+    if (!auto) $('#lockErr').textContent = e && e.name === 'NotAllowedError' ? 'Face ID cancelled. Try again or use your passcode.' : 'Face ID didn’t work. Use your passcode.';
+  } finally { faceBusy = false; }
+}
+$('#faceBtn').addEventListener('click', () => faceUnlock(false));
+async function renderFaceBox() {
+  const el = $('#faceBox'), ok = await faceAvailable(), on = faceEnrolled();
+  if (!ok) { el.innerHTML = `<div class="small muted">Face ID unlock needs the dashboard opened over https (your GitHub Pages address) on an iPhone with Face ID and passkeys turned on (Settings → Face ID &amp; Passcode, and iCloud Keychain).</div>`; return; }
+  el.innerHTML = on
+    ? `<div class="row between"><div class="inline-ic">${ic('face')}<b>Face ID unlock is on</b></div><span class="pill good">On</span></div>
+       <div class="small muted" style="margin-top:6px">Your passcode still works as a backup.</div>
+       <div class="row" style="margin-top:10px"><button class="btn plain grow" type="button" data-face="test">Test Face ID</button><button class="btn danger" type="button" data-face="off">Turn off</button></div>`
+    : `<div class="small">Unlock with a glance instead of typing your passcode. iOS will ask to save a passkey for this site. That's what links it to Face ID.</div>
+       <button class="btn grow" type="button" data-face="on" style="width:100%;margin-top:10px">${ic('face')}Set up Face ID</button>`;
+}
+$('#faceBox').addEventListener('click', async e => {
+  const b = e.target.closest('[data-face]'); if (!b) return;
+  if (b.dataset.face === 'on') {
+    try { await faceEnroll(); celebrate('Face ID is on', 'Use it next time you unlock'); }
+    catch (x) { toast(x && x.name === 'NotAllowedError' ? 'Set-up cancelled' : 'Couldn’t set up Face ID on this device'); }
+  } else if (b.dataset.face === 'test') {
+    try { await faceVerify(); toast('Face ID works'); } catch (x) { toast('Face ID check failed'); }
+  } else if (b.dataset.face === 'off') {
+    localStorage.removeItem(FKEY); toast('Face ID unlock turned off. You can also delete the passkey in Settings → Passwords');
+  }
+  renderFaceBox();
+});
+
 function showLock() {
   $('#app').hidden = true; $('#settings').hidden = true; $('#lock').hidden = false;
   const setup = !hasPw();
@@ -996,7 +1113,14 @@ function showLock() {
   $('#lockBtn').textContent = setup ? 'Create passcode' : 'Unlock';
   $('#pw1').setAttribute('autocomplete', setup ? 'new-password' : 'current-password');
   $('#pw1').value = ''; $('#pw2').value = ''; $('#lockErr').textContent = '';
-  setTimeout(() => $('#pw1').focus(), 50);
+  $('#faceWrap').hidden = true;
+  if (!setup && faceEnrolled()) {
+    faceAvailable().then(ok => {
+      if (!ok || $('#lock').hidden) return;
+      $('#faceWrap').hidden = false; $('#lockSub').textContent = 'Locked';
+      faceUnlock(true); // try straight away; falls back to the button if iOS needs a tap
+    });
+  } else setTimeout(() => $('#pw1').focus(), 50);
 }
 function lockNow() { sessionStorage.removeItem(UNLOCK); showLock(); }
 $('#lockForm').addEventListener('submit', async e => {
@@ -1013,7 +1137,7 @@ $('#lockForm').addEventListener('submit', async e => {
 });
 $('#forgotBtn').addEventListener('click', () => {
   if (confirm('The passcode can’t be recovered. Reset it and ERASE all dashboard data on this device?\n\n(Tip: restore afterwards from an exported backup.)')) {
-    localStorage.removeItem(PWKEY); localStorage.removeItem(KEY); S = hydrate(null); showLock();
+    localStorage.removeItem(PWKEY); localStorage.removeItem(KEY); localStorage.removeItem(FKEY); S = hydrate(null); showLock();
   }
 });
 let hiddenAt = 0;
@@ -1277,7 +1401,6 @@ function renderTube() {
     ${hint}`;
   $('#tubeAt').textContent = TUBE.at ? `${STATIONS[st].name} · ${fmtTime(new Date(TUBE.at))}` : '';
 }
-/* One-time walk-time prompt (rendered separately so typing isn't wiped by live refresh) */
 let walkShownFor = null;
 function renderWalkPrompt() {
   const el = $('#walkPrompt'), st = curStation(), key = STATIONS[st].walk;
@@ -1308,7 +1431,6 @@ function renderPlanned() {
     <div class="muted" style="margin-top:3px">${esc(p.desc)}${p.reason ? ' — ' + esc(p.reason) : ''}</div></div>`).join('')
     : '<div class="small muted">No planned closures on the Central line.</div>');
 }
-/* Compact commute alert bar (hero) */
 let alertsOpen = false;
 function renderAlerts() {
   const el = $('#alerts'); if (!el) return;
@@ -1340,7 +1462,7 @@ $('#tube').addEventListener('click', e => {
 
 /* ---------------- sleep ---------------- */
 let sleepDraft = null, timeDraft = null;
-const bedNorm = m => m < 12 * 60 ? m + 1440 : m; // after-midnight bedtimes sort after evening ones
+const bedNorm = m => m < 12 * 60 ? m + 1440 : m;
 const durFromTimes = (bed, wake) => { const b = hm2min(bed), w = hm2min(wake); if (b == null || w == null) return null; let d = w - b; if (d <= 0) d += 1440; return d / 60; };
 function lastTimes() { const ks = Object.keys(S.sleepTimes).sort(); const t = ks.length ? S.sleepTimes[ks[ks.length - 1]] : null; return {bed: (t && t.bed) || '23:00', wake: (t && t.wake) || '06:00'}; }
 function sleepRow(n, endDate = new Date()) { const out = []; for (let i = n - 1; i >= 0; i--) { const d = addDays(endDate, -i), k = ymd(d); out.push({d, k, v: S.sleep[k]}); } return out; }
@@ -1350,7 +1472,7 @@ function saveSleep(k, hrs, times) {
   if (times) S.sleepTimes[k] = times; else delete S.sleepTimes[k];
   save();
   const st = onTargetStreak();
-  if (k === ymd(new Date()) && st >= 3 && st % 1 === 0 && (st === 3 || st % 7 === 0)) celebrate(`${st} nights on target`, `${fmtH(S.sleep[k])} last night`);
+  if (k === ymd(new Date()) && st >= 3 && (st === 3 || st % 7 === 0)) celebrate(`${st} nights on target`, `${fmtH(S.sleep[k])} last night`);
   else toast(`Logged ${fmtH(S.sleep[k])}${times ? ` (${times.bed}–${times.wake})` : ''}`);
   renderSleepTrends(); renderReview(); renderInsights(); renderSleepQuick();
 }
@@ -1587,11 +1709,13 @@ function periodData(s, e) {
   const parts = {}; ses.forEach(x => x.parts.forEach(p => parts[p] = (parts[p] || 0) + 1));
   const tgtS = num(S.settings.sleepTarget) || 7.5, sl = keys.map(k => S.sleep[k]).filter(Number.isFinite);
   const rounds = S.golf.rounds.filter(r => r.date >= ymd(s) && r.date <= ymd(e));
+  const prac = S.golf.practice.filter(p => p.date >= ymd(s) && p.date <= ymd(e));
   const total = dayDiff(s, e) + 1;
   return {elapsed: keys.length, total, sessions: work.length, spa: ses.filter(x => x.parts.includes('spa')).length,
     mins: sum(mins), avgRpe: avg(rpe), parts, gymTgt: Math.max(1, Math.round(gymTarget() * total / 7)),
     sleepAvg: avg(sl), sleepN: sl.length, onTgt: sl.filter(v => v >= tgtS).length,
-    rounds: rounds.length, avgScore: avg(rounds.map(r => r.score)), best: rounds.length ? Math.min(...rounds.map(r => r.score)) : NaN};
+    rounds: rounds.length, avgScore: avg(rounds.map(r => r.score)), best: rounds.length ? Math.min(...rounds.map(r => r.score)) : NaN,
+    pracN: prac.length, pracMins: sum(prac.map(p => p.mins || 0))};
 }
 function delta(cur, prev, fmt, higherBetter = true) {
   if (!Number.isFinite(cur) || !Number.isFinite(prev)) return '<span class="dl flat">&nbsp;</span>';
@@ -1606,7 +1730,7 @@ function renderReview() {
   const head = `<div class="row between"><button class="btn plain sm" type="button" data-rvnav="-1" aria-label="Previous ${word}">‹</button>
     <div style="text-align:center"><b>${esc(R.label)}</b><div class="tiny muted">${partial ? `So far · day ${c.elapsed} of ${c.total}` : rvOff === -1 ? `Last ${word}` : 'Complete'}</div></div>
     <button class="btn plain sm" type="button" data-rvnav="1" aria-label="Next ${word}" ${rvOff >= 0 ? 'disabled' : ''}>›</button></div>`;
-  const hasAny = c.sessions + c.spa + c.sleepN + c.rounds > 0;
+  const hasAny = c.sessions + c.spa + c.sleepN + c.rounds + c.pracN > 0;
   if (!hasAny) { el.innerHTML = head + `<div class="small muted" style="margin-top:12px">Nothing logged for this ${word} yet.</div>`; return; }
   const gymPct = Math.round(c.sessions / c.gymTgt * 100);
   const headline = c.sessions >= c.gymTgt ? `${ic('trophy')} Gym target hit: ${c.sessions} of ${c.gymTgt} sessions` : partial ? `${c.sessions} of ${c.gymTgt} sessions so far` : `${c.sessions} of ${c.gymTgt} sessions (${gymPct}%)`;
@@ -1623,6 +1747,7 @@ function renderReview() {
       <div><b class="num">${c.sleepN ? `${c.onTgt}/${c.sleepN}` : '—'}</b><span>Nights on target</span>${delta(c.sleepN ? c.onTgt / c.sleepN * 100 : NaN, p.sleepN ? p.onTgt / p.sleepN * 100 : NaN, v => Math.round(v) + '%')}</div>
       <div><b class="num">${c.rounds ? `${c.rounds} · ${c.best}` : '—'}</b><span>Rounds · best</span>${delta(c.avgScore, p.avgScore, v => v.toFixed(1), false)}</div>
     </div>
+    ${c.pracN || p.pracN ? `<div class="note inline-ic">${ic('target')}<span>Golf practice: <b>${plural(c.pracN, 'session')}</b>${c.pracMins ? ` · <b>${fmtMins(c.pracMins)}</b>` : ''} ${delta(c.pracMins || NaN, p.pracMins || NaN, fmtMins)}</span></div>` : ''}
     ${parts.length ? `<div class="sub-h">What you trained</div><div class="pbars">${parts.map(([k, n]) => `<div class="pr"><span>${esc(PART_NAME[k] || k)}</span><div class="bar"><i style="width:${n / mx * 100}%;${k === 'spa' ? 'background:var(--sand)' : k === 'cardio' ? 'background:var(--rain)' : ''}"></i></div><b class="num">${n}</b></div>`).join('')}</div>` : ''}
     ${missed.length ? `<div class="note warn">Not trained this ${word}: ${esc(missed.join(', '))}${c.parts.full ? ' (full-body sessions may have covered these)' : ''}</div>` : ''}`;
 }
@@ -1639,7 +1764,7 @@ function reviewPrompt() {
 
 /* ---------------- Today: prompts (backup + review) ---------------- */
 function backupDue() {
-  const today = new Date(), hasData = Object.keys(S.sleep).length + Object.keys(S.gym).length + S.golf.rounds.length > 0;
+  const today = new Date(), hasData = Object.keys(S.sleep).length + Object.keys(S.gym).length + S.golf.rounds.length + S.golf.practice.length > 0;
   if (!hasData) return null;
   if (S.ui.backupSnooze && parseYmd(S.ui.backupSnooze) > today) return null;
   const last = S.ui.lastBackup ? parseYmd(S.ui.lastBackup) : null;
@@ -1651,13 +1776,13 @@ function renderPrompts() {
   const el = $('#prompts'); let h = '';
   const bk = backupDue();
   if (bk) h += `<div class="card"><h2>${ic('save')}Back up your Clubhouse</h2>
-    <div class="small">${bk.last ? `Last backup was <b>${plural(bk.since, 'day')} ago</b>.` : '<b>You haven’t backed up yet.</b>'} Everything is stored only on this iPhone, so a backup protects your rounds, sleep and gym history.</div>
+    <div class="small">${bk.last ? `Last backup was <b>${plural(bk.since, 'day')} ago</b>.` : '<b>You haven’t backed up yet.</b>'} Everything is stored only on this iPhone, so a backup protects your rounds, practice, sleep and gym history.</div>
     <div class="row" style="margin-top:12px"><button class="btn grow" type="button" data-act="export">${ic('save')}Back up now</button><button class="btn plain" type="button" data-bk-snooze>In a week</button></div></div>`;
   const rp = reviewPrompt();
   if (rp && S.ui.rvDismiss !== rp.key) {
     const R = periodRange(rp.mode, rp.off), c = periodData(R.s, R.e);
-    if (c.sessions + c.spa + c.sleepN + c.rounds > 0) h += `<div class="card"><h2>${ic('chart')}${esc(rp.title)}<span class="right small">${esc(R.label)}</span></h2>
-      <div class="row wrapf small" style="gap:6px 14px"><span><b>${c.sessions}/${c.gymTgt}</b> sessions</span>${c.mins ? `<span><b>${fmtMins(c.mins)}</b> in the gym</span>` : ''}${c.sleepN ? `<span><b>${fmtH(c.sleepAvg)}</b> avg sleep</span>` : ''}${c.rounds ? `<span><b>${c.rounds}</b> ${c.rounds === 1 ? 'round' : 'rounds'} · best ${c.best}</span>` : ''}</div>
+    if (c.sessions + c.spa + c.sleepN + c.rounds + c.pracN > 0) h += `<div class="card"><h2>${ic('chart')}${esc(rp.title)}<span class="right small">${esc(R.label)}</span></h2>
+      <div class="row wrapf small" style="gap:6px 14px"><span><b>${c.sessions}/${c.gymTgt}</b> sessions</span>${c.mins ? `<span><b>${fmtMins(c.mins)}</b> in the gym</span>` : ''}${c.sleepN ? `<span><b>${fmtH(c.sleepAvg)}</b> avg sleep</span>` : ''}${c.rounds ? `<span><b>${c.rounds}</b> ${c.rounds === 1 ? 'round' : 'rounds'} · best ${c.best}</span>` : ''}${c.pracMins ? `<span><b>${fmtMins(c.pracMins)}</b> practice</span>` : ''}</div>
       <div class="row" style="margin-top:12px"><button class="btn grow" type="button" data-rvopen="${rp.mode}|${rp.off}">See full review</button><button class="btn plain" type="button" data-rvdismiss="${rp.key}">Dismiss</button></div></div>`;
   }
   el.innerHTML = h;
@@ -1717,7 +1842,6 @@ function renderInsights() {
     out.push(Math.abs(df) < 1 / 6 ? {i: 'moon', t: 'You sleep about the same after gym days and rest days.', s: `${fmtH(avg(aG))} vs ${fmtH(avg(aR))}`}
       : {i: 'moon', t: `You sleep <b>${fmtHs(Math.abs(df))} ${df > 0 ? 'more' : 'less'}</b> on nights after a gym session.`, s: `${fmtH(avg(aG))} after gym vs ${fmtH(avg(aR))} after rest days (${aG.length}/${aR.length} nights)`});
   } else pending.push(`Sleep after gym: ${Math.min(aG.length, 3)}/3 gym nights, ${Math.min(aR.length, 3)}/3 rest nights`);
-  // Bedtime sweet spot
   const bt = [];
   for (let i = 0; i < 120; i++) { const k = ymd(addDays(today, -i)), t = S.sleepTimes[k], v = sv(k); if (t && Number.isFinite(v)) bt.push({b: bedNorm(hm2min(t.bed)), v}); }
   if (bt.length >= 6) {
@@ -1763,6 +1887,13 @@ function renderInsights() {
   const gL = [], gN = [];
   S.golf.rounds.forEach(r => { const pv = S.gym[ymd(addDays(parseYmd(r.date), -1))]; (pv && (pv.parts.includes('legs') || pv.parts.includes('full')) ? gL : gN).push(r.score - r.par); });
   if (gL.length >= 2 && gN.length >= 2 && Math.abs(avg(gL) - avg(gN)) >= 1) out.push({i: 'dumbbell', t: `After leg day you score <b>${Math.abs(avg(gL) - avg(gN)).toFixed(1)} shots ${avg(gL) > avg(gN) ? 'worse' : 'better'}</b>.`, s: `${gL.length} rounds the day after legs vs ${gN.length} other rounds`});
+  // Practice in the 7 days before a round vs none
+  const pW = [], pN = [];
+  S.golf.rounds.forEach(r => { const d = parseYmd(r.date), from = ymd(addDays(d, -7)), to = ymd(addDays(d, -1)); const m = sum(S.golf.practice.filter(p => p.date >= from && p.date <= to).map(p => p.mins || 0)); (m >= 30 ? pW : pN).push(diffOf(r)); });
+  if (pW.length >= 2 && pN.length >= 2) {
+    const df = avg(pN) - avg(pW);
+    out.push({i: 'target', t: Math.abs(df) < 0.8 ? 'Practice in the week before doesn’t show in your scores yet.' : `Rounds after a week with 30+ min practice are <b>${Math.abs(df).toFixed(1)} ${df > 0 ? 'better' : 'worse'}</b> (score differential).`, s: `Diff ${avg(pW).toFixed(1)} with practice vs ${avg(pN).toFixed(1)} without (${pW.length}/${pN.length} rounds)`});
+  } else pending.push(`Practice vs score: ${Math.min(pW.length, 2)}/2 rounds after practice, ${Math.min(pN.length, 2)}/2 without`);
   el.innerHTML = (out.length ? out.map(x => `<div class="ins"><span class="ii">${ic(x.i)}</span><div><div>${x.t}</div><div class="is">${esc(x.s)}</div></div></div>`).join('')
     : '<div class="small muted">Insights appear once you’ve logged a couple of weeks of sleep and gym sessions.</div>')
     + (pending.length ? `<details style="margin-top:6px"><summary class="small">Still learning (${pending.length})</summary><div class="small muted">${pending.map(esc).join('<br>')}</div></details>` : '');
@@ -1772,7 +1903,7 @@ function renderInsights() {
 const G = () => S.golf;
 const teeInfo = t => ({par: TB_PAR, cr: num(G().tees[t].cr), slope: num(G().tees[t].slope)});
 const diffOf = r => (113 / r.slope) * (r.score - r.cr);
-const courseHcp = (idx, t) => { const ti = teeInfo(t); return idx * ti.slope / 113 + (ti.cr - ti.par); }; // unrounded
+const courseHcp = (idx, t) => { const ti = teeInfo(t); return idx * ti.slope / 113 + (ti.cr - ti.par); };
 const playingHcp = t => Math.round(courseHcp(G().index, t) * 0.95);
 const shotsOn = (h, si) => h <= 0 ? 0 : Math.floor(h / 18) + (si <= h % 18 ? 1 : 0);
 const WHS_T = {3:[1,-2],4:[1,-1],5:[1,0],6:[2,-1],7:[2,0],8:[2,0],9:[3,0],10:[3,0],11:[3,0],12:[4,0],13:[4,0],14:[4,0],15:[5,0],16:[5,0],17:[6,0],18:[6,0],19:[7,0],20:[8,0]};
@@ -1871,7 +2002,7 @@ function renderLive() {
   const el = $('#live'), L = G().live;
   if (!L) {
     $('#liveLbl').textContent = 'Hole by hole';
-    el.innerHTML = `<div class="small muted">Score as you play: shots, putts and fairways hole by hole, with net score and Stableford points. Each hole is capped at net double bogey for your handicap record.</div>
+    el.innerHTML = `<div class="small muted">Score as you play: shots, putts and fairways hole by hole, with net score and Stableford points. Each hole is capped at net double bogey for your handicap record, and the rounds feed your hole-by-hole stats.</div>
       <div class="seg" role="group" aria-label="Tee" style="margin-top:12px" id="lvTee"><button type="button" data-lvtee="Yellow" aria-pressed="${G().tee === 'Yellow'}">Yellow</button><button type="button" data-lvtee="White" aria-pressed="${G().tee === 'White'}">White</button></div>
       <button class="btn" type="button" data-lv="start" style="width:100%;margin-top:10px">${ic('flag')}Start a round at Theydon Bois</button>`;
     return;
@@ -1929,6 +2060,186 @@ function finishLive() {
   renderGolf(); renderReview(); renderInsights(); renderTiles(); renderGolfMini();
 }
 
+/* ---------- Hole-by-hole stats ---------- */
+let hsN = 0, hsSel = null;
+const DIST_COL = {eagle: '#0f6d3c', birdie: '#1e8e4f', par: '#4f9d74', bogey: '#c8a85a', dbl: '#d24a3c'};
+function hsRounds() {
+  const R = [...G().rounds].filter(r => r.tee !== 'Other' && Array.isArray(r.holes) && r.holes.length === 18 && r.holes.every(h => h && Number.isFinite(h.s)))
+    .sort((a, b) => a.date < b.date ? 1 : -1);
+  return hsN ? R.slice(0, hsN) : R;
+}
+function holeData(R) {
+  return TB.par.map((P, i) => {
+    const H = R.map(r => r.holes[i]), sc = H.map(h => h.s), pu = H.map(h => h.p).filter(v => v != null);
+    const fw = H.map(h => h.f).filter(v => v != null), gh = H.filter(h => h.p != null);
+    const a = avg(sc);
+    return {i, P, si: TB.si[i], n: sc.length, avg: a, vs: a - P, best: Math.min(...sc), putts: pu.length ? avg(pu) : null,
+      fir: P > 3 && fw.length ? fw.filter(Boolean).length / fw.length : null,
+      gir: gh.length ? gh.filter(h => h.s - h.p <= P - 2).length / gh.length : null,
+      dist: {eagle: sc.filter(s => s <= P - 2).length, birdie: sc.filter(s => s === P - 1).length, par: sc.filter(s => s === P).length, bogey: sc.filter(s => s === P + 1).length, dbl: sc.filter(s => s >= P + 2).length}};
+  });
+}
+const PRACTICE_TYPES = [['range', 'Range', 'drive', '#2f7de1'], ['short', 'Short game', 'chip', '#1e8e4f'], ['putting', 'Putting', 'putter', '#8a6bd1'], ['bunker', 'Bunker', 'sand', '#b08d3c'], ['lesson', 'Lesson', 'person', '#d9534f'], ['course', 'On-course', 'flag', '#14563a']];
+const PT = Object.fromEntries(PRACTICE_TYPES.map(([k, n, i, c]) => [k, {n, i, c}]));
+function practiceFocus(D, R) {
+  const all = D.flatMap(d => Array(d.n).fill(0).map((_, j) => R[j].holes[d.i]));
+  const withP = R.filter(r => r.holes.every(h => h.p != null));
+  const puttsPR = withP.length ? avg(withP.map(r => sum(r.holes.map(h => h.p)))) : null;
+  const threePR = withP.length ? avg(withP.map(r => r.holes.filter(h => h.p >= 3).length)) : null;
+  const fwAll = all.filter((h, k) => h.f != null), firPct = fwAll.length >= 10 ? fwAll.filter(h => h.f).length / fwAll.length : null;
+  const gAll = D.flatMap(d => R.map(r => ({h: r.holes[d.i], P: d.P}))).filter(x => x.h.p != null), girPct = gAll.length >= 18 ? gAll.filter(x => x.h.s - x.h.p <= x.P - 2).length / gAll.length : null;
+  const vsBy = P => { const ds = D.filter(d => d.P === P); return ds.length ? avg(ds.map(d => d.vs)) : null; };
+  const p3 = vsBy(3), p4 = vsBy(4);
+  const dblRate = D.length ? sum(D.map(d => d.dist.dbl)) / sum(D.map(d => d.n)) : 0;
+  const issues = [];
+  if (puttsPR != null && (puttsPR > 32 || threePR >= 2)) issues.push({type: 'putting', w: (puttsPR - 31) + threePR, title: 'Putting', why: `${puttsPR.toFixed(1)} putts and ${threePR.toFixed(1)} three-putts per round. Work on lag putting and 3–6 ft.`});
+  if (girPct != null && girPct < 0.35) issues.push({type: 'range', w: (0.35 - girPct) * 12, title: 'Approach play', why: `Hitting ${Math.round(girPct * 100)}% of greens in regulation. Range time on irons and distance control.`});
+  if (firPct != null && firPct < 0.45) issues.push({type: 'range', w: (0.45 - firPct) * 10, title: 'Driving accuracy', why: `Hitting ${Math.round(firPct * 100)}% of fairways. Work on a reliable tee shot, even if it's not driver.`});
+  if (p3 != null && p4 != null && p3 > p4 + 0.3) issues.push({type: 'range', w: (p3 - p4) * 3, title: 'Par 3 tee shots', why: `Par 3s average ${sgn(p3, 2)} vs ${sgn(p4, 2)} on par 4s. Practise your 120–180 yd clubs.`});
+  if (girPct != null && girPct < 0.45 && D.length) issues.push({type: 'short', w: (1 - girPct) * 2.2, title: 'Short game', why: `With greens being missed, up-and-downs save the most shots. Chipping and pitching to 6 ft.`});
+  if (dblRate > 0.18) issues.push({type: 'course', w: dblRate * 12, title: 'Avoiding doubles', why: `${Math.round(dblRate * 100)}% of holes are double bogey or worse. Play to the fat side of greens and take your medicine after bad shots.`});
+  issues.sort((a, b) => b.w - a.w);
+  return {issue: issues[0] || null, puttsPR, threePR, firPct, girPct};
+}
+function renderHoleStats() {
+  const el = $("#holeStats"), R = hsRounds();
+  $$('#hsSeg button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.hs === hsN)));
+  if (!R.length) {
+    $('#hsLbl').textContent = '';
+    el.innerHTML = `<div class="small muted">Play a round with the hole-by-hole scorecard above and you’ll see which holes cost you shots, how you do on par 3s, 4s and 5s, and where to focus your practice. Rounds logged as totals aren’t included.</div>`;
+    return;
+  }
+  $('#hsLbl').textContent = `${plural(R.length, 'round')}`;
+  const D = holeData(R), ph = playingHcp(G().tee);
+  const heat = d => { const x = d.vs - shotsOn(ph, d.si); return x <= -0.25 ? 'h0' : x <= 0.25 ? 'h1' : x <= 0.75 ? 'h2' : 'h3'; };
+  const pct = v => v == null ? '—' : Math.round(v * 100) + '%';
+  const byPar = [3, 4, 5].map(P => { const ds = D.filter(d => d.P === P); return {P, n: ds.length, vs: avg(ds.map(d => d.vs))}; });
+  const front = sum(D.slice(0, 9).map(d => d.avg)), back = sum(D.slice(9).map(d => d.avg)), fPar = sum(TB.par.slice(0, 9)), bPar = sum(TB.par.slice(9));
+  const tot = {eagle: 0, birdie: 0, par: 0, bogey: 0, dbl: 0}; D.forEach(d => Object.keys(tot).forEach(k => tot[k] += d.dist[k]));
+  const tN = sum(Object.values(tot));
+  const lbl = {eagle: 'Eagle+', birdie: 'Birdie', par: 'Par', bogey: 'Bogey', dbl: 'Double+'};
+  const distBar = Object.keys(tot).filter(k => tot[k]).map(k => `<i style="width:${tot[k] / tN * 100}%;background:${DIST_COL[k]}" title="${lbl[k]} ${tot[k]}">${tot[k] / tN >= 0.09 ? Math.round(tot[k] / tN * 100) + '%' : ''}</i>`).join('');
+  const rel = D.map(d => ({...d, x: d.vs - shotsOn(ph, d.si)}));
+  const worst = [...rel].sort((a, b) => b.x - a.x).slice(0, 3), bestH = [...rel].sort((a, b) => a.x - b.x).slice(0, 3);
+  const F = practiceFocus(D, R);
+  const rows = (a, b, label) => {
+    let h = '';
+    for (let i = a; i < b; i++) { const d = D[i];
+      h += `<tr data-hsrow="${i}" style="cursor:pointer"><td><b>${i + 1}</b></td><td>${d.P}</td><td>${d.si}</td><td class="${heat(d)}">${d.avg.toFixed(1)}</td><td>${sgn(d.vs, 1)}</td><td>${d.putts == null ? '—' : d.putts.toFixed(1)}</td><td>${d.P > 3 ? pct(d.fir) : '–'}</td><td>${pct(d.gir)}</td></tr>`; }
+    const sub = D.slice(a, b), sp = sum(TB.par.slice(a, b)), sa = sum(sub.map(d => d.avg)), pu = sub.filter(d => d.putts != null);
+    return h + `<tr class="tot"><td>${label}</td><td>${sp}</td><td></td><td>${sa.toFixed(1)}</td><td>${sgn(sa - sp, 1)}</td><td>${pu.length === sub.length ? sum(pu.map(d => d.putts)).toFixed(1) : '—'}</td><td></td><td></td></tr>`;
+  };
+  const sel = hsSel != null ? D[hsSel] : null;
+  el.innerHTML = `
+    <div class="stats" style="margin-top:0">
+      ${byPar.map(b => `<div><b class="num">${b.n ? sgn(b.vs, 2) : '—'}</b><span>Par ${b.P}s (avg vs par)</span></div>`).join('')}
+      <div><b class="num">${front.toFixed(1)}</b><span>Front 9 (par ${fPar}) ${sgn(front - fPar, 1)}</span></div>
+      <div><b class="num">${back.toFixed(1)}</b><span>Back 9 (par ${bPar}) ${sgn(back - bPar, 1)}</span></div>
+      <div><b class="num">${F.puttsPR == null ? '—' : F.puttsPR.toFixed(1)}</b><span>Putts / round${F.threePR != null ? ` · ${F.threePR.toFixed(1)} 3-putts` : ''}</span></div>
+    </div>
+    <div class="sub-h">Scoring mix</div>
+    <div class="dist" role="img" aria-label="${Object.keys(tot).map(k => `${lbl[k]} ${tN ? Math.round(tot[k] / tN * 100) : 0}%`).join(', ')}">${distBar}</div>
+    <div class="legend">${Object.keys(tot).map(k => `<span><i style="background:${DIST_COL[k]}"></i>${lbl[k]} ${tN ? Math.round(tot[k] / tN * 100) : 0}%</span>`).join('')}</div>
+    <div class="sub-h">Against your handicap (${ph} shots)</div>
+    <div class="hlist">
+      <div><div class="small" style="font-weight:700;color:var(--bad)">Costing you shots</div>${worst.map(d => `<div class="hi"><span>Hole ${d.i + 1} · par ${d.P}</span><b class="num">${sgn(d.x, 1)}</b></div>`).join('')}</div>
+      <div><div class="small" style="font-weight:700;color:var(--good)">Your best holes</div>${bestH.map(d => `<div class="hi"><span>Hole ${d.i + 1} · par ${d.P}</span><b class="num">${sgn(d.x, 1)}</b></div>`).join('')}</div>
+    </div>
+    <div class="tiny muted" style="margin-top:4px">Shots vs net par on each hole (your score minus par minus the shots you get).</div>
+    ${F.issue ? `<div class="focus">${ic('target')}<div class="grow"><b>Suggested practice: ${esc(F.issue.title)}</b><div class="small muted">${esc(F.issue.why)}</div>
+      <button class="btn ghost sm" type="button" data-prfocus="${F.issue.type}|${esc(F.issue.title)}" style="margin-top:8px">Log a ${esc(PT[F.issue.type].n.toLowerCase())} session</button></div></div>` : ''}
+    <div class="sc-wrap"><div class="sc-head"><b>Your card</b><span>Average per hole · tap a hole</span></div>
+      <table class="sc"><thead><tr><th>Hole</th><th>Par</th><th>S.I.</th><th>Avg</th><th>+/−</th><th>Putts</th><th>FIR</th><th>GIR</th></tr></thead>
+      <tbody>${rows(0, 9, 'Out')}${rows(9, 18, 'In')}</tbody></table></div>
+    <div class="legend"><span><i style="background:color-mix(in srgb,#1e8e4f 45%,transparent)"></i>Beating your handicap</span><span><i style="background:color-mix(in srgb,#1e8e4f 18%,transparent)"></i>On your handicap</span><span><i style="background:color-mix(in srgb,#e39a1c 40%,transparent)"></i>Up to ¾ shot over</span><span><i style="background:color-mix(in srgb,#d70015 38%,transparent)"></i>Costing shots</span></div>
+    ${sel ? `<div class="note" aria-live="polite"><b>Hole ${sel.i + 1}</b> · par ${sel.P} · SI ${sel.si} · ${TB.yds[G().tee][sel.i]} yds (${G().tee})<br>
+      Avg <b>${sel.avg.toFixed(2)}</b> (${sgn(sel.vs, 2)}) · best ${sel.best} · you get ${plural(shotsOn(ph, sel.si), 'shot')}<br>
+      ${Object.keys(sel.dist).filter(k => sel.dist[k]).map(k => `${lbl[k]} ${sel.dist[k]}`).join(' · ')}${sel.putts != null ? ` · ${sel.putts.toFixed(1)} putts` : ''}</div>` : ''}`;
+}
+$('#hsSeg').addEventListener('click', e => { const b = e.target.closest('[data-hs]'); if (!b) return; hsN = +b.dataset.hs; renderHoleStats(); });
+$('#holeStats').addEventListener('click', e => {
+  const r = e.target.closest('[data-hsrow]'); if (r) { const i = +r.dataset.hsrow; hsSel = hsSel === i ? null : i; renderHoleStats(); return; }
+  const f = e.target.closest('[data-prfocus]'); if (f) { const [t, title] = f.dataset.prfocus.split('|'); prefillPractice(t, title); }
+});
+
+/* ---------- Practice log ---------- */
+let prDraft = {type: 'range'}, prAll = false;
+const pracTarget = () => clamp(Math.round(num(S.settings.pracTarget) || 0), 0, 1200);
+function pracBetween(a, b) { const A = ymd(a), B = ymd(b); return G().practice.filter(p => p.date >= A && p.date <= B); }
+function weekPracMins(d = new Date()) { const ws = weekStart(d); return sum(pracBetween(ws, addDays(ws, 6)).map(p => p.mins || 0)); }
+function renderPracForm() {
+  $('#prTypes').innerHTML = PRACTICE_TYPES.map(([k, n, i]) => `<button type="button" class="chip" data-prtype="${k}" aria-pressed="${prDraft.type === k}">${ic(i)}${n}</button>`).join('');
+  const m = num($('#prMins').value);
+  $('#prMinChips').innerHTML = [15, 30, 45, 60, 90].map(v => `<button type="button" class="chip num" data-prmin="${v}" aria-pressed="${m === v}">${v} min</button>`).join('');
+}
+function resetPracForm() {
+  $('#pracForm').reset(); $('#prId').value = ''; $('#prDate').value = ymd(new Date()); $('#prDate').max = ymd(new Date());
+  $('#prMins').value = 45; $('#prErr').textContent = ''; $('#prSave').textContent = 'Save practice'; $('#prCancel').hidden = true; $('#pracFormTitle').textContent = 'Log practice';
+  renderPracForm();
+}
+function prefillPractice(type, focus) {
+  setTab('golf'); resetPracForm(); prDraft.type = PT[type] ? type : 'range'; $('#prNotes').value = focus || ''; renderPracForm();
+  setTimeout(() => $('#pracCard').scrollIntoView({behavior: 'smooth', block: 'start'}), 60);
+}
+$('#pracForm').addEventListener('click', e => {
+  const t = e.target.closest('[data-prtype]'), m = e.target.closest('[data-prmin]');
+  if (t) { prDraft.type = t.dataset.prtype; renderPracForm(); }
+  if (m) { $('#prMins').value = m.dataset.prmin; renderPracForm(); }
+});
+$('#prMins').addEventListener('input', renderPracForm);
+$('#pracForm').addEventListener('submit', e => {
+  e.preventDefault(); const er = $('#prErr'), d = parseYmd($('#prDate').value), mins = num($('#prMins').value), balls = optNum($('#prBalls').value), q = optNum($('#prQual').value);
+  if (!d || d > new Date()) return er.textContent = 'Pick a date that isn’t in the future.';
+  if (!(mins >= 5 && mins <= 480)) return er.textContent = 'Minutes should be between 5 and 480.';
+  if (balls != null && !(Number.isInteger(balls) && balls >= 0 && balls <= 2000)) return er.textContent = 'Balls should be a whole number up to 2,000.';
+  er.textContent = '';
+  const id = $('#prId').value, before = weekPracMins(d), tgt = pracTarget();
+  const item = {id: id || uid(), date: ymd(d), type: prDraft.type, mins: Math.round(mins), balls: balls == null ? null : balls, q: q == null ? null : q, notes: $('#prNotes').value.trim().slice(0, 120)};
+  if (id) G().practice = G().practice.map(p => p.id === id ? item : p); else G().practice.push(item);
+  save();
+  const after = weekPracMins(d), thisWeek = ymd(weekStart(d)) === ymd(weekStart(new Date()));
+  if (!id && thisWeek && tgt && before < tgt && after >= tgt) celebrate('Practice target hit', `${fmtMins(after)} this week`);
+  else toast(id ? 'Practice updated' : `${PT[item.type].n} · ${fmtMins(item.mins)} logged`);
+  resetPracForm(); renderPractice(); renderReview(); renderInsights(); renderGolfMini();
+});
+function editPractice(id) {
+  const p = G().practice.find(x => x.id === id); if (!p) return;
+  resetPracForm(); prDraft.type = p.type; $('#prId').value = p.id; $('#prDate').value = p.date; $('#prMins').value = p.mins; $('#prBalls').value = p.balls ?? ''; $('#prQual').value = p.q ?? ''; $('#prNotes').value = p.notes || '';
+  $('#prSave').textContent = 'Save changes'; $('#prCancel').hidden = false; $('#pracFormTitle').textContent = 'Edit practice'; renderPracForm();
+  $('#pracFormTitle').scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+function renderPractice() {
+  const now = new Date(), tgt = pracTarget(), wk = weekPracMins(now), L = [...G().practice].sort((a, b) => a.date < b.date ? 1 : a.date > b.date ? -1 : 0);
+  const m30 = pracBetween(addDays(now, -29), now), month = pracBetween(new Date(now.getFullYear(), now.getMonth(), 1), now);
+  const last = L[0], ago = last ? dayDiff(parseYmd(last.date), now) : null;
+  $('#pracLbl').textContent = last ? (ago === 0 ? 'Last: today' : ago === 1 ? 'Last: yesterday' : `Last: ${ago} days ago`) : '';
+  const byType = {}; m30.forEach(p => byType[p.type] = (byType[p.type] || 0) + (p.mins || 0));
+  const types = Object.entries(byType).sort((a, b) => b[1] - a[1]), mx = types.length ? types[0][1] : 1;
+  const balls = sum(month.map(p => p.balls || 0));
+  $('#pracStats').innerHTML = `
+    ${tgt ? `<div class="row between small"><span><b>${fmtMins(wk)}</b> this week</span><span class="muted">target ${fmtMins(tgt)}</span></div><div class="bar" style="margin-top:6px"><i style="width:${clamp(wk / tgt * 100, 0, 100)}%"></i></div>` : ''}
+    <div class="stats">
+      <div><b class="num">${month.length}</b><span>Sessions this month</span></div>
+      <div><b class="num">${month.length ? fmtMins(sum(month.map(p => p.mins || 0))) : '—'}</b><span>Time this month</span></div>
+      <div><b class="num">${balls || '—'}</b><span>Balls this month</span></div>
+    </div>
+    ${types.length ? `<div class="sub-h">Last 30 days</div><div class="pbars">${types.map(([k, v]) => `<div class="pr"><span class="inline-ic">${ic(PT[k] ? PT[k].i : 'target')}${esc(PT[k] ? PT[k].n : k)}</span><div class="bar"><i style="width:${v / mx * 100}%;background:${PT[k] ? PT[k].c : 'var(--accent)'}"></i></div><b class="num">${fmtMins(v).replace(' min', 'm')}</b></div>`).join('')}</div>` : ''}`;
+  if (!L.length) { $('#pracList').innerHTML = '<div class="small muted">No practice logged yet.</div>'; return; }
+  const show = prAll ? L : L.slice(0, 6), Q = {3: 'Good', 2: 'OK', 1: 'Poor'};
+  $('#pracList').innerHTML = show.map(p => { const t = PT[p.type] || {n: p.type, i: 'target', c: 'var(--accent)'}; return `<div class="pr-it">
+      <span class="pr-badge" style="background:${t.c}">${ic(t.i)}</span>
+      <div class="grow"><div class="row between"><b>${esc(t.n)}</b><b class="num">${fmtMins(p.mins)}</b></div>
+        <div class="small muted">${fmtDate(parseYmd(p.date), {weekday: 'short', day: 'numeric', month: 'short'})}${p.balls ? ` · ${p.balls} balls` : ''}${p.q ? ` · ${Q[p.q]}` : ''}${p.notes ? ' · ' + esc(p.notes) : ''}</div>
+        <div class="row" style="gap:4px;margin-top:4px"><button class="btn plain sm" type="button" data-predit="${p.id}">Edit</button><button class="btn danger sm" type="button" data-prdel="${p.id}">Delete</button></div></div></div>`; }).join('')
+    + (L.length > 6 ? `<button class="btn plain sm" type="button" data-prall style="width:100%;margin-top:8px">${prAll ? 'Show fewer' : `Show all ${L.length}`}</button>` : '');
+}
+$('#pracList').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.predit) editPractice(b.dataset.predit);
+  else if (b.dataset.prdel) { const p = G().practice.find(x => x.id === b.dataset.prdel); if (p && confirm(`Delete this ${PT[p.type] ? PT[p.type].n.toLowerCase() : ''} session?`)) { G().practice = G().practice.filter(x => x.id !== p.id); save(); renderPractice(); renderReview(); renderInsights(); renderGolfMini(); } }
+  else if (b.hasAttribute('data-prall')) { prAll = !prAll; renderPractice(); }
+});
+
 /* Today: golf mini card */
 function renderGolfMini() {
   const el = $('#golfMini'); if (!el) return;
@@ -1938,12 +2249,13 @@ function renderGolfMini() {
   const tee = best ? (() => { const [lbl, cls] = teeRating(best.pen); return `<div class="row between"><div><div class="small muted">Best tee time this weekend</div><div class="tt num" style="font-size:22px;font-weight:700">${best.d.toLocaleDateString('en-GB', {weekday: 'short'})} ${pad(best.st)}:00</div>
       <div class="small muted">${best.tMin}–${best.tMax}° · ${ic('wind')} ${best.wind} mph · ${best.mm >= 0.2 ? best.rainP + '% rain' : 'dry'}</div></div><div style="text-align:right"><span class="pill ${cls}">${lbl}</span><div style="margin-top:6px"><button class="btn ghost sm" type="button" data-teecal="${ymd(best.d)}|${best.st}">${ic('calplus')}Add</button></div></div></div>`; })()
     : '<div class="small muted">Weekend forecast loading…</div>';
-  const last = [...g.rounds].sort((a, b) => a.date < b.date ? 1 : -1)[0];
-  el.innerHTML = tee + `<div class="row" style="margin-top:12px"><button class="btn grow" type="button" data-golf-go="start">${ic('flag')}Start a round</button><button class="btn plain" type="button" data-golf-go="tab">Golf tab</button></div>
-    ${last ? `<div class="tiny muted" style="margin-top:8px">Last round: ${last.score} on ${fmtDate(parseYmd(last.date), {day: 'numeric', month: 'short'})}${last.pts != null ? ` · ${last.pts} pts` : ''}</div>` : ''}`;
+  const last = [...g.rounds].sort((a, b) => a.date < b.date ? 1 : -1)[0], wk = weekPracMins(), tgt = pracTarget();
+  el.innerHTML = tee + `<div class="row" style="margin-top:12px"><button class="btn grow" type="button" data-golf-go="start">${ic('flag')}Start a round</button><button class="btn plain" type="button" data-golf-go="practice">${ic('target')}Practice</button></div>
+    <div class="tiny muted" style="margin-top:8px">${tgt ? `Practice this week: ${fmtMins(wk)} of ${fmtMins(tgt)}` : `Practice this week: ${fmtMins(wk)}`}${last ? ` · Last round: ${last.score} on ${fmtDate(parseYmd(last.date), {day: 'numeric', month: 'short'})}${last.pts != null ? ` (${last.pts} pts)` : ''}` : ''}</div>`;
 }
 $('#golfMini').addEventListener('click', e => {
   const b = e.target.closest('[data-golf-go]'); if (!b) return;
+  if (b.dataset.golfGo === 'practice') { prefillPractice(prDraft.type, ''); return; }
   if (b.dataset.golfGo === 'start' && !G().live) { startLive(); toast('Round started, good luck!'); }
   setTab('golf', 1); renderLive(); renderGolfMini();
   if (b.dataset.golfGo !== 'tab') setTimeout(() => $('#liveCard').scrollIntoView({behavior: 'smooth', block: 'start'}), 60);
@@ -2075,7 +2387,7 @@ $('#crForm').addEventListener('submit', e => {
   er.textContent = ''; G().tees.Yellow = {cr: v[0], slope: Math.round(v[1])}; G().tees.White = {cr: v[2], slope: Math.round(v[3])};
   save(); $('#crEdit').open = false; toast('Ratings saved'); renderGolf();
 });
-function renderGolf() { renderHcp(); renderLive(); renderTee(); renderRoundStats(); renderRounds(); renderScorecard(); }
+function renderGolf() { renderHcp(); renderLive(); renderTee(); renderHoleStats(); renderPractice(); renderRoundStats(); renderRounds(); renderScorecard(); }
 
 /* ---------------- arsenal ---------------- */
 const ARS_ID = '359', LEAGUES = {'eng.1': 'Premier League', 'uefa.champions': 'Champions League', 'eng.fa': 'FA Cup', 'eng.league_cup': 'Carabao Cup'};
@@ -2401,10 +2713,10 @@ function renderLastBackup() {
   $('#lastBk').innerHTML = l ? `Last backup: <b>${fmtDate(l)}</b> (${dayDiff(l, new Date()) === 0 ? 'today' : plural(dayDiff(l, new Date()), 'day') + ' ago'})` : '<b style="color:var(--warn)">Not backed up yet</b>';
 }
 function openSettings(focusLayout) {
-  const s = S.settings; $('#stName').value = s.name; $('#stSleep').value = s.sleepTarget; $('#stGym').value = s.gymTarget; $('#stPlace').value = s.place;
+  const s = S.settings; $('#stName').value = s.name; $('#stSleep').value = s.sleepTarget; $('#stGym').value = s.gymTarget; $('#stPrac').value = s.pracTarget; $('#stPlace').value = s.place;
   $('#stLat').value = s.lat; $('#stLon').value = s.lon; $('#stWalkD').value = s.walkD; $('#stWalkB').value = s.walkB; $('#stKey').value = s.tflKey; $('#stLock').value = s.lockMins;
   ['#setErr', '#pwErr', '#impErr'].forEach(x => $(x).textContent = '');
-  renderLayoutEditor(); renderLastBackup();
+  renderLayoutEditor(); renderLastBackup(); renderFaceBox();
   $('#settings').hidden = false; document.body.style.overflow = 'hidden';
   $('.sheet').scrollTop = 0;
   if (focusLayout) setTimeout(() => $('#layoutH').scrollIntoView({block: 'start'}), 30);
@@ -2413,15 +2725,16 @@ function closeSettings() { $('#settings').hidden = true; document.body.style.ove
 $('#settings').addEventListener('click', e => { if (e.target.id === 'settings') closeSettings(); });
 $('#setForm').addEventListener('submit', e => {
   e.preventDefault(); const er = $('#setErr');
-  const lat = num($('#stLat').value), lon = num($('#stLon').value), sl = num($('#stSleep').value), gy = num($('#stGym').value), lk = num($('#stLock').value);
+  const lat = num($('#stLat').value), lon = num($('#stLon').value), sl = num($('#stSleep').value), gy = num($('#stGym').value), lk = num($('#stLock').value), pr = num($('#stPrac').value);
   const wd = $('#stWalkD').value === '' ? '' : num($('#stWalkD').value), wb = $('#stWalkB').value === '' ? '' : num($('#stWalkB').value);
   if (!(lat >= 49 && lat <= 61 && lon >= -9 && lon <= 3)) return er.textContent = 'Latitude/longitude look outside the UK.';
   if (!(sl >= 4 && sl <= 12)) return er.textContent = 'Sleep target should be 4–12 hours.';
   if (!(gy >= 1 && gy <= 7)) return er.textContent = 'Gym target should be 1–7 sessions a week.';
+  if (!(pr >= 0 && pr <= 1200)) return er.textContent = 'Practice target should be 0–1200 minutes a week (0 turns it off).';
   if (!(lk >= 1 && lk <= 1440)) return er.textContent = 'Auto-lock should be 1–1440 minutes.';
   if ((wd !== '' && !(wd >= 0 && wd <= 60)) || (wb !== '' && !(wb >= 0 && wb <= 60))) return er.textContent = 'Walk times should be 0–60 minutes.';
   const moved = lat !== num(S.settings.lat) || lon !== num(S.settings.lon);
-  Object.assign(S.settings, {name: $('#stName').value.trim().slice(0, 30), sleepTarget: sl, gymTarget: Math.round(gy), place: $('#stPlace').value.trim().slice(0, 30), lat, lon, walkD: wd, walkB: wb, tflKey: $('#stKey').value.trim(), lockMins: Math.round(lk)});
+  Object.assign(S.settings, {name: $('#stName').value.trim().slice(0, 30), sleepTarget: sl, gymTarget: Math.round(gy), pracTarget: Math.round(pr), place: $('#stPlace').value.trim().slice(0, 30), lat, lon, walkD: wd, walkB: wb, tflKey: $('#stKey').value.trim(), lockMins: Math.round(lk)});
   er.textContent = ''; save(); walkShownFor = null; toast('Settings saved'); closeSettings(); renderAll(); if (moved) loadWeather(true); loadTube();
 });
 $('#pwForm').addEventListener('submit', async e => {
@@ -2456,6 +2769,7 @@ document.addEventListener('click', async e => {
   else if (a === 'ars-refresh') loadArsenal(true);
   else if (a === 'ren-cancel') resetRenForm();
   else if (a === 'rd-cancel') resetRoundForm();
+  else if (a === 'pr-cancel') resetPracForm();
   else if (a === 'chk-edit') { chkEdit = !chkEdit; renderChecklist(); }
   else if (a === 'chk-show') { chkShow = !chkShow; renderChecklist(); }
   else if (a === 'chk-reset') { if (confirm('Restore the default checklist? Your ticks and custom items will be cleared.')) { S.checklist = defaultChecklist(); save(); renderChecklist(); renderTiles(); } }
@@ -2482,7 +2796,7 @@ function openApp() {
   $('#lock').hidden = true; $('#app').hidden = false;
   $('#sDate').value = ymd(new Date()); $('#sDate').max = ymd(new Date());
   $('#ixDate').value = ymd(new Date()); $('#ixDate').max = ymd(new Date());
-  resetRoundForm(); $('#rdDate').max = ymd(new Date());
+  resetRoundForm(); $('#rdDate').max = ymd(new Date()); resetPracForm();
   setTab(tab); renderAll(); refreshLive(true);
   if (!loopStarted) {
     loopStarted = true;
