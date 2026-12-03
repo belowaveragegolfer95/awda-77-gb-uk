@@ -1,5 +1,5 @@
 {
- "bankRate": 4.0,
+ "bankRate": 4,
  "since": "2026-11-05",
  "changes": [
   [
@@ -87,8 +87,8 @@
    4
   ]
  ],
- "fetchedAt": "2026-12-03T14:00:00Z",
- "source": "Starter snapshot (replaced by the GitHub Action on its first run)",
+ "fetchedAt": "2026-12-03T15:15:30.173Z",
+ "source": "Bank of England database, series IUDBEDR",
  "forecasts": {
   "asOf": "2026-12-03",
   "_howTo": "To refresh the forecast table: edit the rows, then set asOf to today's date (YYYY-MM-DD). The dashboard uses this block when its asOf is newer than the built-in one. Values are Bank Rate %; use [low, high] for a range; null where a source gives no view.",
@@ -126,7 +126,7 @@
     "dec26": 4.25,
     "end27": [
      4.75,
-     5.0
+     5
     ]
    },
    {
@@ -138,16 +138,16 @@
    {
     "src": "Goldman Sachs",
     "note": "Nov 2026: hold in Dec, rise in Feb, quarterly cuts from Q4 2027 to 3.25%",
-    "dec26": 4.0,
+    "dec26": 4,
     "q127": 4.25,
-    "end27": 4.0,
+    "end27": 4,
     "long": 3.25
    },
    {
     "src": "Trading Economics",
     "note": "Models and analyst expectations, Dec 2026",
-    "dec26": 4.0,
-    "end27": 4.0,
+    "dec26": 4,
+    "end27": 4,
     "long": 3.5
    }
   ],
