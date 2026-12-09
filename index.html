@@ -437,28 +437,6 @@ section.in-l{animation:inl .22s ease-out} section.in-r{animation:inr .22s ease-o
 </head>
 <body>
 
-<!-- ============ LOCK SCREEN ============ -->
-<div id="lock" class="lock" hidden>
-  <form novalidate class="box" id="lockForm" autocomplete="off">
-    <img src="apple-touch-icon.png" alt="">
-    <h1 id="lockTitle">Clubhouse</h1>
-    <div id="lockSub" style="opacity:.85">Enter your passcode</div>
-    <div id="faceWrap" hidden>
-      <button class="btn face" type="button" id="faceBtn"><span data-ic="face"></span>Unlock with Face ID</button>
-      <div class="or">or use your passcode</div>
-    </div>
-    <label class="f" for="pw1" style="color:rgba(255,255,255,.7);text-align:left">Passcode</label>
-    <input id="pw1" class="in" type="password" autocomplete="current-password" placeholder="Passcode">
-    <div id="pw2wrap" hidden>
-      <label class="f" for="pw2" style="color:rgba(255,255,255,.7);text-align:left">Confirm passcode</label>
-      <input id="pw2" class="in" type="password" autocomplete="new-password" placeholder="Confirm passcode">
-    </div>
-    <div class="err" id="lockErr" aria-live="polite"></div>
-    <button class="btn" type="submit" id="lockBtn">Unlock</button>
-    <button class="link" type="button" id="forgotBtn">Forgotten passcode?</button>
-  </form>
-</div>
-
 <!-- ============ APP ============ -->
 <div id="app" hidden>
   <header class="hero">
@@ -466,7 +444,6 @@ section.in-l{animation:inl .22s ease-out} section.in-r{animation:inr .22s ease-o
       <div class="row between">
         <div class="date" id="heroDate"></div>
         <div class="row" style="gap:8px">
-          <button class="iconbtn" type="button" data-act="lock" aria-label="Lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
           <button class="iconbtn" type="button" data-act="settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
         </div>
       </div>
@@ -861,7 +838,7 @@ section.in-l{animation:inl .22s ease-out} section.in-r{animation:inr .22s ease-o
       </div>
     </section>
 
-    <div class="foot">Swipe left or right to change tab · data stored only on this device · <span id="ver">v1.5</span></div>
+    <div class="foot">Swipe left or right to change tab · data stored only on this device · <span id="ver">v1.8</span></div>
   </main>
 
   <nav class="tabbar" aria-label="Sections">
@@ -887,8 +864,6 @@ section.in-l{animation:inl .22s ease-out} section.in-r{animation:inr .22s ease-o
       <div id="layList"></div>
       <button class="btn plain sm" type="button" data-act="lay-reset" style="margin-top:8px">Reset layout</button>
     </div>
-    <h3>Face ID</h3>
-    <div class="card" id="faceBox"></div>
     <form novalidate id="setForm" autocomplete="off">
       <h3>You</h3>
       <div class="card">
@@ -924,20 +899,10 @@ section.in-l{animation:inl .22s ease-out} section.in-r{animation:inr .22s ease-o
         <label class="row small" style="margin-top:10px;gap:8px"><input type="checkbox" id="stNoMway"> Ignore motorway services</label>
         <div class="tiny muted" style="margin-top:6px">Prices come from the data file your GitHub Action builds every few hours (stations within 15 miles of Debden).</div>
       </div>
-      <h3>Security</h3>
       <div class="card">
-        <label class="f" for="stLock">Auto-lock after (minutes in background)</label><input class="in num" id="stLock" type="number" min="1" max="1440" inputmode="numeric">
         <div class="err" id="setErr" aria-live="polite"></div>
         <button class="btn" type="submit" style="width:100%;margin-top:12px">Save settings</button>
       </div>
-    </form>
-    <h3>Passcode</h3>
-    <form novalidate class="card" id="pwForm" autocomplete="off">
-      <label class="f" for="pwOld">Current passcode</label><input class="in" type="password" id="pwOld" autocomplete="current-password">
-      <label class="f" for="pwNew">New passcode</label><input class="in" type="password" id="pwNew" autocomplete="new-password">
-      <label class="f" for="pwNew2">Confirm new passcode</label><input class="in" type="password" id="pwNew2" autocomplete="new-password">
-      <div class="err" id="pwErr" aria-live="polite"></div>
-      <button class="btn ghost" type="submit" style="width:100%;margin-top:12px">Change passcode</button>
     </form>
     <h3>Backup</h3>
     <div class="card">
@@ -965,7 +930,7 @@ section.in-l{animation:inl .22s ease-out} section.in-r{animation:inr .22s ease-o
 <script>
 (() => {
 'use strict';
-const VERSION = '1.7';
+const VERSION = '1.8';
 
 /* ---------------- helpers ---------------- */
 const $ = (s, r = document) => r.querySelector(s);
@@ -1134,7 +1099,7 @@ function lineChart(pts, o = {}) {
 }
 
 /* ---------------- state ---------------- */
-const KEY = 'clubhouse.v1', PWKEY = 'clubhouse.pw', FKEY = 'clubhouse.faceid', UNLOCK = 'clubhouse.unlocked';
+const KEY = 'clubhouse.v1';
 const CHECK_DEFAULT = [
   'Confirm what evidence you need — Marriage certificate vs deed poll: going from a double-barrelled name to one half of it may need a deed poll. Check with HM Passport Office first.',
   'Get the documents — Certified copies of your marriage certificate and/or a deed poll (enrolled or unenrolled).',
@@ -1229,128 +1194,11 @@ let S;
 try { S = hydrate(JSON.parse(localStorage.getItem(KEY))); } catch (e) { S = hydrate(null); }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('Could not save on this device'); } }
 
-/* ---------------- passcode ---------------- */
-async function hashPw(pw) {
-  const salt = 'clubhouse·v1·';
-  if (window.crypto && crypto.subtle && window.isSecureContext) {
-    const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(salt + pw));
-    return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
-  }
-  let h = 2166136261; for (const ch of salt + pw) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619) >>> 0; }
-  return 'fnv' + h.toString(16);
-}
-const hasPw = () => !!localStorage.getItem(PWKEY);
-
-/* ---------------- Face ID (WebAuthn platform passkey) ---------------- */
-const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
-const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
-const faceEnrolled = () => !!localStorage.getItem(FKEY);
-let faceOK = null;
-async function faceAvailable() {
-  if (faceOK != null) return faceOK;
-  try { faceOK = !!(window.PublicKeyCredential && window.isSecureContext && navigator.credentials && await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()); }
-  catch (e) { faceOK = false; }
-  return faceOK;
-}
-async function faceEnroll() {
-  const cred = await navigator.credentials.create({publicKey: {
-    challenge: crypto.getRandomValues(new Uint8Array(32)),
-    rp: {name: 'Clubhouse'},
-    user: {id: crypto.getRandomValues(new Uint8Array(16)), name: 'clubhouse', displayName: `${S.settings.name || 'My'} Clubhouse`},
-    pubKeyCredParams: [{type: 'public-key', alg: -7}, {type: 'public-key', alg: -257}],
-    authenticatorSelection: {authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'preferred'},
-    timeout: 60000, attestation: 'none'
-  }});
-  if (!cred) throw new Error('No credential returned');
-  localStorage.setItem(FKEY, b64(cred.rawId));
-}
-async function faceVerify() {
-  const id = localStorage.getItem(FKEY); if (!id) throw new Error('Not set up');
-  const a = await navigator.credentials.get({publicKey: {
-    challenge: crypto.getRandomValues(new Uint8Array(32)),
-    allowCredentials: [{type: 'public-key', id: unb64(id), transports: ['internal', 'hybrid']}],
-    userVerification: 'required', timeout: 60000
-  }});
-  if (!a || !a.response || !(a.response.authenticatorData && a.response.authenticatorData.byteLength >= 37)) throw new Error('Verification failed');
-  const flags = new Uint8Array(a.response.authenticatorData)[32];
-  if (!(flags & 0x04)) throw new Error('Face ID was not confirmed');
-  return true;
-}
-let faceBusy = false;
-async function faceUnlock(auto) {
-  if (faceBusy) return; faceBusy = true;
-  try { await faceVerify(); sessionStorage.setItem(UNLOCK, '1'); openApp(); }
-  catch (e) {
-    if (!auto) $('#lockErr').textContent = e && e.name === 'NotAllowedError' ? 'Face ID cancelled. Try again or use your passcode.' : 'Face ID didn’t work. Use your passcode.';
-  } finally { faceBusy = false; }
-}
-$('#faceBtn').addEventListener('click', () => faceUnlock(false));
-async function renderFaceBox() {
-  const el = $('#faceBox'), ok = await faceAvailable(), on = faceEnrolled();
-  if (!ok) { el.innerHTML = `<div class="small muted">Face ID unlock needs the dashboard opened over https (your GitHub Pages address) on an iPhone with Face ID and passkeys turned on (Settings → Face ID &amp; Passcode, and iCloud Keychain).</div>`; return; }
-  el.innerHTML = on
-    ? `<div class="row between"><div class="inline-ic">${ic('face')}<b>Face ID unlock is on</b></div><span class="pill good">On</span></div>
-       <div class="small muted" style="margin-top:6px">Your passcode still works as a backup.</div>
-       <div class="row" style="margin-top:10px"><button class="btn plain grow" type="button" data-face="test">Test Face ID</button><button class="btn danger" type="button" data-face="off">Turn off</button></div>`
-    : `<div class="small">Unlock with a glance instead of typing your passcode. iOS will ask to save a passkey for this site. That's what links it to Face ID.</div>
-       <button class="btn grow" type="button" data-face="on" style="width:100%;margin-top:10px">${ic('face')}Set up Face ID</button>`;
-}
-$('#faceBox').addEventListener('click', async e => {
-  const b = e.target.closest('[data-face]'); if (!b) return;
-  if (b.dataset.face === 'on') {
-    try { await faceEnroll(); celebrate('Face ID is on', 'Use it next time you unlock'); }
-    catch (x) { toast(x && x.name === 'NotAllowedError' ? 'Set-up cancelled' : 'Couldn’t set up Face ID on this device'); }
-  } else if (b.dataset.face === 'test') {
-    try { await faceVerify(); toast('Face ID works'); } catch (x) { toast('Face ID check failed'); }
-  } else if (b.dataset.face === 'off') {
-    localStorage.removeItem(FKEY); toast('Face ID unlock turned off. You can also delete the passkey in Settings → Passwords');
-  }
-  renderFaceBox();
-});
-
-function showLock() {
-  $('#app').hidden = true; $('#settings').hidden = true; $('#lock').hidden = false;
-  const setup = !hasPw();
-  $('#lockTitle').textContent = setup ? 'Welcome to your Clubhouse' : 'Clubhouse';
-  $('#lockSub').textContent = setup ? 'Create a passcode to protect this dashboard' : 'Enter your passcode';
-  $('#pw2wrap').hidden = !setup; $('#forgotBtn').hidden = setup;
-  $('#lockBtn').textContent = setup ? 'Create passcode' : 'Unlock';
-  $('#pw1').setAttribute('autocomplete', setup ? 'new-password' : 'current-password');
-  $('#pw1').value = ''; $('#pw2').value = ''; $('#lockErr').textContent = '';
-  $('#faceWrap').hidden = true;
-  if (!setup && faceEnrolled()) {
-    faceAvailable().then(ok => {
-      if (!ok || $('#lock').hidden) return;
-      $('#faceWrap').hidden = false; $('#lockSub').textContent = 'Locked';
-      faceUnlock(true);
-    });
-  } else setTimeout(() => $('#pw1').focus(), 50);
-}
-function lockNow() { sessionStorage.removeItem(UNLOCK); showLock(); }
-$('#lockForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  const p1 = $('#pw1').value, err = $('#lockErr');
-  if (!hasPw()) {
-    if (p1.length < 4) { err.textContent = 'Use at least 4 characters.'; return; }
-    if (p1 !== $('#pw2').value) { err.textContent = 'Passcodes don’t match.'; return; }
-    localStorage.setItem(PWKEY, await hashPw(p1));
-  } else if (await hashPw(p1) !== localStorage.getItem(PWKEY)) {
-    err.textContent = 'Incorrect passcode.'; $('#pw1').value = ''; return;
-  }
-  sessionStorage.setItem(UNLOCK, '1'); openApp();
-});
-$('#forgotBtn').addEventListener('click', () => {
-  if (confirm('The passcode can’t be recovered. Reset it and ERASE all dashboard data on this device?\n\n(Tip: restore afterwards from an exported backup.)')) {
-    localStorage.removeItem(PWKEY); localStorage.removeItem(KEY); localStorage.removeItem(FKEY); S = hydrate(null); showLock();
-  }
-});
-let hiddenAt = 0;
+/* v1.8: no passcode. Clear any old passcode / Face ID keys left from earlier versions. */
+try { localStorage.removeItem('clubhouse.pw'); localStorage.removeItem('clubhouse.faceid'); sessionStorage.removeItem('clubhouse.unlocked'); } catch (e) { /* ignore */ }
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) { hiddenAt = Date.now(); return; }
-  if (sessionStorage.getItem(UNLOCK) && hiddenAt && Date.now() - hiddenAt > (num(S.settings.lockMins) || 15) * 60000) { lockNow(); return; }
-  if (!$('#app').hidden) { renderAll(); refreshLive(true); }
+  if (!document.hidden && !$('#app').hidden) { renderAll(); refreshLive(true); }
 });
-
 /* ---------------- navigation + swipe ---------------- */
 const TABS = ['today', 'habits', 'golf', 'arsenal', 'life'];
 let tab = sessionStorage.getItem('clubhouse.tab') || 'today';
@@ -3827,9 +3675,9 @@ function renderLastBackup() {
 function openSettings(focusLayout) {
   const s = S.settings; $('#stName').value = s.name; $('#stSleep').value = s.sleepTarget; $('#stGym').value = s.gymTarget; $('#stPrac').value = s.pracTarget; $('#stPlace').value = s.place;
   $('#stFuelR').value = s.fuelRadius; $('#stTank').value = s.tankL; $('#stNoMway').checked = !!s.fuelNoMway;
-  $('#stLat').value = s.lat; $('#stLon').value = s.lon; $('#stWalkD').value = s.walkD; $('#stWalkB').value = s.walkB; $('#stKey').value = s.tflKey; $('#stLock').value = s.lockMins;
-  ['#setErr', '#pwErr', '#impErr'].forEach(x => $(x).textContent = '');
-  renderLayoutEditor(); renderLastBackup(); renderFaceBox();
+  $('#stLat').value = s.lat; $('#stLon').value = s.lon; $('#stWalkD').value = s.walkD; $('#stWalkB').value = s.walkB; $('#stKey').value = s.tflKey;
+  ['#setErr', '#impErr'].forEach(x => $(x).textContent = '');
+  renderLayoutEditor(); renderLastBackup();
   $('#settings').hidden = false; document.body.style.overflow = 'hidden';
   $('.sheet').scrollTop = 0;
   if (focusLayout) setTimeout(() => $('#layoutH').scrollIntoView({block: 'start'}), 30);
@@ -3838,27 +3686,19 @@ function closeSettings() { $('#settings').hidden = true; document.body.style.ove
 $('#settings').addEventListener('click', e => { if (e.target.id === 'settings') closeSettings(); });
 $('#setForm').addEventListener('submit', e => {
   e.preventDefault(); const er = $('#setErr');
-  const lat = num($('#stLat').value), lon = num($('#stLon').value), sl = num($('#stSleep').value), gy = num($('#stGym').value), lk = num($('#stLock').value), pr = num($('#stPrac').value);
+  const lat = num($('#stLat').value), lon = num($('#stLon').value), sl = num($('#stSleep').value), gy = num($('#stGym').value), pr = num($('#stPrac').value);
   const wd = $('#stWalkD').value === '' ? '' : num($('#stWalkD').value), wb = $('#stWalkB').value === '' ? '' : num($('#stWalkB').value);
   if (!(lat >= 49 && lat <= 61 && lon >= -9 && lon <= 3)) return er.textContent = 'Latitude/longitude look outside the UK.';
   if (!(sl >= 4 && sl <= 12)) return er.textContent = 'Sleep target should be 4–12 hours.';
   if (!(gy >= 1 && gy <= 7)) return er.textContent = 'Gym target should be 1–7 sessions a week.';
   if (!(pr >= 0 && pr <= 1200)) return er.textContent = 'Practice target should be 0–1200 minutes a week (0 turns it off).';
-  if (!(lk >= 1 && lk <= 1440)) return er.textContent = 'Auto-lock should be 1–1440 minutes.';
   if ((wd !== '' && !(wd >= 0 && wd <= 60)) || (wb !== '' && !(wb >= 0 && wb <= 60))) return er.textContent = 'Walk times should be 0–60 minutes.';
   const fr = num($('#stFuelR').value), tl = num($('#stTank').value);
   if (!(fr >= 1 && fr <= 15)) return er.textContent = 'Diesel search radius should be 1–15 miles.';
   if (!(tl >= 10 && tl <= 120)) return er.textContent = 'Fill-up size should be 10–120 litres.';
   const moved = lat !== num(S.settings.lat) || lon !== num(S.settings.lon);
-  Object.assign(S.settings, {name: $('#stName').value.trim().slice(0, 30), sleepTarget: sl, gymTarget: Math.round(gy), pracTarget: Math.round(pr), place: $('#stPlace').value.trim().slice(0, 30), lat, lon, walkD: wd, walkB: wb, tflKey: $('#stKey').value.trim(), lockMins: Math.round(lk), fuelRadius: Math.round(fr * 2) / 2, tankL: Math.round(tl), fuelNoMway: $('#stNoMway').checked});
+  Object.assign(S.settings, {name: $('#stName').value.trim().slice(0, 30), sleepTarget: sl, gymTarget: Math.round(gy), pracTarget: Math.round(pr), place: $('#stPlace').value.trim().slice(0, 30), lat, lon, walkD: wd, walkB: wb, tflKey: $('#stKey').value.trim(), fuelRadius: Math.round(fr * 2) / 2, tankL: Math.round(tl), fuelNoMway: $('#stNoMway').checked});
   er.textContent = ''; save(); walkShownFor = null; toast('Settings saved'); closeSettings(); renderAll(); if (moved) { loadWeather(true); loadAir(true); } loadTube();
-});
-$('#pwForm').addEventListener('submit', async e => {
-  e.preventDefault(); const er = $('#pwErr');
-  if (await hashPw($('#pwOld').value) !== localStorage.getItem(PWKEY)) return er.textContent = 'Current passcode is incorrect.';
-  const n1 = $('#pwNew').value; if (n1.length < 4) return er.textContent = 'Use at least 4 characters.';
-  if (n1 !== $('#pwNew2').value) return er.textContent = 'New passcodes don’t match.';
-  localStorage.setItem(PWKEY, await hashPw(n1)); er.textContent = ''; $('#pwForm').reset(); toast('Passcode changed');
 });
 function backupJson() { const o = JSON.parse(JSON.stringify(S)); delete o.cache; return JSON.stringify({app: 'clubhouse', version: VERSION, exported: new Date().toISOString(), data: o}, null, 1); }
 function markBackedUp() { S.ui.lastBackup = ymd(new Date()); S.ui.backupSnooze = null; save(); renderLastBackup(); renderPrompts(); }
@@ -3875,8 +3715,7 @@ $('#importFile').addEventListener('change', async e => {
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-act]'); if (!b) return;
   const a = b.dataset.act;
-  if (a === 'lock') lockNow();
-  else if (a === 'settings') openSettings();
+  if (a === 'settings') openSettings();
   else if (a === 'layout') openSettings(true);
   else if (a === 'settings-close') closeSettings();
   else if (a === 'lay-reset') { S.ui.layout = {order: DEF_ORDER.slice(), hidden: [], smart: true}; save(); renderLayoutEditor(); applyLayout(true); toast('Layout reset'); }
@@ -3912,7 +3751,7 @@ function refreshLive(force) {
 }
 let loopStarted = false;
 function openApp() {
-  $('#lock').hidden = true; $('#app').hidden = false;
+  $('#app').hidden = false;
   $('#sDate').value = ymd(new Date()); $('#sDate').max = ymd(new Date());
   $('#ixDate').value = ymd(new Date()); $('#ixDate').max = ymd(new Date());
   resetRoundForm(); $('#rdDate').max = ymd(new Date()); resetPracForm(); resetDateForm();
@@ -3934,7 +3773,7 @@ function openApp() {
 fillIcons();
 save();
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
-if (hasPw() && sessionStorage.getItem(UNLOCK)) openApp(); else showLock();
+openApp();
 })();
 </script>
 </body>
