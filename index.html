@@ -14,6 +14,7 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <title>Clubhouse</title>
+<script>try{var s=(JSON.parse(localStorage.getItem('clubhouse.v1')||'{}').settings)||{};document.documentElement.dataset.theme=s.theme||'classic';document.documentElement.dataset.mode=s.mode||'auto';}catch(e){}</script>
 <style>
 :root{
   --bg:#f2f2f7;--card:#fff;--card2:#f7f7fa;--text:#1c1c1e;--muted:#6e6e73;--line:rgba(60,60,67,.13);
@@ -21,10 +22,17 @@
   --central:#dc241f;--fill:rgba(118,118,128,.12);--shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.05);--r:20px;
   --rain:#2f7de1;--sun:#e8a317;
   --paper:#fbf7ea;--paper2:#f3edd9;--ink:#2b2a24;--cardline:#cdbf95;
+  --hero1:#247c50;--hero2:#14563a;--hero3:#0c3a27;
   --rnd:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
 }
-@media (prefers-color-scheme:dark){:root{
+html[data-mode="dark"]{
+  --bg:#000;--card:#1c1c1e;--card2:#2c2c2e;--text:#f5f5f7;--muted:#98989f;--line:rgba(84,84,88,.5);
+  --accent:#4cc38a;--fillac:#1f7a4d;--accent-soft:#163323;--sand:#d9c38f;--good:#4cc38a;--warn:#ffb340;--bad:#ff6961;--fill:rgba(118,118,128,.24);--shadow:none;
+  --rain:#5aa0ff;--sun:#ffc24a;
+  --paper:#1e221d;--paper2:#262b24;--ink:#ece6d2;--cardline:#4d5340;
+}
+@media (prefers-color-scheme:dark){html:not([data-mode="light"]){
   --bg:#000;--card:#1c1c1e;--card2:#2c2c2e;--text:#f5f5f7;--muted:#98989f;--line:rgba(84,84,88,.5);
   --accent:#4cc38a;--fillac:#1f7a4d;--accent-soft:#163323;--sand:#d9c38f;--good:#4cc38a;--warn:#ffb340;--bad:#ff6961;--fill:rgba(118,118,128,.24);--shadow:none;
   --rain:#5aa0ff;--sun:#ffc24a;
@@ -48,9 +56,10 @@ input,select,textarea{font-size:16px}
 
 .wx-temp,.big,.hcp-big,.stats b,.tile .v,.tt,.match .sc,.rd .sc,.train .m,.kv b,.lv-strokes,.lv-tot b{font-family:var(--rnd)}
 
-.hero{color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 20px 16px;border-radius:0 0 26px 26px;
+.hero{color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 20px 16px;border-radius:0 0 26px 26px;box-shadow:var(--heroline,none);
   background:repeating-linear-gradient(100deg,rgba(255,255,255,.055) 0 34px,rgba(0,0,0,.035) 34px 68px),
-             linear-gradient(160deg,#247c50 0%,#14563a 55%,#0c3a27 100%)}
+             var(--tint,linear-gradient(transparent,transparent)),
+             linear-gradient(160deg,var(--hero1) 0%,var(--hero2) 55%,var(--hero3) 100%);transition:background .6s}
 .hero .date{font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;opacity:.8}
 .hero h1{margin:0;font-size:25px;font-weight:700;letter-spacing:-.02em}
 .hero .sub{opacity:.85;font-size:13.5px;margin-top:2px}
@@ -231,7 +240,8 @@ table.sc thead th{font-family:var(--serif);font-size:11px;font-weight:700;text-t
 table.sc tbody tr:nth-child(even) td{background:var(--paper2)}
 table.sc tr.tot td{font-weight:700;background:color-mix(in srgb,var(--cardline) 30%,var(--paper))!important;font-family:var(--serif)}
 table.sc .shots{color:#14563a;font-weight:800;letter-spacing:1px}
-@media (prefers-color-scheme:dark){table.sc .shots{color:#7fd6a8}}
+html[data-mode="dark"] table.sc .shots{color:#7fd6a8}
+@media (prefers-color-scheme:dark){html:not([data-mode="light"]) table.sc .shots{color:#7fd6a8}}
 table.sc td.h0{background:color-mix(in srgb,#1e8e4f 30%,transparent)!important;font-weight:700}
 table.sc td.h1{background:color-mix(in srgb,#1e8e4f 12%,transparent)!important;font-weight:700}
 table.sc td.h2{background:color-mix(in srgb,#e39a1c 24%,transparent)!important;font-weight:700}
@@ -261,7 +271,8 @@ table.sc td.h3{background:color-mix(in srgb,#d70015 24%,transparent)!important;f
 .lvgrid button b{font-size:15px;min-height:19px}
 .lvgrid button.cur{background:color-mix(in srgb,#14563a 18%,transparent)}
 .lvgrid button .u{color:#d70015} .lvgrid button .o{color:#14563a}
-@media (prefers-color-scheme:dark){.lvgrid button .o{color:#7fd6a8}}
+html[data-mode="dark"] .lvgrid button .o{color:#7fd6a8}
+@media (prefers-color-scheme:dark){html:not([data-mode="light"]) .lvgrid button .o{color:#7fd6a8}}
 
 .pr-it{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
 .pr-it:first-child{border-top:0}
@@ -342,7 +353,8 @@ table.fc td.note-row{text-align:left;white-space:normal;font-size:11.5px;color:v
 .pol b{display:block;font-size:14px;margin-top:2px}
 .pol span{font-size:11.5px;color:var(--muted)}
 .lvl0{color:var(--good)} .lvl1{color:#8a9a1c} .lvl2{color:var(--warn)} .lvl3{color:var(--bad)} .lvl4{color:#8f3a8f}
-@media (prefers-color-scheme:dark){.lvl1{color:#c6d65b}.lvl4{color:#d58bd5}}
+html[data-mode="dark"] .lvl1{color:#c6d65b}html[data-mode="dark"] .lvl4{color:#d58bd5}
+@media (prefers-color-scheme:dark){html:not([data-mode="light"]) .lvl1{color:#c6d65b}html:not([data-mode="light"]) .lvl4{color:#d58bd5}}
 
 /* To-dos */
 .todo .due{font-size:12px;color:var(--muted)}
@@ -413,19 +425,67 @@ section.in-l{animation:inl .22s ease-out} section.in-r{animation:inr .22s ease-o
 .celebrate span{font-size:14px;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){.skel,.celebrate .flagcloth,.celebrate .ball,section.in-l,section.in-r{animation:none}}
 
-.lock{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;color:#fff;
-  background:repeating-linear-gradient(100deg,rgba(255,255,255,.05) 0 34px,rgba(0,0,0,.035) 34px 68px),linear-gradient(160deg,#247c50,#0c3a27)}
-.lock .box{width:100%;max-width:340px;text-align:center}
-.lock img{width:84px;height:84px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
-.lock h1{font-size:26px;margin:16px 0 4px}
-.lock .in{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.25);color:#fff;text-align:center;margin-top:10px}
-.lock .in::placeholder{color:rgba(255,255,255,.6)}
-.lock .btn{width:100%;margin-top:14px;background:#fff;color:#14563a}
-.lock .btn.face{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);min-height:52px;font-size:17px}
-.lock .btn.face .ic{width:24px;height:24px}
-.lock .or{margin-top:16px;font-size:12px;opacity:.7;text-transform:uppercase;letter-spacing:.08em}
-.lock .err{color:#ffd0cc}
-.lock .link{background:none;border:0;color:rgba(255,255,255,.75);margin-top:18px;font-size:13px;text-decoration:underline;cursor:pointer}
+
+/* ===== v1.9 ===== */
+html{color-scheme:light dark}
+html[data-mode="light"]{color-scheme:light} html[data-mode="dark"]{color-scheme:dark}
+/* Augusta theme: deeper green, gold trim, serif headline */
+html[data-theme="augusta"]{--hero1:#12704a;--hero2:#05452c;--hero3:#022818;--heroline:inset 0 -3px 0 #d4af37;
+  --accent:#0b6b43;--fillac:#0b6b43;--accent-soft:#e1efe5;--sand:#b8962e}
+html[data-theme="augusta"][data-mode="dark"]{--accent:#6fd39f;--fillac:#13714a;--accent-soft:#12301f;--sand:#e3c463}
+@media (prefers-color-scheme:dark){html[data-theme="augusta"]:not([data-mode="light"]){--accent:#6fd39f;--fillac:#13714a;--accent-soft:#12301f;--sand:#e3c463}}
+html[data-theme="augusta"] .hero h1{font-family:var(--serif);font-weight:700;letter-spacing:0}
+html[data-theme="augusta"] .hero .date{color:#f1dc8f;opacity:1}
+html[data-theme="augusta"] .card>h2{color:color-mix(in srgb,var(--sand) 75%,var(--muted))}
+html[data-theme="augusta"] .tabbar button[aria-selected="true"]{color:var(--accent)}
+html[data-theme="augusta"] .dots i.on{background:var(--sand)}
+/* Today at a glance */
+.glance{display:flex;gap:8px;overflow-x:auto;margin:12px -20px 0;padding:0 20px 2px;scrollbar-width:none;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.glance::-webkit-scrollbar{display:none}
+.gl{appearance:none;border:0;flex:0 0 auto;min-width:86px;max-width:156px;text-align:left;padding:8px 11px 9px;border-radius:14px;background:rgba(255,255,255,.15);color:#fff;cursor:pointer;scroll-snap-align:start;display:flex;flex-direction:column;gap:1px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.gl:active{transform:scale(.97)}
+.gl .k{font-size:10.5px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;opacity:.78;display:flex;align-items:center;gap:4px;white-space:nowrap}
+.gl .k .ic{width:12px;height:12px}
+.gl .v{font-family:var(--rnd);font-size:17px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;line-height:1.2}
+.gl .s{font-size:11.5px;opacity:.82;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gl svg.sp{display:block;margin-top:4px;opacity:.9}
+.gl.warn{background:rgba(255,179,64,.3)} .gl.bad{background:rgba(255,105,97,.32)} .gl.ok{background:rgba(255,255,255,.26)}
+/* Collapsible cards */
+.card.cc>h2{cursor:pointer;-webkit-user-select:none;user-select:none}
+.ctog{appearance:none;border:0;background:var(--fill);width:26px;height:26px;border-radius:8px;display:grid;place-items:center;margin-left:auto;cursor:pointer;flex:0 0 26px;padding:0}
+.card>h2 .right+.ctog{margin-left:8px}
+.card>h2 .ctog .ic{width:15px;height:15px;color:var(--muted);transition:transform .22s}
+.card.collapsed>h2 .ctog .ic{transform:rotate(-90deg)}
+.card.collapsed>h2{margin-bottom:8px}
+.card.collapsed>:not(h2):not(.csum){display:none!important}
+.card:not(.collapsed)>.csum{display:none}
+.csum{appearance:none;border:0;background:none;width:100%;padding:0;margin:0;text-align:left;color:var(--text);cursor:pointer;display:flex;align-items:center;gap:10px;min-height:34px}
+.csum .v{font-family:var(--rnd);font-size:22px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.csum .s{font-size:13px;color:var(--muted);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.csum svg.sp{color:var(--accent);flex:0 0 auto}
+.card.cc:not(.collapsed)>:not(h2):not(.csum){animation:fadeUp .25s ease-out}
+/* Smoother loading */
+.fade{animation:fadeUp .3s ease-out}
+@keyframes fadeUp{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.ptr{position:fixed;top:calc(env(safe-area-inset-top) + 10px);left:50%;z-index:45;width:38px;height:38px;border-radius:50%;background:var(--card);color:var(--accent);box-shadow:0 4px 16px rgba(0,0,0,.18);display:grid;place-items:center;opacity:0;transform:translate(-50%,-60px);pointer-events:none}
+.ptr .ic{width:20px;height:20px}
+.ptr.ready{color:#fff;background:var(--fillac)}
+.ptr.settle{transition:transform .25s,opacity .25s}
+.ptr.spin .ic{animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* Arsenal line-up */
+.pitch{margin-top:12px;border-radius:14px;padding:8px 4px;background:repeating-linear-gradient(180deg,#2f8a4c 0 26px,#2a7d45 26px 52px);border:2px solid rgba(255,255,255,.55);position:relative;overflow:hidden}
+.pitch::before{content:"";position:absolute;left:50%;top:-34px;width:68px;height:68px;margin-left:-34px;border:2px solid rgba(255,255,255,.45);border-radius:50%}
+.pitch::after{content:"";position:absolute;left:28%;right:28%;bottom:-2px;height:30px;border:2px solid rgba(255,255,255,.45);border-bottom:0}
+.prow{display:flex;justify-content:space-around;margin:9px 0;position:relative;z-index:1}
+.pl{display:flex;flex-direction:column;align-items:center;flex:1;min-width:0;max-width:22%}
+.pl .sh{width:30px;height:30px;border-radius:50%;background:#db0007;color:#fff;font-weight:800;font-size:12px;display:grid;place-items:center;border:2px solid #fff;font-family:var(--rnd);box-shadow:0 2px 4px rgba(0,0,0,.25)}
+.prow.gk .pl .sh{background:#f2c200;color:#1c1c1e}
+.pl .pn{font-size:11px;font-weight:600;color:#fff;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.lu-list{columns:2;column-gap:14px;font-size:13px;margin-top:6px}
+.lu-list div{break-inside:avoid;padding:2px 0}
+.lu-list b{display:inline-block;width:24px;color:var(--muted);font-family:var(--rnd)}
+@media (prefers-reduced-motion:reduce){.fade,.card.cc:not(.collapsed)>*,.ptr.spin .ic,.gl:active{animation:none!important;transform:none}}
 .modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.4);display:flex;align-items:flex-end;justify-content:center}
 .sheet{background:var(--bg);width:100%;max-width:560px;max-height:92vh;max-height:92dvh;overflow:auto;border-radius:22px 22px 0 0;padding:16px 16px calc(24px + env(safe-area-inset-bottom))}
 .sheet h3{margin:18px 4px 6px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
@@ -451,6 +511,7 @@ section.in-l{animation:inl .22s ease-out} section.in-r{animation:inr .22s ease-o
       <div class="sub" id="heroSub">&nbsp;</div>
       <div id="heroSpecial"></div>
       <div id="alerts" aria-live="polite"></div>
+      <div class="glance noswipe" id="glance" role="list" aria-label="Today at a glance"></div>
       <div style="height:14px"></div>
     </div>
   </header>
@@ -838,7 +899,7 @@ section.in-l{animation:inl .22s ease-out} section.in-r{animation:inr .22s ease-o
       </div>
     </section>
 
-    <div class="foot">Swipe left or right to change tab · data stored only on this device · <span id="ver">v1.8</span></div>
+    <div class="foot">Swipe left or right to change tab · data stored only on this device · <span id="ver">v1.9</span></div>
   </main>
 
   <nav class="tabbar" aria-label="Sections">
@@ -857,9 +918,18 @@ section.in-l{animation:inl .22s ease-out} section.in-r{animation:inr .22s ease-o
 <div class="modal" id="settings" hidden role="dialog" aria-modal="true" aria-labelledby="setTitle">
   <div class="sheet">
     <div class="row between"><b id="setTitle" style="font-size:20px">Settings</b><button class="btn plain sm" type="button" data-act="settings-close">Done</button></div>
+    <h3>Appearance</h3>
+    <div class="card">
+      <div class="small muted" style="margin-bottom:6px">Theme</div>
+      <div class="seg" role="group" aria-label="Theme" id="thSeg"><button type="button" data-theme-set="classic">Clubhouse</button><button type="button" data-theme-set="augusta">Augusta</button></div>
+      <div class="small muted" style="margin:12px 0 6px">Light or dark</div>
+      <div class="seg" role="group" aria-label="Light or dark" id="mdSeg"><button type="button" data-mode-set="auto">Auto</button><button type="button" data-mode-set="light">Light</button><button type="button" data-mode-set="dark">Dark</button></div>
+      <label class="row small" style="margin-top:12px;gap:8px"><input type="checkbox" id="stSky"> Header colour follows the time of day</label>
+    </div>
     <h3 id="layoutH">Today layout</h3>
     <div class="card">
       <label class="row small" style="gap:10px;align-items:flex-start"><input type="checkbox" id="laySmart" style="margin-top:3px"><span><b>Smart order</b><br><span class="muted">Weekdays before 09:00 and 16:00–19:00: Tube first. Weekends and bank holidays: Weather then Golf first. At other times your order below is used.</span></span></label>
+      <div class="tiny muted" style="margin-top:8px">Hidden cards are also left out of the at-a-glance strip. Tap a card’s heading to shrink it to one line.</div>
       <div class="divider"></div>
       <div id="layList"></div>
       <button class="btn plain sm" type="button" data-act="lay-reset" style="margin-top:8px">Reset layout</button>
@@ -930,7 +1000,7 @@ section.in-l{animation:inl .22s ease-out} section.in-r{animation:inr .22s ease-o
 <script>
 (() => {
 'use strict';
-const VERSION = '1.8';
+const VERSION = '1.9';
 
 /* ---------------- helpers ---------------- */
 const $ = (s, r = document) => r.querySelector(s);
@@ -1002,7 +1072,6 @@ const IC = {
   pencil: '<path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>',
   sliders: '<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M2 14h4M10 8h4M18 16h4"/>',
   star: '<path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1Z"/>',
-  face: '<path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M8.5 9v1.2M15.5 9v1.2M12 9v4.2h-1M9 16.2c1.7 1.2 4.3 1.2 6 0"/>',
   target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
   putter: '<path d="M14 3l-4 15"/><path d="M6 18h7v3H6z"/><circle cx="18" cy="19" r="2"/>',
   chip: '<path d="M4 20c4-1 7-5 9-11"/><circle cx="16" cy="6" r="2"/><path d="M2 21h20"/>',
@@ -1138,12 +1207,12 @@ const TB_PAR = sum(TB.par), TB_FW = TB.par.filter(p => p > 3).length;
 const CARDS = {wx: 'Conditions (weather)', tube: 'Central line', sleep: 'Sleep', dates: 'Countdowns', notes: 'To-dos', golf: 'Golf', air: 'Daylight & air', fuel: 'Diesel prices', rates: 'Bank Rate', quiz: 'Daily quiz', tiles: 'Quick tiles'};
 const DEF_ORDER = ['wx', 'tube', 'sleep', 'dates', 'notes', 'golf', 'air', 'fuel', 'rates', 'quiz', 'tiles'];
 const DEFAULTS = {
-  settings: {name: 'Dan', place: 'Debden', lat: 51.6455, lon: 0.0838, walkD: '', walkB: '', tflKey: '', sleepTarget: 7.5, gymTarget: 3, pracTarget: 120, lockMins: 15, bhRegion: 'england-and-wales', fuelRadius: 5, tankL: 50, fuelNoMway: true},
+  settings: {name: 'Dan', place: 'Debden', lat: 51.6455, lon: 0.0838, walkD: '', walkB: '', tflKey: '', sleepTarget: 7.5, gymTarget: 3, pracTarget: 120, bhRegion: 'england-and-wales', theme: 'classic', mode: 'auto', sky: true, fuelRadius: 5, tankL: 50, fuelNoMway: true},
   gym: {}, sleep: {}, sleepTimes: {}, mortgage: null, mortgageLog: [], renewals: [], checklist: null,
   dates: [], todos: [], notesText: '', quiz: {log: {}, bonus: {n: 0, ok: 0}},
   golf: {index: 11.5, indexLog: [], rounds: [], practice: [], tee: 'Yellow', live: null, tees: {Yellow: {cr: 67.4, slope: 115}, White: {cr: 68.5, slope: 116}}},
   ui: {dir: {debden: 'W', bond: 'E'}, dirV: 2, rvDismiss: '', sleepMode: 'hours', walkAsked: {}, lastBackup: null, backupSnooze: null, firstUse: null, celebrated: {},
-       layout: {order: DEF_ORDER.slice(), hidden: [], smart: true}},
+       layout: {order: DEF_ORDER.slice(), hidden: [], smart: true}, collapsed: {fuel: true, rates: true, air: true}},
   cache: {}
 };
 const normSession = v => {
@@ -1158,11 +1227,15 @@ function hydrate(s) {
   if (!s || typeof s !== 'object') { d.checklist = defaultChecklist(); d.golf.indexLog = [{id: uid(), date: ymd(new Date()), index: 11.5}]; d.ui.firstUse = ymd(new Date()); return d; }
   const o = Object.assign(d, s);
   o.settings = Object.assign({}, DEFAULTS.settings, s.settings || {});
+  delete o.settings.lockMins;
+  if (!['classic', 'augusta'].includes(o.settings.theme)) o.settings.theme = 'classic';
+  if (!['auto', 'light', 'dark'].includes(o.settings.mode)) o.settings.mode = 'auto';
   const su = s.ui || {};
   o.ui = Object.assign({}, JSON.parse(JSON.stringify(DEFAULTS.ui)), su);
   o.ui.dir = Object.assign({}, DEFAULTS.ui.dir, su.dir || {});
   if (su.dirV !== 2) { o.ui.dir.debden = 'W'; o.ui.dir.bond = 'E'; o.ui.dirV = 2; }
   o.ui.walkAsked = su.walkAsked || {};
+  o.ui.collapsed = su.collapsed && typeof su.collapsed === 'object' ? su.collapsed : {fuel: true, rates: true, air: true};
   o.ui.celebrated = su.celebrated && typeof su.celebrated === 'object' ? su.celebrated : {};
   if (!o.ui.firstUse) o.ui.firstUse = ymd(new Date());
   const lay = su.layout || {};
@@ -1194,10 +1267,16 @@ let S;
 try { S = hydrate(JSON.parse(localStorage.getItem(KEY))); } catch (e) { S = hydrate(null); }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('Could not save on this device'); } }
 
-/* v1.8: no passcode. Clear any old passcode / Face ID keys left from earlier versions. */
+/* Passcode removed in v1.8: tidy up keys left on older installs. */
 try { localStorage.removeItem('clubhouse.pw'); localStorage.removeItem('clubhouse.faceid'); sessionStorage.removeItem('clubhouse.unlocked'); } catch (e) { /* ignore */ }
+// Coming back to the app: redraw only the time-sensitive bits, and reload only data that's out of date.
+let hiddenAt = 0;
 document.addEventListener('visibilitychange', () => {
-  if (!document.hidden && !$('#app').hidden) { renderAll(); refreshLive(true); }
+  if (document.hidden) { hiddenAt = Date.now(); return; }
+  if ($('#app').hidden) return;
+  if (ymd(new Date()) !== lastDay) { lastDay = ymd(new Date()); sleepDraft = null; timeDraft = null; selDay = lastDay; renderAll(); refreshLive(true); checkDateCelebrate(); return; }
+  renderHero(); renderTube(); applyLayout();
+  if (Date.now() - hiddenAt > 20000) refreshLive(false);
 });
 /* ---------------- navigation + swipe ---------------- */
 const TABS = ['today', 'habits', 'golf', 'arsenal', 'life'];
@@ -1246,7 +1325,7 @@ function renderHero() {
   if (bh) sp.push(`<span class="special">${ic('bank')}${esc(bh.title)}</span>`);
   keyDatesToday().forEach(x => sp.push(`<span class="special">${ic(DATE_KINDS[x.d.kind] ? DATE_KINDS[x.d.kind][1] : 'star')}${esc(x.d.name)}${x.years ? ' · ' + esc(x.years) : ''}</span>`));
   $('#heroSpecial').innerHTML = sp.length ? `<div class="row wrapf" style="gap:6px">${sp.join('')}</div>` : '';
-  renderAlerts();
+  renderAlerts(); renderSky(); queueGlance();
 }
 
 /* ---------------- weather ---------------- */
@@ -1532,19 +1611,7 @@ function renderTube() {
     const rs = [...new Set(TUBE.status.map(x => (x.reason || '').replace(/^CENTRAL LINE:\s*/i, '').trim()).filter(Boolean))];
     if (rs.length) reasons = `<details class="reason"><summary>What’s happening</summary>${rs.map(r => `<p>${esc(r)}</p>`).join('')}</details>`;
   }
-  const merge = st === 'debden' && dir === 'W';
-  let list;
-  if (merge) {
-    list = debdenWest().map(e => ({ms: e.t - Date.now(), expectedArrival: new Date(e.t).toISOString(), destinationName: e.dest, platformName: e.plat, src: e.src})).slice(0, 4);
-  } else {
-    const arr = (TUBE.arr[st] || []).map(a => ({...a, ms: new Date(a.expectedArrival) - Date.now()})).filter(a => a.ms > -45000);
-    const seen = new Set();
-    list = arr.filter(a => { const d = dirOf(a); return d === dir || d === '?'; })
-      .filter(a => !homeOnly || HOME_DEST.test(cleanDest(a)))
-      .sort((a, b) => a.ms - b.ms)
-      .filter(a => { const k = `${a.platformName}|${cleanDest(a)}|${Math.round(a.ms / 40000)}`; if (seen.has(k)) return false; seen.add(k); return true; })
-      .slice(0, 4);
-  }
+  const merge = st === 'debden' && dir === 'W', list = tubeList(st, dir);
   const walk = num(S.settings[STATIONS[st].walk]);
   let hint = '';
   if (list.length && Number.isFinite(walk) && walk > 0) {
@@ -1895,7 +1962,7 @@ function periodData(s, e) {
   return {elapsed: keys.length, total, sessions: work.length, spa: ses.filter(x => x.parts.includes('spa')).length,
     mins: sum(mins), avgRpe: avg(rpe), parts, gymTgt: Math.max(1, Math.round(gymTarget() * total / 7)),
     sleepAvg: avg(sl), sleepN: sl.length, onTgt: sl.filter(v => v >= tgtS).length,
-    rounds: rounds.length, avgScore: avg(rounds.map(r => r.score)), best: rounds.length ? Math.min(...rounds.map(r => r.score)) : NaN,
+    rounds: rounds.length, avgScore: avg(rounds.filter(r => !r.partial).map(r => r.score)), best: rounds.some(r => !r.partial) ? Math.min(...rounds.filter(r => !r.partial).map(r => r.score)) : NaN,
     pracN: prac.length, pracMins: sum(prac.map(p => p.mins || 0)), tdDone, quizN: qz.length, quizOk: qz.filter(x => x.ok).length};
 }
 function delta(cur, prev, fmt, higherBetter = true) {
@@ -1926,7 +1993,7 @@ function renderReview() {
       <div><b class="num">${Number.isFinite(c.avgRpe) ? c.avgRpe.toFixed(1) : '—'}</b><span>Avg exertion</span>${delta(c.avgRpe, p.avgRpe, v => v.toFixed(1))}</div>
       <div><b class="num">${fmtH(c.sleepAvg)}</b><span>Avg sleep</span>${delta(c.sleepAvg, p.sleepAvg, fmtHs)}</div>
       <div><b class="num">${c.sleepN ? `${c.onTgt}/${c.sleepN}` : '—'}</b><span>Nights on target</span>${delta(c.sleepN ? c.onTgt / c.sleepN * 100 : NaN, p.sleepN ? p.onTgt / p.sleepN * 100 : NaN, v => Math.round(v) + '%')}</div>
-      <div><b class="num">${c.rounds ? `${c.rounds} · ${c.best}` : '—'}</b><span>Rounds · best</span>${delta(c.avgScore, p.avgScore, v => v.toFixed(1), false)}</div>
+      <div><b class="num">${c.rounds ? `${c.rounds}${Number.isFinite(c.best) ? ' · ' + c.best : ''}` : '—'}</b><span>Rounds · best</span>${delta(c.avgScore, p.avgScore, v => v.toFixed(1), false)}</div>
     </div>
     ${c.pracN || p.pracN ? `<div class="note inline-ic">${ic('target')}<span>Golf practice: <b>${plural(c.pracN, 'session')}</b>${c.pracMins ? ` · <b>${fmtMins(c.pracMins)}</b>` : ''} ${delta(c.pracMins || NaN, p.pracMins || NaN, fmtMins)}</span></div>` : ''}
     ${c.tdDone ? `<div class="note inline-ic">${ic('check')}<span><b>${plural(c.tdDone, 'to-do')}</b> ticked off</span></div>` : ''}
@@ -1965,7 +2032,7 @@ function renderPrompts() {
   if (rp && S.ui.rvDismiss !== rp.key) {
     const R = periodRange(rp.mode, rp.off), c = periodData(R.s, R.e);
     if (c.sessions + c.spa + c.sleepN + c.rounds + c.pracN > 0) h += `<div class="card"><h2>${ic('chart')}${esc(rp.title)}<span class="right small">${esc(R.label)}</span></h2>
-      <div class="row wrapf small" style="gap:6px 14px"><span><b>${c.sessions}/${c.gymTgt}</b> sessions</span>${c.mins ? `<span><b>${fmtMins(c.mins)}</b> in the gym</span>` : ''}${c.sleepN ? `<span><b>${fmtH(c.sleepAvg)}</b> avg sleep</span>` : ''}${c.rounds ? `<span><b>${c.rounds}</b> ${c.rounds === 1 ? 'round' : 'rounds'} · best ${c.best}</span>` : ''}${c.pracMins ? `<span><b>${fmtMins(c.pracMins)}</b> practice</span>` : ''}</div>
+      <div class="row wrapf small" style="gap:6px 14px"><span><b>${c.sessions}/${c.gymTgt}</b> sessions</span>${c.mins ? `<span><b>${fmtMins(c.mins)}</b> in the gym</span>` : ''}${c.sleepN ? `<span><b>${fmtH(c.sleepAvg)}</b> avg sleep</span>` : ''}${c.rounds ? `<span><b>${c.rounds}</b> ${c.rounds === 1 ? 'round' : 'rounds'}${Number.isFinite(c.best) ? ' · best ' + c.best : ''}</span>` : ''}${c.pracMins ? `<span><b>${fmtMins(c.pracMins)}</b> practice</span>` : ''}</div>
       <div class="row" style="margin-top:12px"><button class="btn grow" type="button" data-rvopen="${rp.mode}|${rp.off}">See full review</button><button class="btn plain" type="button" data-rvdismiss="${rp.key}">Dismiss</button></div></div>`;
   }
   el.innerHTML = h;
@@ -1987,6 +2054,7 @@ function smartOrder(now = new Date()) {
 }
 let layoutKey = '';
 function applyLayout(force) {
+  queueGlance();
   const {order} = smartOrder(), hidden = S.ui.layout.hidden, key = order.join() + '|' + hidden.join();
   if (!force && key === layoutKey) return; layoutKey = key;
   const box = $('#todayCards');
@@ -2062,16 +2130,16 @@ function renderInsights() {
     out.push({i: 'moon', t: `<b>${nights[lo]} night</b> is usually your shortest sleep.`, s: `${fmtH(av[lo])} on average vs ${fmtH(avg(av))} overall`});
   } else if (nS < 14) pending.push(`Sleep by night of the week: ${nS}/14 nights`);
   const gG = [], gS = [];
-  S.golf.rounds.forEach(r => { const z = sv(r.date); if (Number.isFinite(z)) (z >= tgt ? gG : gS).push(r.score - r.par); });
+  fullR().forEach(r => { const z = sv(r.date); if (Number.isFinite(z)) (z >= tgt ? gG : gS).push(r.score - r.par); });
   if (gG.length >= 2 && gS.length >= 2) {
     const df = avg(gS) - avg(gG);
     out.push({i: 'flag', t: Math.abs(df) < 1 ? 'Sleep doesn’t seem to move your golf score much.' : `You score <b>${Math.abs(df).toFixed(1)} shots ${df > 0 ? 'better' : 'worse'}</b> after ${tgt}h+ sleep.`, s: `Avg ${sgn(avg(gG))} vs par after good nights, ${sgn(avg(gS))} after short ones`});
   } else pending.push(`Golf vs sleep: ${Math.min(gG.length, 2)}/2 rounds after good sleep, ${Math.min(gS.length, 2)}/2 after short`);
   const gL = [], gN = [];
-  S.golf.rounds.forEach(r => { const pv = S.gym[ymd(addDays(parseYmd(r.date), -1))]; (pv && (pv.parts.includes('legs') || pv.parts.includes('full')) ? gL : gN).push(r.score - r.par); });
+  fullR().forEach(r => { const pv = S.gym[ymd(addDays(parseYmd(r.date), -1))]; (pv && (pv.parts.includes('legs') || pv.parts.includes('full')) ? gL : gN).push(r.score - r.par); });
   if (gL.length >= 2 && gN.length >= 2 && Math.abs(avg(gL) - avg(gN)) >= 1) out.push({i: 'dumbbell', t: `After leg day you score <b>${Math.abs(avg(gL) - avg(gN)).toFixed(1)} shots ${avg(gL) > avg(gN) ? 'worse' : 'better'}</b>.`, s: `${gL.length} rounds the day after legs vs ${gN.length} other rounds`});
   const pW = [], pN = [];
-  S.golf.rounds.forEach(r => { const d = parseYmd(r.date), from = ymd(addDays(d, -7)), to = ymd(addDays(d, -1)); const m = sum(S.golf.practice.filter(p => p.date >= from && p.date <= to).map(p => p.mins || 0)); (m >= 30 ? pW : pN).push(diffOf(r)); });
+  fullR().forEach(r => { const d = parseYmd(r.date), from = ymd(addDays(d, -7)), to = ymd(addDays(d, -1)); const m = sum(S.golf.practice.filter(p => p.date >= from && p.date <= to).map(p => p.mins || 0)); (m >= 30 ? pW : pN).push(diffOf(r)); });
   if (pW.length >= 2 && pN.length >= 2) {
     const df = avg(pN) - avg(pW);
     out.push({i: 'target', t: Math.abs(df) < 0.8 ? 'Practice in the week before doesn’t show in your scores yet.' : `Rounds after a week with 30+ min practice are <b>${Math.abs(df).toFixed(1)} ${df > 0 ? 'better' : 'worse'}</b> (score differential).`, s: `Diff ${avg(pW).toFixed(1)} with practice vs ${avg(pN).toFixed(1)} without (${pW.length}/${pN.length} rounds)`});
@@ -2085,12 +2153,13 @@ function renderInsights() {
 const G = () => S.golf;
 const teeInfo = t => ({par: TB_PAR, cr: num(G().tees[t].cr), slope: num(G().tees[t].slope)});
 const diffOf = r => (113 / r.slope) * (r.score - r.cr);
+const fullR = () => G().rounds.filter(r => !r.partial);
 const courseHcp = (idx, t) => { const ti = teeInfo(t); return idx * ti.slope / 113 + (ti.cr - ti.par); };
 const playingHcp = t => Math.round(courseHcp(G().index, t) * 0.95);
 const shotsOn = (h, si) => h <= 0 ? 0 : Math.floor(h / 18) + (si <= h % 18 ? 1 : 0);
 const WHS_T = {3:[1,-2],4:[1,-1],5:[1,0],6:[2,-1],7:[2,0],8:[2,0],9:[3,0],10:[3,0],11:[3,0],12:[4,0],13:[4,0],14:[4,0],15:[5,0],16:[5,0],17:[6,0],18:[6,0],19:[7,0],20:[8,0]};
 function estIndex() {
-  const last = [...G().rounds].sort((a, b) => a.date < b.date ? 1 : -1).slice(0, 20).map(diffOf).filter(Number.isFinite);
+  const last = fullR().sort((a, b) => a.date < b.date ? 1 : -1).slice(0, 20).map(diffOf).filter(Number.isFinite);
   if (last.length < 3) return null;
   const [k, adj] = WHS_T[last.length], lows = [...last].sort((a, b) => a - b).slice(0, k);
   return {v: Math.min(54, Math.round((avg(lows) + adj) * 10) / 10), n: last.length, k};
@@ -2214,7 +2283,9 @@ function renderLive() {
       <div><b class="num">${c.pts}</b><span>Stableford</span></div>
       <div><b class="num">${c.puttsN ? c.putts : '–'}</b><span>Putts</span></div>
     </div>
-    <div class="row" style="margin-top:12px"><button class="btn grow" type="button" data-lv="finish" ${done ? '' : 'disabled'}>${ic('check')}${done ? 'Finish & save round' : `Finish after hole 18 (${18 - c.thru} to go)`}</button><button class="btn danger" type="button" data-lv="discard">Discard</button></div>`;
+    <div class="row" style="margin-top:12px">${done ? `<button class="btn grow" type="button" data-lv="finish">${ic('check')}Finish &amp; save round</button>`
+      : `<button class="btn ghost grow" type="button" data-lv="endnow" ${c.thru ? '' : 'disabled'}>${ic('flag')}${c.thru ? `End round · save ${plural(c.thru, 'hole')}` : 'End round early'}</button>`}<button class="btn danger" type="button" data-lv="discard">Discard</button></div>
+    ${!done && c.thru ? `<div class="tiny muted" style="margin-top:6px">Ending early keeps the holes you’ve played for your hole stats. Partial rounds don’t count towards your handicap estimate or score averages.</div>` : ''}`;
 }
 $('#live').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || b.disabled) return;
@@ -2230,17 +2301,20 @@ $('#live').addEventListener('click', e => {
   else if (b.dataset.lvgo) L.cur = +b.dataset.lvgo;
   else if (b.dataset.lv === 'discard') { if (!confirm('Discard this round in progress?')) return; G().live = null; save(); renderLive(); renderGolfMini(); return; }
   else if (b.dataset.lv === 'finish') { finishLive(); return; }
+  else if (b.dataset.lv === 'endnow') { const t = L.holes.filter(x => x.s != null).length; if (!t) return; if (!confirm(`End the round after ${plural(t, 'hole')}? It’s saved as a partial round.`)) return; finishLive(); return; }
   save(); renderLive(); renderGolfMini();
 });
 function finishLive() {
-  const L = G().live, c = liveCalc(L), ti = teeInfo(L.tee);
-  const r = {id: uid(), date: L.date, tee: L.tee, course: TB.name, par: TB_PAR, cr: ti.cr, slope: ti.slope, score: c.adj, gross: c.gross, pts: c.pts,
-    putts: c.puttsN === 18 ? c.putts : null, fir: c.firN ? c.fir : null, firOf: c.firN ? TB_FW : null, gir: c.girN === 18 ? c.gir : null, pen: null, notes: '',
+  const L = G().live, c = liveCalc(L), ti = teeInfo(L.tee), partial = c.thru < 18;
+  if (!c.thru) return;
+  const r = {id: uid(), date: L.date, tee: L.tee, course: TB.name, par: partial ? c.par : TB_PAR, cr: ti.cr, slope: ti.slope, score: c.adj, gross: c.gross, pts: c.pts,
+    putts: c.puttsN === c.thru ? c.putts : null, fir: c.firN ? c.fir : null, firOf: c.firN ? TB_FW : null, gir: c.girN === c.thru ? c.gir : null, girOf: c.thru, pen: null, notes: '',
     holes: L.holes.map(h => ({...h}))};
+  if (partial) { r.partial = true; r.holesPlayed = c.thru; }
   if (r.fir != null && c.firN < TB_FW) r.firOf = c.firN;
   G().rounds.push(r); G().live = null; save();
-  const df = diffOf(r);
-  celebrate(df < G().index ? 'Cracking round!' : 'Round saved', `${c.gross} gross · ${c.pts} pts · diff ${df.toFixed(1)}`);
+  if (partial) celebrate('Partial round saved', `${plural(c.thru, 'hole')} · ${c.gross} (${sgn(c.gross - c.par, 0)}) · ${c.pts} pts`);
+  else { const df = diffOf(r); celebrate(df < G().index ? 'Cracking round!' : 'Round saved', `${c.gross} gross · ${c.pts} pts · diff ${df.toFixed(1)}`); }
   renderGolf(); renderReview(); renderInsights(); renderTiles(); renderGolfMini();
 }
 
@@ -2248,16 +2322,16 @@ function finishLive() {
 let hsN = 0, hsSel = null;
 const DIST_COL = {eagle: '#0f6d3c', birdie: '#1e8e4f', par: '#4f9d74', bogey: '#c8a85a', dbl: '#d24a3c'};
 function hsRounds() {
-  const R = [...G().rounds].filter(r => r.tee !== 'Other' && Array.isArray(r.holes) && r.holes.length === 18 && r.holes.every(h => h && Number.isFinite(h.s)))
+  const R = [...G().rounds].filter(r => r.tee !== 'Other' && Array.isArray(r.holes) && r.holes.length === 18 && r.holes.some(h => h && Number.isFinite(h.s)))
     .sort((a, b) => a.date < b.date ? 1 : -1);
   return hsN ? R.slice(0, hsN) : R;
 }
 function holeData(R) {
   return TB.par.map((P, i) => {
-    const H = R.map(r => r.holes[i]), sc = H.map(h => h.s), pu = H.map(h => h.p).filter(v => v != null);
+    const H = R.map(r => r.holes[i]).filter(h => h && Number.isFinite(h.s)), sc = H.map(h => h.s), pu = H.map(h => h.p).filter(v => v != null);
     const fw = H.map(h => h.f).filter(v => v != null), gh = H.filter(h => h.p != null);
     const a = avg(sc);
-    return {i, P, si: TB.si[i], n: sc.length, avg: a, vs: a - P, best: Math.min(...sc), putts: pu.length ? avg(pu) : null,
+    return {i, P, si: TB.si[i], n: sc.length, avg: a, vs: a - P, best: sc.length ? Math.min(...sc) : NaN, putts: pu.length ? avg(pu) : null,
       fir: P > 3 && fw.length ? fw.filter(Boolean).length / fw.length : null,
       gir: gh.length ? gh.filter(h => h.s - h.p <= P - 2).length / gh.length : null,
       dist: {eagle: sc.filter(s => s <= P - 2).length, birdie: sc.filter(s => s === P - 1).length, par: sc.filter(s => s === P).length, bogey: sc.filter(s => s === P + 1).length, dbl: sc.filter(s => s >= P + 2).length}};
@@ -2266,13 +2340,13 @@ function holeData(R) {
 const PRACTICE_TYPES = [['range', 'Range', 'drive', '#2f7de1'], ['short', 'Short game', 'chip', '#1e8e4f'], ['putting', 'Putting', 'putter', '#8a6bd1'], ['bunker', 'Bunker', 'sand', '#b08d3c'], ['lesson', 'Lesson', 'person', '#d9534f'], ['course', 'On-course', 'flag', '#14563a']];
 const PT = Object.fromEntries(PRACTICE_TYPES.map(([k, n, i, c]) => [k, {n, i, c}]));
 function practiceFocus(D, R) {
-  const all = D.flatMap(d => Array(d.n).fill(0).map((_, j) => R[j].holes[d.i]));
-  const withP = R.filter(r => r.holes.every(h => h.p != null));
+  const all = R.flatMap(r => r.holes).filter(h => h && Number.isFinite(h.s));
+  const withP = R.filter(r => !r.partial && r.holes.every(h => h && h.p != null));
   const puttsPR = withP.length ? avg(withP.map(r => sum(r.holes.map(h => h.p)))) : null;
   const threePR = withP.length ? avg(withP.map(r => r.holes.filter(h => h.p >= 3).length)) : null;
   const fwAll = all.filter(h => h.f != null), firPct = fwAll.length >= 10 ? fwAll.filter(h => h.f).length / fwAll.length : null;
-  const gAll = D.flatMap(d => R.map(r => ({h: r.holes[d.i], P: d.P}))).filter(x => x.h.p != null), girPct = gAll.length >= 18 ? gAll.filter(x => x.h.s - x.h.p <= x.P - 2).length / gAll.length : null;
-  const vsBy = P => { const ds = D.filter(d => d.P === P); return ds.length ? avg(ds.map(d => d.vs)) : null; };
+  const gAll = D.flatMap(d => R.map(r => ({h: r.holes[d.i], P: d.P}))).filter(x => x.h && Number.isFinite(x.h.s) && x.h.p != null), girPct = gAll.length >= 18 ? gAll.filter(x => x.h.s - x.h.p <= x.P - 2).length / gAll.length : null;
+  const vsBy = P => { const ds = D.filter(d => d.P === P && d.n); return ds.length ? avg(ds.map(d => d.vs)) : null; };
   const p3 = vsBy(3), p4 = vsBy(4);
   const dblRate = D.length ? sum(D.map(d => d.dist.dbl)) / sum(D.map(d => d.n)) : 0;
   const issues = [];
@@ -2293,32 +2367,34 @@ function renderHoleStats() {
     el.innerHTML = `<div class="small muted">Play a round with the hole-by-hole scorecard above and you’ll see which holes cost you shots, how you do on par 3s, 4s and 5s, and where to focus your practice. Rounds logged as totals aren’t included.</div>`;
     return;
   }
-  $('#hsLbl').textContent = `${plural(R.length, 'round')}`;
+  const nPart = R.filter(r => r.partial).length;
+  $('#hsLbl').textContent = `${plural(R.length, 'round')}${nPart ? ` (${nPart} partial)` : ''}`;
   const D = holeData(R), ph = playingHcp(G().tee);
-  const heat = d => { const x = d.vs - shotsOn(ph, d.si); return x <= -0.25 ? 'h0' : x <= 0.25 ? 'h1' : x <= 0.75 ? 'h2' : 'h3'; };
+  const heat = d => { if (!d.n) return ''; const x = d.vs - shotsOn(ph, d.si); return x <= -0.25 ? 'h0' : x <= 0.25 ? 'h1' : x <= 0.75 ? 'h2' : 'h3'; };
   const pct = v => v == null ? '—' : Math.round(v * 100) + '%';
-  const byPar = [3, 4, 5].map(P => { const ds = D.filter(d => d.P === P); return {P, n: ds.length, vs: avg(ds.map(d => d.vs))}; });
-  const front = sum(D.slice(0, 9).map(d => d.avg)), back = sum(D.slice(9).map(d => d.avg)), fPar = sum(TB.par.slice(0, 9)), bPar = sum(TB.par.slice(9));
+  const byPar = [3, 4, 5].map(P => { const ds = D.filter(d => d.P === P && d.n); return {P, n: ds.length, vs: avg(ds.map(d => d.vs))}; });
+  const nine = a => a.every(d => d.n) ? sum(a.map(d => d.avg)) : NaN;
+  const front = nine(D.slice(0, 9)), back = nine(D.slice(9)), fPar = sum(TB.par.slice(0, 9)), bPar = sum(TB.par.slice(9));
   const tot = {eagle: 0, birdie: 0, par: 0, bogey: 0, dbl: 0}; D.forEach(d => Object.keys(tot).forEach(k => tot[k] += d.dist[k]));
   const tN = sum(Object.values(tot));
   const lbl = {eagle: 'Eagle+', birdie: 'Birdie', par: 'Par', bogey: 'Bogey', dbl: 'Double+'};
   const distBar = Object.keys(tot).filter(k => tot[k]).map(k => `<i style="width:${tot[k] / tN * 100}%;background:${DIST_COL[k]}" title="${lbl[k]} ${tot[k]}">${tot[k] / tN >= 0.09 ? Math.round(tot[k] / tN * 100) + '%' : ''}</i>`).join('');
-  const rel = D.map(d => ({...d, x: d.vs - shotsOn(ph, d.si)}));
+  const rel = D.filter(d => d.n).map(d => ({...d, x: d.vs - shotsOn(ph, d.si)}));
   const worst = [...rel].sort((a, b) => b.x - a.x).slice(0, 3), bestH = [...rel].sort((a, b) => a.x - b.x).slice(0, 3);
   const F = practiceFocus(D, R);
   const rows = (a, b, label) => {
     let h = '';
     for (let i = a; i < b; i++) { const d = D[i];
-      h += `<tr data-hsrow="${i}" style="cursor:pointer"><td><b>${i + 1}</b></td><td>${d.P}</td><td>${d.si}</td><td class="${heat(d)}">${d.avg.toFixed(1)}</td><td>${sgn(d.vs, 1)}</td><td>${d.putts == null ? '—' : d.putts.toFixed(1)}</td><td>${d.P > 3 ? pct(d.fir) : '–'}</td><td>${pct(d.gir)}</td></tr>`; }
+      h += `<tr data-hsrow="${i}" style="cursor:pointer"><td><b>${i + 1}</b></td><td>${d.P}</td><td>${d.si}</td><td class="${heat(d)}">${d.n ? d.avg.toFixed(1) : '—'}</td><td>${d.n ? sgn(d.vs, 1) : '—'}</td><td>${d.putts == null ? '—' : d.putts.toFixed(1)}</td><td>${d.P > 3 ? pct(d.fir) : '–'}</td><td>${pct(d.gir)}</td></tr>`; }
     const sub = D.slice(a, b), sp = sum(TB.par.slice(a, b)), sa = sum(sub.map(d => d.avg)), pu = sub.filter(d => d.putts != null);
-    return h + `<tr class="tot"><td>${label}</td><td>${sp}</td><td></td><td>${sa.toFixed(1)}</td><td>${sgn(sa - sp, 1)}</td><td>${pu.length === sub.length ? sum(pu.map(d => d.putts)).toFixed(1) : '—'}</td><td></td><td></td></tr>`;
+    return h + `<tr class="tot"><td>${label}</td><td>${sp}</td><td></td><td>${Number.isFinite(sa) ? sa.toFixed(1) : '—'}</td><td>${Number.isFinite(sa) ? sgn(sa - sp, 1) : '—'}</td><td>${pu.length === sub.length ? sum(pu.map(d => d.putts)).toFixed(1) : '—'}</td><td></td><td></td></tr>`;
   };
-  const sel = hsSel != null ? D[hsSel] : null;
+  const sel = hsSel != null && D[hsSel] && D[hsSel].n ? D[hsSel] : null;
   el.innerHTML = `
     <div class="stats" style="margin-top:0">
       ${byPar.map(b => `<div><b class="num">${b.n ? sgn(b.vs, 2) : '—'}</b><span>Par ${b.P}s (avg vs par)</span></div>`).join('')}
-      <div><b class="num">${front.toFixed(1)}</b><span>Front 9 (par ${fPar}) ${sgn(front - fPar, 1)}</span></div>
-      <div><b class="num">${back.toFixed(1)}</b><span>Back 9 (par ${bPar}) ${sgn(back - bPar, 1)}</span></div>
+      <div><b class="num">${Number.isFinite(front) ? front.toFixed(1) : '—'}</b><span>Front 9 (par ${fPar})${Number.isFinite(front) ? ' ' + sgn(front - fPar, 1) : ''}</span></div>
+      <div><b class="num">${Number.isFinite(back) ? back.toFixed(1) : '—'}</b><span>Back 9 (par ${bPar})${Number.isFinite(back) ? ' ' + sgn(back - bPar, 1) : ''}</span></div>
       <div><b class="num">${F.puttsPR == null ? '—' : F.puttsPR.toFixed(1)}</b><span>Putts / round${F.threePR != null ? ` · ${F.threePR.toFixed(1)} 3-putts` : ''}</span></div>
     </div>
     <div class="sub-h">Scoring mix</div>
@@ -2435,7 +2511,7 @@ function renderGolfMini() {
     : '<div class="small muted">Weekend forecast loading…</div>';
   const last = [...g.rounds].sort((a, b) => a.date < b.date ? 1 : -1)[0], wk = weekPracMins(), tgt = pracTarget();
   el.innerHTML = tee + `<div class="row" style="margin-top:12px"><button class="btn grow" type="button" data-golf-go="start">${ic('flag')}Start a round</button><button class="btn plain" type="button" data-golf-go="practice">${ic('target')}Practice</button></div>
-    <div class="tiny muted" style="margin-top:8px">${tgt ? `Practice this week: ${fmtMins(wk)} of ${fmtMins(tgt)}` : `Practice this week: ${fmtMins(wk)}`}${last ? ` · Last round: ${last.score} on ${fmtDate(parseYmd(last.date), {day: 'numeric', month: 'short'})}${last.pts != null ? ` (${last.pts} pts)` : ''}` : ''}</div>`;
+    <div class="tiny muted" style="margin-top:8px">${tgt ? `Practice this week: ${fmtMins(wk)} of ${fmtMins(tgt)}` : `Practice this week: ${fmtMins(wk)}`}${last ? ` · Last round: ${last.partial ? `${plural(last.holesPlayed || 0, 'hole')}, ${last.gross ?? last.score}` : last.score} on ${fmtDate(parseYmd(last.date), {day: 'numeric', month: 'short'})}${last.pts != null ? ` (${last.pts} pts)` : ''}` : ''}</div>`;
 }
 $('#golfMini').addEventListener('click', e => {
   const b = e.target.closest('[data-golf-go]'); if (!b) return;
@@ -2513,11 +2589,11 @@ function renderRounds() {
   if (!L.length) { $('#rdList').innerHTML = '<div class="small muted">No rounds yet. Start a scorecard or log totals above.</div>'; return; }
   const show = rdAll ? L : L.slice(0, 8);
   $('#rdList').innerHTML = show.map(r => {
-    const bits = [`Diff ${diffOf(r).toFixed(1)}`]; if (r.pts != null) bits.push(`${r.pts} pts`); if (r.putts != null) bits.push(`${r.putts} putts`); if (r.fir != null) bits.push(`FIR ${r.fir}${r.firOf ? '/' + r.firOf : ''}`); if (r.gir != null) bits.push(`GIR ${r.gir}/18`); if (r.pen) bits.push(`${r.pen} pen`);
+    const bits = r.partial ? [`Partial · ${plural(r.holesPlayed || 0, 'hole')}`] : [`Diff ${diffOf(r).toFixed(1)}`]; if (r.pts != null) bits.push(`${r.pts} pts`); if (r.putts != null) bits.push(`${r.putts} putts`); if (r.fir != null) bits.push(`FIR ${r.fir}${r.firOf ? '/' + r.firOf : ''}`); if (r.gir != null) bits.push(`GIR ${r.gir}/${r.girOf || 18}`); if (r.pen) bits.push(`${r.pen} pen`);
     return `<div class="rd"><div class="row between"><div class="grow"><b>${fmtDate(parseYmd(r.date), {weekday: 'short', day: 'numeric', month: 'short', year: 'numeric'})}</b><div class="small muted">${r.tee === 'Other' ? esc(r.course) : 'Theydon Bois · ' + r.tee}${r.holes ? ' · hole by hole' : ''}</div></div>
       <div style="text-align:right"><span class="sc num">${r.score}</span><div class="small muted num">${sgn(r.score - r.par, 0)}${r.gross != null && r.gross !== r.score ? ` · ${r.gross} gross` : ''}</div></div></div>
       <div class="small muted" style="margin-top:2px">${esc(bits.join(' · '))}${r.notes ? ' · ' + esc(r.notes) : ''}</div>
-      <div class="row" style="gap:4px;margin-top:4px"><button class="btn plain sm" type="button" data-rdedit="${r.id}">Edit</button><button class="btn danger sm" type="button" data-rddel="${r.id}">Delete</button></div></div>`;
+      <div class="row" style="gap:4px;margin-top:4px">${r.partial ? '' : `<button class="btn plain sm" type="button" data-rdedit="${r.id}">Edit</button>`}<button class="btn danger sm" type="button" data-rddel="${r.id}">Delete</button></div></div>`;
   }).join('') + (L.length > 8 ? `<button class="btn plain sm" type="button" data-rdall style="width:100%;margin-top:8px">${rdAll ? 'Show fewer' : `Show all ${L.length}`}</button>` : '');
 }
 $('#rdList').addEventListener('click', e => {
@@ -2527,9 +2603,9 @@ $('#rdList').addEventListener('click', e => {
   else if (b.hasAttribute('data-rdall')) { rdAll = !rdAll; renderRounds(); }
 });
 function renderRoundStats() {
-  const L = [...G().rounds].sort((a, b) => a.date < b.date ? 1 : -1).slice(0, 20), el = $('#rdStats');
+  const L = fullR().sort((a, b) => a.date < b.date ? 1 : -1).slice(0, 20), el = $('#rdStats');
   $('#rdStatsLbl').textContent = L.length ? `Last ${L.length} ${L.length === 1 ? 'round' : 'rounds'}` : '';
-  if (!L.length) { el.innerHTML = '<div class="small muted">Stats appear after your first round.</div>'; return; }
+  if (!L.length) { el.innerHTML = `<div class="small muted">Stats appear after your first full round${G().rounds.length ? ' (partial rounds aren’t included)' : ''}.</div>`; return; }
   const pct = (a, b) => b ? Math.round(a / b * 100) + '%' : '—';
   const firR = L.filter(r => r.fir != null && r.firOf), girR = L.filter(r => r.gir != null), pu = L.map(r => r.putts).filter(v => v != null), pts = L.map(r => r.pts).filter(v => v != null);
   const yr = G().rounds.filter(r => r.date.startsWith(String(new Date().getFullYear()))).length;
@@ -3358,7 +3434,7 @@ function parseEspn(e, lg) {
   const st = ((c.status || e.status || {}).type) || {};
   const sc = x => { const s = x.score; if (s == null || s === '') return null; return typeof s === 'object' ? (s.displayValue ?? s.value) : s; };
   const tm = x => ({id: String(x.team && x.team.id || ''), name: (x.team && (x.team.shortDisplayName || x.team.displayName)) || '?', logo: (x.team && ((x.team.logos && x.team.logos[0] && x.team.logos[0].href) || x.team.logo)) || '', score: sc(x)});
-  return {id: String(e.id), date: e.date, comp: LEAGUES[lg] || '', home: tm(H), away: tm(A), state: st.state || 'pre', completed: !!st.completed, detail: st.shortDetail || st.detail || '', venue: (c.venue && c.venue.fullName) || ''};
+  return {id: String(e.id), lg, date: e.date, comp: LEAGUES[lg] || '', home: tm(H), away: tm(A), state: st.state || 'pre', completed: !!st.completed, detail: st.shortDetail || st.detail || '', venue: (c.venue && c.venue.fullName) || ''};
 }
 async function loadArsenal(force) {
   if (arsBusy) return;
@@ -3397,7 +3473,7 @@ async function loadArsenal(force) {
   }
   if (events.length) { ARS = {events, table, at: Date.now(), src}; arsErr = null; S.cache.ars = ARS; save(); }
   else arsErr = 'Couldn’t reach the fixtures feed.';
-  arsBusy = false; renderArsenal(); renderTiles();
+  arsBusy = false; renderArsenal(); renderTiles(); loadLineup(false);
 }
 const isHome = m => m.home.id === ARS_ID;
 const opp = m => isHome(m) ? m.away : m.home;
@@ -3424,7 +3500,7 @@ function renderArsenal() {
       <div>${isLive ? `<div class="sc num">${esc(hero.home.score ?? 0)}–${esc(hero.away.score ?? 0)}</div><div class="small muted">${esc(hero.detail)}</div>` : `<div class="sc num" style="font-size:24px">${fmtTime(d)}</div><div class="small muted">${rel(d)}</div>`}</div>
       <div>${crest(hero.away, 52)}<div class="nm">${esc(hero.away.name)}</div></div></div>
       <div class="small muted" style="text-align:center">${esc(hero.venue)}${!isLive ? ` · ${fmtDate(d, {weekday: 'short', day: 'numeric', month: 'short'})}` : ''}</div>
-      ${!isLive ? `<div style="text-align:center;margin-top:10px"><button class="btn ghost sm" type="button" data-arscal="${esc(hero.id)}">${ic('calplus')}Add to calendar</button></div>` : ''}</div>`;
+      ${!isLive ? `<div style="text-align:center;margin-top:10px"><button class="btn ghost sm" type="button" data-arscal="${esc(hero.id)}">${ic('calplus')}Add to calendar</button></div>` : ''}${lineupHtml(hero)}</div>`;
   }
   const form = done.slice(0, 5).map(m => result(m)).filter(Boolean).reverse();
   h += `<div class="card"><h2>Form & table</h2><div class="row between wrapf">
@@ -3638,7 +3714,7 @@ function renderTiles() {
   const now = new Date(), k = ymd(now), ses = gymGet(k), gs = gymStats();
   const {live, up} = arsSplit(); const nx = live[0] || up[0];
   let ars = `<div class="v">Fixtures</div><div class="s">Tap to load</div>`;
-  if (nx) { const o = opp(nx), d = new Date(nx.date); ars = nx.state === 'in' ? `<div class="v num">${esc(nx.home.score ?? 0)}–${esc(nx.away.score ?? 0)} v ${esc(o.name)}</div><div class="s">Live · ${esc(nx.detail)}</div>` : `<div class="v">${isHome(nx) ? 'v' : '@'} ${esc(o.name)}</div><div class="s">${rel(d)} · ${fmtTime(d)}</div>`; }
+  if (nx) { const o = opp(nx), d = new Date(nx.date); ars = nx.state === 'in' ? `<div class="v num">${esc(nx.home.score ?? 0)}–${esc(nx.away.score ?? 0)} v ${esc(o.name)}</div><div class="s">Live · ${esc(nx.detail)}</div>` : `<div class="v">${isHome(nx) ? 'v' : '@'} ${esc(o.name)}</div><div class="s">${rel(d)} · ${fmtTime(d)}${LU && LU.id === nx.id && LU.have ? ' · line-up out' : ''}</div>`; }
   const rn = [...S.renewals].sort((a, b) => a.date < b.date ? -1 : 1)[0];
   const ren = rn ? `<div class="v">${esc(rn.name)}</div><div class="s">${(() => { const n = dayDiff(now, parseYmd(rn.date)); return n < 0 ? `${plural(-n, 'day')} overdue` : n === 0 ? 'Due today' : `in ${plural(n, 'day')}`; })()}${Number.isFinite(rn.cost) ? ' · ' + gbp(rn.cost) : ''}</div>` : `<div class="v">None set</div><div class="s">Add MOT, insurance…</div>`;
   const c = mortCalc();
@@ -3736,6 +3812,331 @@ document.addEventListener('click', async e => {
   else if (a === 'wipe') { if (confirm('Erase ALL dashboard data on this device? This cannot be undone.')) { localStorage.removeItem(KEY); S = hydrate(null); closeSettings(); layoutKey = ''; walkShownFor = null; $('#notesPad').value = ''; renderAll(); toast('All data erased'); } }
 });
 
+/* =====================================================================
+   v1.9: theme & light/dark · time-of-day header · at-a-glance strip ·
+         collapsible cards · smoother loading · pull to refresh · Arsenal line-ups
+   ===================================================================== */
+
+/* ---------------- theme ---------------- */
+const THEME_COL = {classic: '#14563a', augusta: '#05452c'};
+function applyTheme() {
+  const d = document.documentElement, s = S.settings;
+  d.dataset.theme = s.theme || 'classic'; d.dataset.mode = s.mode || 'auto';
+  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = THEME_COL[d.dataset.theme] || THEME_COL.classic;
+  $$('#thSeg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.themeSet === d.dataset.theme)));
+  $$('#mdSeg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.modeSet === d.dataset.mode)));
+  const sk = $('#stSky'); if (sk) sk.checked = S.settings.sky !== false;
+}
+$('#thSeg').addEventListener('click', e => { const b = e.target.closest('[data-theme-set]'); if (!b) return; S.settings.theme = b.dataset.themeSet; save(); applyTheme(); renderSky(); });
+$('#mdSeg').addEventListener('click', e => { const b = e.target.closest('[data-mode-set]'); if (!b) return; S.settings.mode = b.dataset.modeSet; save(); applyTheme(); });
+$('#stSky').addEventListener('change', () => { S.settings.sky = $('#stSky').checked; save(); renderSky(); });
+
+/* ---------------- time-of-day header ---------------- */
+function skyLayers(now = new Date()) {
+  const s = sunTimes(now, num(S.settings.lat), num(S.settings.lon)); if (!s) return [];
+  const t = locMin(now), r = locMin(s.rise), ss = locMin(s.set);
+  const ramp = (x, a, b, c, d) => x <= a || x >= d ? 0 : x < b ? (x - a) / (b - a) : x <= c ? 1 : (d - x) / (d - c);
+  const dawn = ramp(t, r - 70, r - 15, r + 10, r + 60);
+  const gold = ramp(t, ss - 95, ss - 35, ss - 5, ss + 10);
+  const dusk = ramp(t, ss - 10, ss + 15, ss + 35, ss + 75);
+  const night = t < r - 15 ? clamp((r - 15 - t) / 45, 0, 1) : t > ss + 35 ? clamp((t - ss - 35) / 40, 0, 1) : 0;
+  const a = v => (+v).toFixed(3), L = [];
+  if (night > 0.01) L.push(`linear-gradient(160deg,rgba(18,32,78,${a(.6 * night)}),rgba(4,10,32,${a(.72 * night)}))`);
+  if (dawn > 0.01) L.push(`linear-gradient(200deg,rgba(255,168,118,${a(.55 * dawn)}) 0%,rgba(214,118,160,${a(.32 * dawn)}) 45%,rgba(30,40,92,${a(.22 * dawn)}) 100%)`);
+  if (gold > 0.01) L.push(`linear-gradient(200deg,rgba(255,198,92,${a(.5 * gold)}) 0%,rgba(255,146,58,${a(.24 * gold)}) 55%,rgba(0,0,0,0) 100%)`);
+  if (dusk > 0.01) L.push(`linear-gradient(200deg,rgba(255,118,88,${a(.42 * dusk)}) 0%,rgba(128,70,160,${a(.42 * dusk)}) 50%,rgba(20,24,72,${a(.5 * dusk)}) 100%)`);
+  return L;
+}
+let skyKey = '';
+function renderSky() {
+  const L = S.settings.sky === false ? [] : skyLayers(), v = L.join(',') || 'linear-gradient(transparent,transparent)';
+  if (v === skyKey) return; skyKey = v;
+  $('.hero').style.setProperty('--tint', v);
+}
+
+/* ---------------- smoother loading: skip identical re-renders, fade in fresh content ---------------- */
+const IH = Object.getOwnPropertyDescriptor(Element.prototype, 'innerHTML');
+function smooth(el) {
+  if (!el) return;
+  Object.defineProperty(el, 'innerHTML', {configurable: true,
+    get() { return IH.get.call(this); },
+    set(v) {
+      v = String(v);
+      if (this._h === v) return;
+      const fromSkel = this._h == null || /class="skel/.test(this._h);
+      IH.set.call(this, v); this._h = v;
+      if (fromSkel && !/class="skel/.test(v)) { this.classList.remove('fade'); void this.offsetWidth; this.classList.add('fade'); }
+    }});
+}
+['#wx', '#tube', '#fuel', '#rates', '#air', '#daylight', '#ars', '#golfMini', '#planned', '#glance'].forEach(s => smooth($(s)));
+
+/* ---------------- sparklines ---------------- */
+function spark(vals, o = {}) {
+  const W = o.w || 72, H = o.h || 20, pts = vals.map((v, i) => ({i, v})).filter(p => Number.isFinite(p.v));
+  if (pts.length < 2) return '';
+  let mn = Math.min(...pts.map(p => p.v)), mx = Math.max(...pts.map(p => p.v));
+  if (o.ref != null) { mn = Math.min(mn, o.ref); mx = Math.max(mx, o.ref); }
+  if (mx - mn < 1e-9) { mx += 1; mn -= 1; }
+  const x = i => vals.length === 1 ? W / 2 : 1 + i * (W - 2) / (vals.length - 1), y = v => 2 + (mx - v) / (mx - mn) * (H - 4);
+  let s = `<svg class="sp" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">`;
+  if (o.bars) {
+    const bw = Math.max(2, (W - 2) / vals.length - 2), base = H - 1;
+    vals.forEach((v, i) => { if (!Number.isFinite(v)) return; const top = 2 + (1 - v / mx) * (H - 4);
+      s += `<rect x="${(1 + i * (W - 2) / vals.length).toFixed(1)}" y="${top.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1.5, base - top).toFixed(1)}" rx="1" fill="currentColor" opacity="${o.ref != null && v < o.ref - 0.5 ? .45 : .95}"/>`; });
+    if (o.ref != null) s += `<line x1="0" x2="${W}" y1="${(2 + (1 - o.ref / mx) * (H - 4)).toFixed(1)}" y2="${(2 + (1 - o.ref / mx) * (H - 4)).toFixed(1)}" stroke="currentColor" stroke-dasharray="2 2" opacity=".55"/>`;
+  } else {
+    s += `<polyline points="${pts.map(p => `${x(p.i).toFixed(1)},${y(p.v).toFixed(1)}`).join(' ')}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>`;
+    const lp = pts[pts.length - 1]; s += `<circle cx="${x(lp.i).toFixed(1)}" cy="${y(lp.v).toFixed(1)}" r="2.2" fill="currentColor"/>`;
+  }
+  return s + '</svg>';
+}
+
+/* ---------------- tube list (shared by the card and the glance strip) ---------------- */
+function tubeList(st, dir) {
+  const homeOnly = st === 'bond' && dir === 'E';
+  if (st === 'debden' && dir === 'W')
+    return debdenWest().map(e => ({ms: e.t - Date.now(), expectedArrival: new Date(e.t).toISOString(), destinationName: e.dest, platformName: e.plat, src: e.src})).slice(0, 4);
+  const arr = (TUBE.arr[st] || []).map(a => ({...a, ms: new Date(a.expectedArrival) - Date.now()})).filter(a => a.ms > -45000);
+  const seen = new Set();
+  return arr.filter(a => { const d = dirOf(a); return d === dir || d === '?'; })
+    .filter(a => !homeOnly || HOME_DEST.test(cleanDest(a)))
+    .sort((a, b) => a.ms - b.ms)
+    .filter(a => { const k = `${a.platformName}|${cleanDest(a)}|${Math.round(a.ms / 40000)}`; if (seen.has(k)) return false; seen.add(k); return true; })
+    .slice(0, 4);
+}
+
+/* ---------------- at-a-glance items ---------------- */
+// Each returns an array of {key, k (label), i (icon), v (value), s (sub), sp (sparkline), cls, go}
+function glanceFor(card) {
+  const now = new Date();
+  switch (card) {
+    case 'wx': {
+      if (!WX || !WX.current) return [{k: 'Weather', i: 'cloud', v: '…', s: 'Loading'}];
+      const c = WX.current, h = WX.hourly; let s = 'Dry today';
+      if (h && h.time) {
+        let i0 = hourIdx(h, now, now.getHours()); if (i0 < 0) i0 = 0;
+        let end = h.time.findIndex(t => t.startsWith(ymd(addDays(now, 1)))); if (end < 0) end = h.time.length;
+        const r = rainWindows(h, i0, Math.max(end, i0 + 1));
+        s = r.wins.length ? `Rain from ${hLabel(h, r.wins[0].from)}` : r.maxP >= 20 ? `Showers ${r.maxP}%` : now.getHours() >= 21 ? 'Dry tonight' : 'Dry today';
+      }
+      return [{k: 'Weather', i: (WMO[c.weather_code] || ['cloud'])[0] === 'sun' && c.is_day === 0 ? 'moon' : (WMO[c.weather_code] || ['cloud'])[0], v: `${Math.round(c.temperature_2m)}°`, s, cls: /^Rain/.test(s) ? 'warn' : ''}];
+    }
+    case 'tube': {
+      if (!TUBE.at) return [{k: 'Central', i: 'train', v: '…', s: 'Loading'}];
+      const st = curStation(), dir = S.ui.dir[st] || (st === 'debden' ? 'W' : 'E'), a = tubeList(st, dir)[0];
+      const m = a ? Math.max(0, Math.round(a.ms / 60000)) : null, est = a && a.src && a.src !== 'live';
+      return [{k: 'Central', i: 'train', v: a ? (m === 0 ? 'Due' : `${est ? '~' : ''}${m} min`) : '—', s: tubeBad() ? TUBE.statusText : `${STATIONS[st].name} ${dir === 'E' ? 'EB' : 'WB'}`, cls: tubeBad() ? 'warn' : ''}];
+    }
+    case 'sleep': {
+      const tgt = num(S.settings.sleepTarget) || 7.5, v = S.sleep[ymd(now)], row = sleepRow(14).map(x => x.v);
+      return [{k: 'Sleep', i: 'moon', v: Number.isFinite(v) ? fmtHs(v) : 'Log it', s: Number.isFinite(v) ? (v >= tgt ? 'On target' : `${fmtHs(tgt - v)} under`) : 'Last night', sp: spark(row, {bars: true, ref: tgt, w: 74, h: 20}), cls: Number.isFinite(v) && v >= tgt ? 'ok' : ''}];
+    }
+    case 'dates': {
+      const occ = S.dates.map(x => occOf(x)).filter(o => o.state !== 'past').sort((a, b) => a.start - b.start)[0];
+      const bh = upcomingBH(400)[0], bhD = bh ? parseYmd(bh.date) : null;
+      let name, days;
+      if (occ && (!bhD || occ.start <= bhD)) { name = occ.d.name; days = occ.state === 'now' ? 0 : occ.days; }
+      else if (bh) { name = bh.title; days = dayDiff(now, bhD); }
+      else return [];
+      return [{k: 'Countdown', i: 'calendar', v: days === 0 ? 'Today' : days === 1 ? 'Tomorrow' : `${days} days`, s: name, cls: days === 0 ? 'ok' : ''}];
+    }
+    case 'notes': {
+      const open = todoOpen(), over = open.filter(t => t.due && dayDiff(now, parseYmd(t.due)) < 0).length;
+      return [{k: 'To-dos', i: 'list', v: open.length ? String(open.length) : 'All done', s: open.length ? (over ? `${over} overdue` : 'open') : 'Nothing due', cls: over ? 'warn' : ''}];
+    }
+    case 'golf': {
+      const L = G().live;
+      if (L) { const c = liveCalc(L); return [{k: 'Golf', i: 'flag', v: `Thru ${c.thru}`, s: `${c.pts} pts · in progress`, cls: 'ok'}]; }
+      const td = teeDays(), best = td && td.filter(x => !x.none).sort((a, b) => a.pen - b.pen)[0];
+      if (best) return [{k: 'Tee time', i: 'flag', v: `${best.d.toLocaleDateString('en-GB', {weekday: 'short'})} ${pad(best.st)}:00`, s: teeRating(best.pen)[0] + ' conditions'}];
+      return [{k: 'Golf', i: 'flag', v: `HI ${G().index.toFixed(1)}`, s: `Playing ${playingHcp(G().tee)}`}];
+    }
+    case 'air': {
+      const st = sunTimes(now, num(S.settings.lat), num(S.settings.lon)); let set = st && st.set;
+      const d = WX && WX.daily, ti = d && d.time ? d.time.indexOf(ymd(now)) : -1;
+      if (ti >= 0 && d.sunset) { const x = new Date(d.sunset[ti]); if (!isNaN(x)) set = x; }
+      const aqi = AIR.j && AIR.j.current && Number.isFinite(AIR.j.current.european_aqi) ? Math.round(AIR.j.current.european_aqi) : null;
+      const band = aqi != null ? aqiBand(aqi) : null;
+      return [{k: set && now > set ? 'Sunrise' : 'Sunset', i: set && now > set ? 'sunrise' : 'sunset', v: set ? fmtTime(now > set && st ? sunTimes(addDays(now, 1), num(S.settings.lat), num(S.settings.lon)).rise : set) : '—', s: aqi != null ? `Air ${band[1].toLowerCase()} · ${aqi}` : 'Daylight', cls: band && band[2] >= 3 ? 'warn' : ''}];
+    }
+    case 'fuel': {
+      if (!FUEL.j) return [{k: 'Diesel', i: 'pump', v: '—', s: FUEL.err === 'nofile' ? 'Needs set-up' : 'Loading'}];
+      const L = fuelList(); if (!L.length) return [{k: 'Diesel', i: 'pump', v: '—', s: 'No prices nearby'}];
+      const fresh = L.filter(s => s.age == null || s.age <= 30), pool = fresh.length ? fresh : L;
+      const best = [...pool].sort((a, b) => a.diesel.p - b.diesel.p || a.mi - b.mi)[0];
+      const H = Array.isArray(FUEL.j.history) ? FUEL.j.history.filter(x => x && Number.isFinite(x.min)).slice(-21).map(x => x.min) : [];
+      return [{k: 'Diesel', i: 'pump', v: `${best.diesel.p.toFixed(1)}p`, s: best.name.replace(/^.*·\s*/, ''), sp: spark(H, {w: 74, h: 20})}];
+    }
+    case 'rates': {
+      const R = rateData(), nx = nextMpc(now);
+      return [{k: 'Bank Rate', i: 'bank', v: `${R.rate.toFixed(2)}%`, s: nx ? `Next ${fmtDate(nx.d, {day: 'numeric', month: 'short'})}` : 'Bank of England'}];
+    }
+    case 'quiz': {
+      const e = S.quiz.log[ymd(now)], st = quizStats();
+      return [{k: 'Quiz', i: 'bulb', v: e ? (e.ok ? '✓ Right' : '✗ Missed') : 'Play', s: st.streak ? `${st.streak}-day streak` : e ? 'Back tomorrow' : 'Today’s question', cls: e && e.ok ? 'ok' : ''}];
+    }
+    case 'tiles': {
+      const out = [], ses = gymGet(ymd(now)), gs = gymStats();
+      out.push({key: 'tiles', k: 'Gym', i: 'dumbbell', v: ses ? 'Done' : 'Not yet', s: `${gs.thisWeek}/${gs.tgt} this week`, cls: ses ? 'ok' : ''});
+      const {live, up} = arsSplit(), m = live[0] || up[0];
+      if (m && (m.state === 'in' || new Date(m.date) - now < 36 * 3600e3)) {
+        const o = opp(m), d = new Date(m.date), lu = LU && LU.id === m.id && LU.have;
+        out.push({key: 'ars', go: 'arsenal', k: 'Arsenal', i: 'trophy', v: m.state === 'in' ? `${m.home.score ?? 0}–${m.away.score ?? 0}` : fmtTime(d),
+          s: m.state === 'in' ? `Live v ${o.name}` : `${isHome(m) ? 'v' : '@'} ${o.name}${lu ? ' · line-up out' : ''}`, cls: m.state === 'in' ? 'bad' : lu ? 'ok' : ''});
+      }
+      return out;
+    }
+  }
+  return [];
+}
+const glChip = (x, key) => `<button type="button" role="listitem" class="gl ${x.cls || ''}" data-gl="${esc(x.key || key)}"${x.go ? ` data-gl-go="${esc(x.go)}"` : ''} aria-label="${esc(x.k)}: ${esc(x.v)}, ${esc(x.s || '')}">
+  <span class="k">${ic(x.i || 'star')}${esc(x.k)}</span><span class="v">${esc(x.v)}</span>${x.s ? `<span class="s">${esc(x.s)}</span>` : ''}${x.sp || ''}</button>`;
+let glQ = false;
+function queueGlance() { if (glQ) return; glQ = true; requestAnimationFrame(() => { glQ = false; renderGlance(); }); }
+function renderGlance() {
+  const {order} = smartOrder(), hidden = S.ui.layout.hidden, out = [];
+  order.filter(k => !hidden.includes(k)).forEach(k => { try { glanceFor(k).forEach(x => out.push(glChip(x, k))); } catch (e) { /* data not ready */ } });
+  $('#glance').innerHTML = out.join('');
+  $('#glance').hidden = !out.length;
+  renderCsums();
+}
+$('#glance').addEventListener('click', e => {
+  const b = e.target.closest('[data-gl]'); if (!b) return;
+  if (b.dataset.glGo) { setTab(b.dataset.glGo, TABS.indexOf(b.dataset.glGo) - TABS.indexOf(tab)); return; }
+  const k = b.dataset.gl, card = $(`#todayCards [data-card="${k}"]`); if (!card) return;
+  if (tab !== 'today') setTab('today');
+  if (card.classList.contains('collapsed')) setCollapsed(k, false);
+  setTimeout(() => card.scrollIntoView({behavior: 'smooth', block: 'start'}), 40);
+});
+
+/* ---------------- collapsible cards ---------------- */
+const COLLAPSIBLE = Object.keys(CARDS).filter(k => k !== 'tiles');
+function setupCollapse() {
+  COLLAPSIBLE.forEach(k => {
+    const card = $(`#todayCards > .card[data-card="${k}"]`); if (!card || card.classList.contains('cc')) return;
+    card.classList.add('cc');
+    const h2 = card.querySelector(':scope > h2');
+    const t = document.createElement('button'); t.type = 'button'; t.className = 'ctog'; t.innerHTML = ic('chev');
+    h2.appendChild(t);
+    const sum = document.createElement('button'); sum.type = 'button'; sum.className = 'csum'; sum.dataset.csum = k;
+    h2.insertAdjacentElement('afterend', sum);
+    h2.addEventListener('click', e => { if (e.target.closest('button:not(.ctog),a,input,select,label')) return; setCollapsed(k, !card.classList.contains('collapsed')); });
+    sum.addEventListener('click', () => setCollapsed(k, false));
+  });
+  applyCollapsed();
+}
+function applyCollapsed() {
+  COLLAPSIBLE.forEach(k => {
+    const card = $(`#todayCards > .card[data-card="${k}"]`); if (!card) return;
+    const c = !!S.ui.collapsed[k]; card.classList.toggle('collapsed', c);
+    const t = card.querySelector('.ctog'); if (t) { t.setAttribute('aria-expanded', String(!c)); t.setAttribute('aria-label', `${c ? 'Expand' : 'Collapse'} ${CARDS[k]}`); }
+  });
+  renderCsums();
+}
+function setCollapsed(k, v) { S.ui.collapsed[k] = v; save(); applyCollapsed(); }
+function renderCsums() {
+  COLLAPSIBLE.forEach(k => {
+    if (!S.ui.collapsed[k]) return;
+    const el = $(`#todayCards [data-csum="${k}"]`); if (!el) return;
+    let x; try { x = glanceFor(k)[0]; } catch (e) { x = null; }
+    const html = x ? `<span class="v">${esc(x.v)}</span><span class="s">${esc(x.s || '')}</span>${x.sp || ''}` : '<span class="s">Tap to expand</span>';
+    if (el._h !== html) { el.innerHTML = html; el._h = html; el.setAttribute('aria-label', `${CARDS[k]}: ${x ? x.v + ', ' + (x.s || '') : ''}. Tap to expand`); }
+  });
+}
+
+/* ---------------- pull to refresh ---------------- */
+const ptrEl = document.createElement('div'); ptrEl.className = 'ptr'; ptrEl.setAttribute('aria-hidden', 'true'); ptrEl.innerHTML = ic('refresh'); document.body.appendChild(ptrEl);
+const PTR = {y0: null, x0: 0, dy: 0, busy: false};
+function ptrSet(px, settle) { ptrEl.classList.toggle('settle', !!settle); ptrEl.style.transform = `translate(-50%,${(px - 56).toFixed(0)}px) rotate(${(px * 4).toFixed(0)}deg)`; ptrEl.style.opacity = String(Math.min(1, px / 50)); ptrEl.classList.toggle('ready', px >= 64); }
+document.addEventListener('touchstart', e => {
+  PTR.y0 = null;
+  if (PTR.busy || window.scrollY > 2 || e.touches.length !== 1 || !$('#settings').hidden || $('#app').hidden) return;
+  if (e.target.closest('input,textarea,select,.glance,.hours,.sc-wrap,.lvgrid,.noswipe,.tabbar')) return;
+  PTR.y0 = e.touches[0].clientY; PTR.x0 = e.touches[0].clientX; PTR.dy = 0;
+}, {passive: true});
+document.addEventListener('touchmove', e => {
+  if (PTR.y0 == null) return;
+  const dy = e.touches[0].clientY - PTR.y0, dx = Math.abs(e.touches[0].clientX - PTR.x0);
+  if (dy <= 0 || dx > dy || window.scrollY > 2) { PTR.dy = 0; ptrSet(0); return; }
+  PTR.dy = dy; ptrSet(Math.min(dy * 0.55, 96));
+}, {passive: true});
+document.addEventListener('touchend', () => {
+  if (PTR.y0 == null) return; PTR.y0 = null;
+  if (PTR.dy * 0.55 >= 64) pullRefresh(); else ptrSet(0, true);
+}, {passive: true});
+async function pullRefresh() {
+  if (PTR.busy) return; PTR.busy = true; const t0 = Date.now();
+  ptrEl.classList.add('spin'); ptrSet(70, true);
+  lastTube = Date.now(); TUBE.nbAt = 0;
+  await Promise.allSettled([loadTube(), loadWeather(true), loadAir(true), loadFuel(true), loadRates(true), loadPlanned(true), loadArsenal(true)]);
+  await loadLineup(true).catch(() => {});
+  renderAll();
+  await new Promise(r => setTimeout(r, Math.max(0, 700 - (Date.now() - t0))));
+  ptrEl.classList.remove('spin'); ptrSet(0, true); PTR.busy = false;
+  toast(`Up to date · ${fmtTime(new Date())}`);
+}
+
+/* ---------------- Arsenal line-ups ---------------- */
+var LU = S.cache.lineup || null, luBusy = false;
+const posGroup = p => { p = String(p || '').toUpperCase();
+  if (/^G/.test(p)) return 0;
+  if (/^(CD|CB|LB|RB|LWB|RWB|WB|SW|D)/.test(p)) return 1;
+  if (/^(F|CF|ST|S$|LW|RW|LF|RF|W)/.test(p)) return 3;
+  return 2; };
+const lastName = p => { const n = String(p.short || p.n || '').trim(); const parts = n.split(/\s+/); return parts.length > 1 && !/^(van|de|da|di|le|el)$/i.test(parts[parts.length - 2]) ? parts[parts.length - 1] : parts.slice(-2).join(' '); };
+function parseLineup(j, m) {
+  const R = (j && j.rosters) || []; if (!R.length) return null;
+  const teams = R.map(t => {
+    const pl = (t.roster || []).map(p => ({n: (p.athlete && (p.athlete.displayName || p.athlete.fullName)) || '?', short: (p.athlete && (p.athlete.lastName || p.athlete.shortName)) || '',
+      num: p.jersey || '', pos: (p.position && (p.position.abbreviation || p.position.name)) || '', st: !!p.starter, fp: +p.formationPlace || 99}));
+    return {id: String((t.team && t.team.id) || ''), name: (t.team && (t.team.shortDisplayName || t.team.displayName)) || '', ha: t.homeAway || '', formation: t.formation || '',
+      xi: pl.filter(p => p.st).sort((a, b) => a.fp - b.fp), subs: pl.filter(p => !p.st)};
+  });
+  return {id: m.id, at: Date.now(), have: teams.some(t => t.xi.length >= 11), teams};
+}
+async function loadLineup(force) {
+  if (luBusy || !ARS || ARS.src !== 'ESPN') return;
+  const {live, up} = arsSplit(), m = live[0] || up[0]; if (!m) return;
+  const ko = new Date(m.date).getTime(), now = Date.now();
+  if (m.state !== 'in' && ko - now > 3 * 3600e3) return;
+  if (!force && LU && LU.id === m.id && now - LU.at < (LU.have ? 15 : 4) * 60e3) return;
+  luBusy = true;
+  try {
+    const j = await getJSON(`https://site.api.espn.com/apis/site/v2/sports/soccer/${m.lg || 'eng.1'}/summary?event=${encodeURIComponent(m.id)}`);
+    const p = parseLineup(j, m);
+    if (p && (p.have || !(LU && LU.id === m.id && LU.have))) LU = p;
+    else if (!LU || LU.id !== m.id) LU = {id: m.id, at: now, have: false, teams: []};
+    else LU.at = now;
+  } catch (e) { if (!LU || LU.id !== m.id) LU = {id: m.id, at: now, have: false, teams: []}; else LU.at = now; }
+  S.cache.lineup = LU; save();
+  luBusy = false; renderArsenal(); renderTiles(); queueGlance();
+}
+function lineupHtml(m) {
+  const ko = new Date(m.date), hrs = (ko - Date.now()) / 3600e3;
+  if (!LU || LU.id !== m.id || !LU.have) {
+    if (m.state === 'pre' && hrs <= 30 && hrs > -0.5) return `<div class="note inline-ic" style="align-items:flex-start;margin-top:12px">${ic('person')}<span>Line-ups are usually announced about an hour before kick-off (around <b>${fmtTime(new Date(ko - 3600e3))}</b>). They’ll appear here when they’re out.</span></div>`;
+    return '';
+  }
+  const ars = LU.teams.find(t => t.id === ARS_ID) || LU.teams.find(t => /arsenal/i.test(t.name)), oth = LU.teams.find(t => t !== ars);
+  if (!ars || ars.xi.length < 11) return '';
+  const rows = [[], [], [], []]; ars.xi.forEach(p => rows[posGroup(p.pos)].push(p));
+  const pitch = `<div class="pitch" role="img" aria-label="Arsenal starting eleven: ${esc(ars.xi.map(p => p.n).join(', '))}">${[3, 2, 1, 0].map(g => rows[g].length ? `<div class="prow ${g === 0 ? 'gk' : ''}">${rows[g].map(p => `<div class="pl"><span class="sh">${esc(p.num)}</span><span class="pn">${esc(lastName(p))}</span></div>`).join('')}</div>` : '').join('')}</div>`;
+  const list = L => `<div class="lu-list">${L.map(p => `<div><b>${esc(p.num)}</b>${esc(p.n)}</div>`).join('')}</div>`;
+  return `<div class="sub-h row between" style="margin-top:14px"><span>Arsenal line-up${ars.formation ? ' · ' + esc(ars.formation) : ''}</span><span class="pill good" style="text-transform:none;letter-spacing:0">Confirmed</span></div>
+    ${pitch}
+    ${ars.subs.length ? `<details style="margin-top:8px"><summary class="small">Substitutes (${ars.subs.length})</summary>${list(ars.subs)}</details>` : ''}
+    ${oth && oth.xi.length ? `<details><summary class="small">${esc(oth.name)} XI${oth.formation ? ' · ' + esc(oth.formation) : ''}</summary>${list(oth.xi)}${oth.subs.length ? `<div class="tiny muted" style="margin-top:6px">Subs: ${esc(oth.subs.map(p => p.n).join(', '))}</div>` : ''}</details>` : ''}
+    <div class="tiny muted" style="margin-top:6px">Line-ups from ESPN · updated ${fmtTime(new Date(LU.at))}</div>`;
+}
+
+/* refresh the glance strip whenever a card re-renders */
+{
+  const wrap = f => function () { const r = f.apply(this, arguments); queueGlance(); return r; };
+  renderFuel = wrap(renderFuel); renderRates = wrap(renderRates); renderAir = wrap(renderAir); renderQuiz = wrap(renderQuiz);
+  renderTodos = wrap(renderTodos); renderSleepQuick = wrap(renderSleepQuick); renderDatesMini = wrap(renderDatesMini);
+  renderGolfMini = wrap(renderGolfMini); renderTiles = wrap(renderTiles); renderTube = wrap(renderTube); renderWeather = wrap(renderWeather);
+}
+
 /* ---------------- loop ---------------- */
 function renderAll() {
   renderHero(); renderWeather(); renderTube(); renderPlanned(); renderSleepQuick(); renderGolfMini(); renderPrompts(); renderTiles(); renderV15(); renderV16(); applyLayout();
@@ -3748,6 +4149,7 @@ function refreshLive(force) {
   if (force || Date.now() - lastTube > 30000) { lastTube = Date.now(); loadTube(); }
   loadWeather(force); loadPlanned(false); loadAir(false); loadBH(false); loadFuel(false); loadRates(false);
   if (force || tab === 'arsenal' || !ARS || Date.now() - ARS.at > 30 * 60e3) loadArsenal(false);
+  loadLineup(false);
 }
 let loopStarted = false;
 function openApp() {
@@ -3756,6 +4158,7 @@ function openApp() {
   $('#ixDate').value = ymd(new Date()); $('#ixDate').max = ymd(new Date());
   resetRoundForm(); $('#rdDate').max = ymd(new Date()); resetPracForm(); resetDateForm();
   $('#notesPad').value = S.notesText || '';
+  applyTheme(); setupCollapse();
   setTab(tab); renderAll(); refreshLive(true);
   setTimeout(checkDateCelebrate, 700);
   if (!loopStarted) {
